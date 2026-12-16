@@ -412,6 +412,9 @@ button.ao.sel,button.ao.sel:hover{background:#1f8a4c;border-color:#1f8a4c;color:
 /* ===== v2: phone footer and menu (shared) ===== */
 #ftools{display:contents}#mb,#mbk{display:none}
 button,input,a,summary{touch-action:manipulation}
+/* v3: simple calculator turned off (code kept, CALC_OFF in the script), arrows and pointer lines off */
+#cb,#cb2,#calc{display:none!important}
+#arw,.kline{display:none!important}
 @media(max-width:700px),(max-height:480px){
  @supports(height:100dvh){html,body{height:100dvh}}
  header{padding:6px 10px 4px}#cb2{display:none!important}
@@ -1020,6 +1023,8 @@ function stuUI(){const h=$('ht');if(!h)return;const s=S[si],n=(s.steps||[]).leng
  if(inq){const i=blockEnd();$('nx').textContent=i<n?'Next question':(si<S.length-1?'Next part':'End')}}
 
 /* ===== v2: phone menu (shared) ===== */
+const CALC_OFF=true;{const _ct=ctoggle;ctoggle=function(){if(CALC_OFF)return;_ct()}}
+if(typeof arw=='function'){arw=function(){const a=$('arw');if(a)a.hidden=true}}
 const PHQ=matchMedia('(max-width:700px),(max-height:480px)'),PH=()=>PHQ.matches;
 function mset(o){document.body.classList.toggle('mo',!!o);$('mb').setAttribute('aria-expanded',o?'true':'false')}
 $('mb').onclick=e=>{mset(!document.body.classList.contains('mo'));e.currentTarget.blur()};
@@ -1060,8 +1065,8 @@ const TUT=[
   p:'<div class="mcol"><div class="mrow"><span class="mk d">Start</span><span class="mk o">Back 3</span><span class="mk o">Example 1</span></div><div class="mrow"><span class="mk">Back</span><span class="mk h">Hint</span><span class="mk p">Next question</span></div></div>'},
  {h:'Send your answers at the end',d:'The last part is <b>My answers</b>. Check your answers, type your name, then send them to your teacher.',
   p:'<div class="mcol"><div class="mrow"><span class="mk o">Exit Ticket</span><span class="mk d">My answers</span></div><div class="mrow"><span class="mk g">Send to my teacher</span></div></div>'},
- {h:'Extra tools',d:'<b>Calculator</b>: a simple calculator. It cannot graph. Use your TI-84 to graph.<br><b>Guide</b>: turn it ON to see pointing and animations. It never shows a hint or an answer.<br><b>Dark bar at the top</b>: where we are on your handout. Tap the small page to see it big.',
-  p:'<div class="mrow"><span class="mk">Calculator</span><span class="mk or">Guide: ON</span><span class="mk">Menu</span></div>'}];
+ {h:'Extra tools',d:'<b>TI-84</b>: opens a TI-84 calculator next to the lesson. On a phone it fills the screen. Tap Close when you are done.<br><b>Guide</b>: turn it ON to make the important parts pulse. It never shows a hint or an answer.<br><b>Dark bar at the top</b>: where we are on your handout. Tap the small page to see it big.',
+  p:'<div class="mrow"><span class="mk">TI-84</span><span class="mk or">Guide: ON</span><span class="mk">Menu</span></div>'}];
 let TI=-1,TFO=null;
 function tutDraw(){const c=TUT[TI];$('tun').textContent='How it works · '+(TI+1)+' of '+TUT.length;$('tuh').textContent=c.h;$('tup').innerHTML=c.p;$('tud').innerHTML=c.d;
  $('tudots').innerHTML=TUT.map((_,i)=>'<i'+(i==TI?' class="on"':'')+'></i>').join('');$('tub').style.visibility=TI?'visible':'hidden';$('tuf').textContent=TI<TUT.length-1?'Next':'Got it';

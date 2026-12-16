@@ -1,0 +1,663 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Teach · Relative Frequency · Unit 3 Lesson 2</title>
+<style>
+/* Layout: one screen teaching stage. Header strip on top, big table on the left with the
+   fraction work under it, questions on the right, step controls at the bottom.
+   Same look as the Unit 3 Lesson 1 Teach page. Single light look on purpose (classroom monitor). */
+:root{
+  --bg:#f7f9fc; --ink:#17304f; --muted:#536a80; --blue:#245f9f; --orange:#c8763a; --orange-ink:#a4551c;
+  --panel:#ffffff; --head:#eef3f8; --tot:#f4f7fb; --line:#c9d6e5; --line-soft:#dce4ee; --chip:#eaf0f7;
+  --warm:#fff6ee; --hl:#fff1e3; --hl-ring:#e8994f; --num:#ffe0bf; --band:#e6f0fb; --den:#c9dff7;
+  --ok:#2e7d4f; --late:#b3261e; --shadow:rgba(20,52,93,.06); --scrim:rgba(11,29,51,.8);
+  --font:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+  --gut:48px; --gut-bar:28px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;
+  padding-left:max(var(--gut-bar),env(safe-area-inset-left,0px));padding-right:max(var(--gut-bar),env(safe-area-inset-right,0px))}
+.brand{font-weight:800;font-size:20px;color:var(--blue)}
+.tag{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.timebox{display:flex;align-items:center;gap:10px}
+.timebox.hidden{visibility:hidden}
+#pace{font-size:14px;font-weight:700;color:var(--muted)}
+#pace.late{color:var(--late)}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;color:var(--muted);background:var(--chip);border-radius:10px;padding:6px 12px;min-width:84px;text-align:center}
+main{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding-block:6px 0;
+  padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.eyebrow{color:var(--orange-ink);font-size:clamp(15px,1.45vw,20px);font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:0}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.08;letter-spacing:-1.2px;margin:8px 0 12px;text-wrap:balance}
+.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.35;margin:0 0 12px;color:var(--ink)}
+.sub{font-size:clamp(18px,1.8vw,26px);line-height:1.35;color:var(--muted);margin:0 0 12px;max-width:62ch}
+.stage{flex:1;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start;min-height:0}
+.col{flex:1;min-width:0}
+.stage>.col{min-width:340px}
+.stage>.tcol{flex:0 1 auto;max-width:100%}
+@media (min-width:1000px){ .stage.hasq>.tcol{max-width:58%} }
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+table.tw{border-collapse:separate;border-spacing:0;font-size:clamp(24px,2.7vw,40px);background:var(--panel);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px var(--shadow);border:2px solid var(--line);font-variant-numeric:tabular-nums}
+table.tw th,table.tw td{border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:.42em .8em;text-align:center;min-width:3.4em;height:1.9em}
+table.tw tr:last-child>*{border-bottom:none}
+table.tw tr>*:last-child{border-right:none}
+table.tw thead th,table.tw thead td{background:var(--head);font-size:.72em}
+table.tw tbody th{background:var(--head);text-align:left;font-size:.72em;white-space:nowrap}
+table.tw .tot{background:var(--tot);font-weight:800}
+table.tw.wide{font-size:clamp(22px,2.3vw,34px)}
+table.tw.wide th,table.tw.wide td{padding:.42em .6em}
+table.tw td.blank{color:transparent}
+table.tw td.blank::after{content:"?";color:#b5c3d3}
+table.tw .hl{background:var(--hl) !important;box-shadow:inset 0 0 0 3px var(--hl-ring)}
+table.tw .band{background:var(--band) !important}
+table.tw td.den{background:var(--den) !important;box-shadow:inset 0 0 0 4px var(--blue);font-weight:800}
+table.tw td.focus{background:var(--num) !important;box-shadow:inset 0 0 0 4px var(--orange);font-weight:800}
+table.tw td.new{animation:pop .3s ease}
+table.tw td.pick{cursor:pointer;user-select:none}
+table.tw td.pick:hover{box-shadow:inset 0 0 0 3px var(--hl-ring)}
+table.tw td.pick:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+@keyframes pop{0%{transform:scale(.8);opacity:.35}100%{transform:scale(1);opacity:1}}
+
+.work{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px;margin-top:16px;min-height:3.2em}
+.fracbox{display:flex;align-items:center;gap:.4em;font-size:clamp(28px,3.3vw,50px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.08}
+.frac .n{color:var(--orange-ink);padding:0 .25em}
+.frac .d{color:var(--blue);border-top:.09em solid var(--ink);padding:.04em .25em 0}
+.fracbox .dec{color:var(--muted);font-weight:700}
+.fracbox .pct{background:var(--panel);border:3px solid var(--ink);border-radius:.3em;padding:.02em .3em}
+.note{font-size:clamp(22px,2.3vw,34px);line-height:1.25;font-weight:700;color:var(--blue);margin:0;max-width:34ch;min-height:1.3em}
+.note.ok{color:var(--ok)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--muted);margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.key .kn{background:var(--num);box-shadow:inset 0 0 0 2px var(--orange)}
+.key .kd{background:var(--den);box-shadow:inset 0 0 0 2px var(--blue)}
+
+.qhead{font-size:clamp(17px,1.6vw,23px);font-weight:800;color:var(--muted);margin:0 0 4px}
+.qs{font-size:clamp(20px,2.1vw,30px);line-height:1.4;margin:6px 0;padding-left:1.3em}
+.qs li{margin:0 0 .45em}
+.qs.long{font-size:clamp(17px,1.65vw,24px)}
+.qs li.done{opacity:.45}
+.qs li.now{font-weight:800;color:var(--blue)}
+
+.eq{font-size:clamp(44px,7vw,104px);font-weight:800;letter-spacing:2px;margin:20px 0;font-variant-numeric:tabular-nums}
+.eq .q{display:inline-block;min-width:1.3em;text-align:center;border-bottom:8px solid var(--orange);color:var(--orange-ink)}
+.vocab{margin:0}
+.vocab dt{font-size:clamp(24px,2.5vw,36px);font-weight:800;color:var(--blue);margin-top:14px}
+.vocab dd{font-size:clamp(20px,2.1vw,30px);line-height:1.3;margin:4px 0 0;max-width:60ch}
+.vocab .hide{visibility:hidden}
+
+.pollgrid{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+.ask{flex:1;min-width:280px}
+.ask .who{font-size:clamp(26px,3vw,44px);font-weight:800;color:var(--orange-ink);margin:0 0 4px}
+.ask .askq{font-size:clamp(22px,2.4vw,34px);font-weight:700;margin:4px 0 12px}
+.ask .say{font-size:clamp(22px,2.4vw,34px);line-height:1.3;font-weight:700;color:var(--blue);margin:14px 0;max-width:30ch}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.choices button{font:inherit;font-size:clamp(18px,1.9vw,26px);font-weight:800;border-radius:14px;padding:14px 22px;border:3px solid var(--blue);background:var(--panel);color:var(--blue);cursor:pointer;min-height:56px}
+.choices button.primary{background:var(--blue);color:var(--panel)}
+.choices.small button{font-size:16px;padding:8px 14px;min-height:0;border-width:2px;color:var(--muted);border-color:#9fb3c8}
+.choices button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 16px;
+  padding-left:max(var(--gut-bar),env(safe-area-inset-left,0px));padding-right:max(var(--gut-bar),env(safe-area-inset-right,0px))}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots button{width:14px;height:14px;border-radius:50%;border:none;background:var(--line);padding:0;cursor:pointer}
+.dots button.on{background:var(--blue)}
+.nav{display:flex;gap:10px}
+.nav button{white-space:nowrap;font:inherit;font-size:18px;font-weight:700;border-radius:12px;padding:12px 22px;border:2px solid var(--blue);background:var(--panel);color:var(--blue);cursor:pointer}
+.nav button.primary{background:var(--blue);color:var(--panel)}
+.nav button:disabled{opacity:.45;cursor:default}
+.nav button:focus-visible,.dots button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#help{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;z-index:5;padding:16px}
+#help.show{display:flex}
+#help .box{background:var(--panel);color:var(--ink);border-radius:18px;padding:28px 34px;max-width:660px;font-size:18px;line-height:1.6;max-height:90vh;overflow:auto}
+#help h2{margin-top:0}
+#help kbd{background:var(--head);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700}
+#help .fine{color:var(--muted);font-size:15px}
+#closeHelp{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:var(--panel);cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){ table.tw td.new{animation:none} }
+/* short laptop screens (not full screen) */
+@media (min-width:761px) and (max-height:830px){
+  header{padding-block:8px}
+  h1{font-size:clamp(28px,3.4vw,44px);margin:4px 0 8px}
+  .lead{font-size:26px}
+  .sub{font-size:19px;margin-bottom:8px}
+  table.tw{font-size:27px}
+  table.tw.wide{font-size:24px}
+  table.tw th,table.tw td{padding:.3em .7em;height:1.7em}
+  .fracbox{font-size:34px}
+  .work{margin-top:10px}
+  .note{font-size:24px;max-width:38ch}
+  .qs{font-size:22px}
+  .qs.long{font-size:19px}
+  .vocab dt{font-size:25px;margin-top:8px}
+  .vocab dd{font-size:21px}
+  .eq{font-size:76px;margin:10px 0}
+  footer{padding-block:8px 10px}
+}
+@media (min-width:761px) and (max-height:660px){
+  h1{font-size:32px}
+  table.tw{font-size:24px}
+  .fracbox{font-size:30px}
+  .note{font-size:21px}
+  .qs.long{font-size:17px}
+  .vocab dt{font-size:22px;margin-top:6px}
+  .vocab dd{font-size:19px}
+}
+/* phones and narrow screens */
+@media (max-width:760px){
+  :root{--gut:16px;--gut-bar:16px}
+  body{overflow:auto;height:auto;min-height:100%}
+  header{padding-block:10px;flex-wrap:wrap;gap:6px}
+  .brand{font-size:16px}
+  .tag{order:3;width:100%;font-size:11px}
+  #clock{font-size:14px;min-width:64px;padding:4px 8px}
+  #pace{font-size:12px}
+  main{padding-block:4px 96px;overflow:visible}
+  .eyebrow{font-size:11px;letter-spacing:1.4px}
+  h1{font-size:28px;letter-spacing:-.5px;margin:6px 0 10px}
+  .lead{font-size:19px}
+  .sub{font-size:16px}
+  .stage{gap:14px;flex-direction:column;flex-wrap:nowrap}
+  .stage>.col{min-width:0;width:100%}
+  table.tw,table.tw.wide{font-size:18px;border-radius:12px}
+  table.tw th,table.tw td,table.tw.wide th,table.tw.wide td{padding:.35em .45em;min-width:2.3em;height:1.8em}
+  table.tw thead th,table.tw tbody th{font-size:.7em;white-space:normal}
+  .fracbox{font-size:24px}
+  .note{font-size:18px;max-width:none}
+  .qs,.qs.long{font-size:17px}
+  .eq{font-size:38px;letter-spacing:0}
+  .vocab dt{font-size:20px;margin-top:10px}
+  .vocab dd{font-size:16px}
+  footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line-soft);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .dots{display:none}
+  .nav{margin-left:auto}
+  .pollgrid{gap:14px;flex-direction:column}
+  .ask{min-width:0;width:100%}
+  .choices button{font-size:17px;padding:10px 14px;min-height:48px}
+  .nav button{font-size:16px;padding:10px 16px}
+}
+</style>
+
+<header>
+  <span class="brand">✳ Math Discovery · Teach</span>
+  <span class="tag">Unit 3 · Lesson 2 · Relative Frequency · AI-S.ID.5</span>
+  <span class="timebox hidden" id="timebox"><span id="pace"></span><span id="clock" title="Time since you started (press T)">0:00</span></span>
+</header>
+<main id="main" aria-live="polite"></main>
+<footer>
+  <div class="dots" id="dots" aria-label="Jump to a part"></div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Back one step">◀ Back</button>
+    <button type="button" id="next" class="primary" aria-label="Next step">Next ▶</button>
+  </div>
+</footer>
+<div id="help" role="dialog" aria-label="Teacher controls"><div class="box">
+  <h2>Teacher controls</h2>
+  <p><kbd>→</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next step &nbsp; <kbd>←</kbd> <kbd>Page Up</kbd> back<br>
+  <kbd>1</kbd> to <kbd>9</kbd> jump to a part (or click a dot) &nbsp; <kbd>F</kbd> full screen<br>
+  <kbd>T</kbd> show or hide the timer and the "move on by" time &nbsp; <kbd>R</kbd> restart this part<br>
+  <kbd>H</kbd> or <kbd>?</kbd> this help</p>
+  <p>Colors: the orange box is the part (top of the fraction). The blue box is the total (bottom of the fraction). The light blue stripe is the group the question is about.</p>
+  <p>Part 7 is a free tool. Click any box, pick a total, then show the percent and read the sentence.</p>
+  <p>The timer starts the first time you press Next. Times are set for a 45 minute lesson. The cool-down has no answers on screen.</p>
+  <p class="fine">Numbers and question types follow Illustrative Mathematics Algebra 1, Unit 3 Lesson 2 (CC BY 4.0), with new stories. The cool-down is unchanged. Works offline once loaded. Nothing is saved or sent anywhere.</p>
+  <p><button type="button" id="closeHelp">Close</button></p>
+</div></div>
+
+<script>
+'use strict';
+// ---------- lesson data ----------
+// grid values include totals: last row and last column are totals.
+// A step can have: cell / cells (boxes to reveal), hl (rows or columns to tint, like 'r0' or 'c1'),
+// num + den (part box and total box, draws the fraction), fracs (several part/total pairs),
+// mark (boxes to point at with no fraction), q (question number to light up), note, ok.
+const PETS = {rows:['YouTube','TikTok'], cols:['Students','Staff'], grid:[[54,42,96],[80,24,104],[134,66,200]]};
+const COLD = {rows:['Made the shot','Missed the shot'], cols:['Group A','Group B'], grid:[[16,27,43],[17,53,70],[33,80,113]]};
+
+const SCENES = [
+ {type:'title', eyebrow:'Unit 3 · Two-Variable Statistics · Lesson 2', title:'Relative Frequency',
+  lead:'Today: I can calculate relative frequency and say what the number means in everyday words.'},
+
+ {type:'table', until:6, eyebrow:'Do Now · 2.1 · Notice and wonder', title:'One App Only', ...PETS, shown:'all',
+  pre:'200 people at a Bronx high school answered two questions. Are you a student or staff? If you could keep only one app, YouTube or TikTok?',
+  qhead:'The school newspaper used the table to say:', plain:true,
+  qs:['27% of the people surveyed are students who would keep YouTube.',
+      '40% of the students surveyed would keep YouTube.',
+      '56% of the people who would keep YouTube are students.'],
+  start:'What do you notice? What do you wonder? Write 2 of each. 3 minutes, silent.',
+  steps:[
+   {note:'Turn and talk: where could 27%, 40% and 56% come from? 1 minute.'},
+   {num:[0,0], den:[2,2], q:1, note:'27% is the 54 out of everyone surveyed.'},
+   {num:[0,0], den:[2,0], q:2, note:'40% is the 54 out of the Students column.'},
+   {num:[0,0], den:[0,2], q:3, note:'56% is the 54 out of the YouTube row.'},
+   {mark:[[0,0]], note:'Same box. Three different totals. Always ask: out of which total?', ok:true}
+  ]},
+
+ {type:'vocab', until:8, eyebrow:'Words to know', title:'Relative frequency',
+  items:[['Relative frequency','The percentage of the number of times a value occurs, out of the total number of outcomes.'],
+         ['How to find it','Part ÷ total. The part is one box. The total is the group the sentence is about.'],
+         ['Out of everyone','The sentence names no group, like "of the people surveyed." Divide by the grand total.'],
+         ['Out of one group','The sentence names a group, like "among the staff" or "of the people who would keep TikTok." Divide by that row or column total.']]},
+
+ {type:'table', until:9, eyebrow:'Watch first, then write it down', title:'Fill in the blanks', ...PETS, shown:'all', plain:true,
+  qs:['Of the people surveyed, ___% are staff who would keep YouTube.',
+      'Of the staff surveyed, ___% would keep YouTube.'],
+  steps:[
+   {mark:[[0,1]], hl:['r0','c1'], note:'Staff AND YouTube is one box: 42. That is the part for both blanks.'},
+   {num:[0,1], den:[2,2], q:1, note:'No group is named, so it is out of everyone: 200. The blank is 21.'},
+   {num:[0,1], den:[2,1], q:2, note:'The group is the staff. That is the Staff column: 66. The blank is 64.'},
+   {mark:[[0,1]], note:'Same 42. A different total gives a different percent.', ok:true}
+  ]},
+
+ {type:'round', until:10, eyebrow:'Calculator check', title:'Decimal to percent', n:42, d:66,
+  leads:['Type it into your calculator. Write 3 decimal places. Do not round yet.',
+         'Move the decimal point 2 places to the right: 63.6…%',
+         'Round to the nearest whole percent. 63.6 is closer to 64 than to 63.'],
+  mistake:'Common mistakes: writing 0.64%, or cutting it off at 63%.'},
+
+ {type:'table', until:20, eyebrow:'Activity 2.2 · with a partner', title:'Don’t Forget the Staff!', ...PETS, shown:'all',
+  qs:['What percentage of those surveyed are students who would keep TikTok?',
+      'Among the people who would keep TikTok, what percentage are students?',
+      'What percentage of the students surveyed would keep TikTok?',
+      'How many students would keep TikTok?',
+      'Did more people pick TikTok or YouTube?',
+      'Student council wants the staff to see its fundraiser video. It can post on only one app. TikTok or YouTube? Explain.'],
+  start:'Write the fraction first, then the percent. 7 minutes with your partner.',
+  steps:[
+   {num:[1,0], den:[2,2], q:1, note:'Students AND TikTok is the 80. "Of those surveyed" means everyone: 200.'},
+   {num:[1,0], den:[1,2], q:2, note:'The group is people who would keep TikTok. That is the TikTok row: 104.'},
+   {num:[1,0], den:[2,0], q:3, note:'The group is the students. That is the Students column: 134.'},
+   {mark:[[1,0]], q:4, note:'"How many" asks for a count, not a percent: 80 students.'},
+   {mark:[[1,2],[0,2]], q:5, note:'TikTok: 104. YouTube: 96. More people picked TikTok.'},
+   {num:[0,1], den:[2,1], q:6, note:'Look only at the Staff column. 42 of the 66 would keep YouTube. Post it on YouTube.', ok:true}
+  ]},
+
+ {type:'explore', optional:true, eyebrow:'Any box, any total · optional', title:'Say it in a sentence', ...PETS,
+  who:'people surveyed', rowPhrase:['would keep YouTube','would keep TikTok'], colPhrase:['are students','are staff'],
+  rowGroup:['people who would keep YouTube','people who would keep TikTok'], colGroup:['students','staff']},
+
+ {type:'table', until:24, eyebrow:'Activity 2.3 · step 1', title:'Does the shooting coach help?', ...COLD, shown:[[0,0],[0,1],[1,0],[1,1]],
+  pre:'113 players each took one free throw at open gym. Before shooting, one group got 10 minutes with a shooting coach. The other group got no coaching.',
+  start:'First, find every total. 2 minutes.',
+  steps:[
+   {cell:[0,2], hl:['r0'], note:'Made the shot: 16 + 27 = 43'},
+   {cell:[1,2], hl:['r1'], note:'Missed the shot: 17 + 53 = 70'},
+   {cell:[2,0], hl:['c0'], note:'Group A: 16 + 17 = 33'},
+   {cell:[2,1], hl:['c1'], note:'Group B: 27 + 53 = 80'},
+   {cell:[2,2], note:'Everyone: 43 + 70 = 113 and 33 + 80 = 113. Both ways match.', ok:true}
+  ]},
+
+ {type:'table', until:35, eyebrow:'Activity 2.3 · questions 2 to 7', title:'Which total?', ...COLD, shown:'all',
+  qs:[{n:2, t:'What percentage of all the players made the shot and were in group B?'},
+      {n:3, t:'Among players who missed, what percentage were in group B?'},
+      {n:5, t:'Among group B, how many missed the shot?'},
+      {n:6, t:'Among players who made the shot, what percentage were in group B?'},
+      {n:7, t:'The coach helps a little. Which group most likely got the coach? Explain.'}],
+  start:'I show an example first. Then you do the next one. 9 minutes.',
+  steps:[
+   {num:[0,0], den:[2,2], note:'Example: 14% of all the players made the shot AND were in group A.'},
+   {num:[0,1], den:[2,2], q:2, note:'Question 2. Same total, new box: made the shot AND group B.'},
+   {num:[0,0], den:[0,2], note:'Example: among players who made the shot, 37% were in group A. The total is that row.'},
+   {num:[1,1], den:[1,2], q:3, note:'Question 3. The group is players who missed. That row total is 70.'},
+   {num:[0,0], den:[2,0], note:'Example: among group A, 48% made the shot. The total is that column.'},
+   {mark:[[1,1]], q:5, note:'Question 5. "How many" asks for a count, not a percent: 53 players.'},
+   {num:[0,1], den:[0,2], q:6, note:'Question 6. The group is players who made the shot. That row total is 43.'},
+   {fracs:[[0,0,2,0],[0,1,2,1]], q:7, note:'Question 7. Made the shot: 48% of group A, but only 34% of group B. Group A most likely got the coach.', ok:true}
+  ]},
+
+ {type:'table', until:40, eyebrow:'Wrap up · skip if short on time', title:'120 pairs at a sneaker resale shop',
+  rows:['New','Used'], cols:['$100 or less','Between $100 and $300','$300 or more'],
+  grid:[[3,9,27,39],[33,36,12,81],[36,45,39,120]], shown:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],
+  qs:['Complete the table.','What percentage of new pairs are $100 or less?','What percentage of all the pairs are $300 or more?'],
+  start:'On your own. 3 minutes.',
+  steps:[
+   {cell:[0,3], hl:['r0'], q:1, note:'New: 3 + 9 + 27 = 39'},
+   {cell:[1,3], hl:['r1'], q:1, note:'Used: 33 + 36 + 12 = 81'},
+   {cells:[[2,0],[2,1],[2,2]], q:1, note:'Add down each column: 36, 45 and 39'},
+   {cell:[2,3], q:1, note:'39 + 81 = 120. It matches the 120 pairs.', ok:true},
+   {num:[0,0], den:[0,3], q:2, note:'The group is new pairs. That is the New row: 39.'},
+   {num:[2,2], den:[2,3], q:3, note:'No group is named, so it is out of all 120 pairs. 32.5% rounds up to 33%.'}
+  ]},
+
+ {type:'table', until:45, eyebrow:'Cool-down · graded · silent · on your own · 5 minutes', title:'Writing Sample',
+  rows:['Left-handed','Right-handed'], cols:['Neat writing','Messy writing'],
+  grid:[[5,10,15],[34,31,65],[39,41,80]], shown:[[0,0],[0,1],[1,0],[1,1]],
+  pre:'Eighty students wrote a sentence and recorded the hand they write with. A teacher decided if each sentence was written neatly or not.',
+  qs:['Complete the table with the correct totals.',
+      'Among left-handed writers, what percentage have neat handwriting?',
+      'Determine the percentage of right-handed writers who have messy handwriting.'],
+  start:'Show the fraction and the percent.',
+  steps:[]}
+];
+
+// ---------- state ----------
+let si = 0, step = 0, started = null, showClock = false;
+const explore = {}; // scene index -> {cell, mode, reveal}
+const $ = id => document.getElementById(id);
+const main = $('main');
+const key = (r,c) => r+','+c;
+
+function stepsOf(s){
+  if (s.type==='table') return s.steps.length;
+  if (s.type==='vocab') return s.items.length;
+  if (s.type==='round') return 2;
+  return 0;
+}
+function el(tag, attrs={}, text){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (k==='class') e.className = v; else e.setAttribute(k, v); }
+  if (text!==undefined) e.textContent = String(text);
+  return e;
+}
+function header(s, box){
+  if (s.eyebrow) box.appendChild(el('p',{class:'eyebrow'}, s.eyebrow));
+  if (s.title) box.appendChild(el('h1',{}, s.title));
+}
+
+// ---------- percent math (whole numbers only, so rounding is exact) ----------
+function pctOf(n, d){ return Math.floor((200*n + d) / (2*d)); }          // nearest whole percent, half rounds up
+function pctExact(n, d){ return (100*n) % d === 0; }
+function decText(n, d){ const k = Math.floor(1000*n/d); return (1000*n) % d === 0 ? String(k/1000) : (k/1000).toFixed(3) + '…'; }
+function fracEl(n, d, showPct){
+  const p = pctOf(n,d);
+  const box = el('div',{class:'fracbox', role:'img', 'aria-label': n+' out of '+d+(showPct ? ', '+(pctExact(n,d)?'':'about ')+p+' percent' : '')});
+  const f = el('span',{class:'frac'}); f.appendChild(el('span',{class:'n'}, n)); f.appendChild(el('span',{class:'d'}, d));
+  box.appendChild(f);
+  box.appendChild(el('span',{class:'dec'}, '= ' + (showPct ? decText(n,d) : '?')));
+  if (showPct){ box.appendChild(el('span',{}, pctExact(n,d) ? '=' : '≈')); box.appendChild(el('span',{class:'pct'}, p+'%')); }
+  return box;
+}
+
+// ---------- table ----------
+function blankState(s){
+  const R = s.grid.length, C = s.grid[0].length, vis = new Set();
+  if (s.shown==='all' || !s.shown){ for (let r=0;r<R;r++) for (let c=0;c<C;c++) vis.add(key(r,c)); }
+  else s.shown.forEach(([r,c])=>vis.add(key(r,c)));
+  return {vis, hl:new Set(), band:new Set(), bandRows:new Set(), bandCols:new Set(), num:new Set(), den:new Set(), fresh:new Set()};
+}
+function addPair(s, st, n, d){
+  const R = s.grid.length, C = s.grid[0].length;
+  st.num.add(key(n[0],n[1]));
+  if (!d) return;
+  st.den.add(key(d[0],d[1]));
+  if (d[0]===R-1 && d[1]===C-1){ for (let r=0;r<R-1;r++) for (let c=0;c<C-1;c++) st.band.add(key(r,c)); }
+  else if (d[1]===C-1){ st.bandRows.add(d[0]); for (let c=0;c<C-1;c++) st.band.add(key(d[0],c)); }
+  else if (d[0]===R-1){ st.bandCols.add(d[1]); for (let r=0;r<R-1;r++) st.band.add(key(r,d[1])); }
+}
+function pairsOf(cur){
+  if (!cur) return [];
+  if (cur.fracs) return cur.fracs.map(f=>({n:[f[0],f[1]], d:[f[2],f[3]]}));
+  if (cur.num) return [{n:cur.num, d:cur.den}];
+  return [];
+}
+function stepState(s, k){
+  const st = blankState(s);
+  for (let i=0;i<k;i++){ const x = s.steps[i]; if (x.cell) st.vis.add(key(x.cell[0],x.cell[1])); (x.cells||[]).forEach(c=>st.vis.add(key(c[0],c[1]))); }
+  const cur = k>0 ? s.steps[k-1] : null;
+  if (cur){
+    (cur.hl||[]).forEach(h=>st.hl.add(h));
+    pairsOf(cur).forEach(p=>addPair(s, st, p.n, p.d));
+    (cur.mark||[]).forEach(c=>st.num.add(key(c[0],c[1])));
+    if (cur.cell) st.fresh.add(key(cur.cell[0],cur.cell[1]));
+    (cur.cells||[]).forEach(c=>st.fresh.add(key(c[0],c[1])));
+  }
+  return st;
+}
+function buildTable(s, st, clickable){
+  const g = s.grid, R = g.length, C = g[0].length;
+  const t = el('table',{class:'tw'+(C>3?' wide':'')});
+  const thead = el('thead'), hr = el('tr');
+  hr.appendChild(el('td',{}));
+  s.cols.forEach((c,j)=>{ const th = el('th',{scope:'col'}, c); if (st.hl.has('c'+j)) th.classList.add('hl'); if (st.bandCols.has(j)) th.classList.add('band'); hr.appendChild(th); });
+  hr.appendChild(el('th',{scope:'col',class:'tot'},'Total'));
+  thead.appendChild(hr); t.appendChild(thead);
+  const tb = el('tbody');
+  for (let r=0;r<R;r++){
+    const tr = el('tr'), isTotRow = r===R-1;
+    const th = el('th',{scope:'row'}, isTotRow ? 'Total' : s.rows[r]);
+    if (isTotRow) th.classList.add('tot');
+    if (st.hl.has('r'+r)) th.classList.add('hl');
+    if (st.bandRows.has(r)) th.classList.add('band');
+    tr.appendChild(th);
+    for (let c=0;c<C;c++){
+      const k = key(r,c), td = el('td');
+      if (isTotRow || c===C-1) td.classList.add('tot');
+      if (st.hl.has('r'+r) || st.hl.has('c'+c)) td.classList.add('hl');
+      if (st.band.has(k)) td.classList.add('band');
+      if (st.vis.has(k)) td.textContent = String(g[r][c]);
+      else { td.textContent = '·'; td.classList.add('blank'); td.setAttribute('aria-label','empty'); }
+      if (st.den.has(k)) td.classList.add('den');
+      if (st.num.has(k)) td.classList.add('focus');
+      if (st.fresh.has(k)) td.classList.add('focus','new');
+      if (clickable && !(isTotRow && c===C-1)){
+        td.classList.add('pick'); td.setAttribute('tabindex','0'); td.setAttribute('role','button');
+        td.dataset.r = r; td.dataset.c = c;
+        td.setAttribute('aria-label', (isTotRow ? 'Total' : s.rows[r]) + ', ' + (c===C-1 ? 'Total' : s.cols[c]) + ': ' + g[r][c] + '. Click to pick this box.');
+      }
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+  const wrap = el('div',{class:'tablewrap'}); wrap.appendChild(t);
+  return wrap;
+}
+function colorKey(){
+  const k = el('div',{class:'key','aria-hidden':'true'});
+  const a = el('span'); a.appendChild(el('i',{class:'kn'})); a.appendChild(document.createTextNode('part (top)'));
+  const b = el('span'); b.appendChild(el('i',{class:'kd'})); b.appendChild(document.createTextNode('total (bottom)'));
+  k.appendChild(a); k.appendChild(b); return k;
+}
+function questionList(s, cur){
+  const right = el('div',{class:'col'});
+  if (s.qhead) right.appendChild(el('p',{class:'qhead'}, s.qhead));
+  const list = el(s.plain ? 'ul' : 'ol',{class:'qs'+(s.qs.length>4?' long':'')});
+  const nums = s.qs.map((q,i)=> typeof q==='string' ? i+1 : q.n);
+  const at = cur && cur.q ? nums.indexOf(cur.q) : -1;
+  s.qs.forEach((q,i)=>{
+    const li = el('li',{}, typeof q==='string' ? q : q.t);
+    if (!s.plain) li.setAttribute('value', nums[i]);
+    if (at>=0 && i<at) li.classList.add('done');
+    if (i===at) li.classList.add('now');
+    list.appendChild(li);
+  });
+  right.appendChild(list);
+  return right;
+}
+
+// ---------- explore tool ----------
+function exState(i){ return explore[i] || (explore[i] = {cell:null, mode:null, reveal:false}); }
+function exDen(s, x){
+  const R = s.grid.length, C = s.grid[0].length; if (!x.cell || !x.mode) return null;
+  if (x.mode==='all') return [R-1, C-1];
+  if (x.mode==='row') return [x.cell[0], C-1];
+  return [R-1, x.cell[1]];
+}
+function exSentence(s, x, n, d){
+  const R = s.grid.length, C = s.grid[0].length, [r,c] = x.cell;
+  const p = x.reveal ? (pctExact(n,d) ? '' : 'About ') + pctOf(n,d) + '%' : '___%';
+  if (c===C-1) return p + ' of the ' + s.who + ' ' + s.rowPhrase[r] + '.';
+  if (r===R-1) return p + ' of the ' + s.who + ' ' + s.colPhrase[c] + '.';
+  if (x.mode==='all') return p + ' of the ' + s.who + ' ' + s.colPhrase[c] + ' and ' + s.rowPhrase[r] + '.';
+  if (x.mode==='row') return p + ' of the ' + s.rowGroup[r] + ' ' + s.colPhrase[c] + '.';
+  return p + ' of the ' + s.colGroup[c] + ' ' + s.rowPhrase[r] + '.';
+}
+function renderExplore(s, box){
+  const x = exState(si), g = s.grid, R = g.length, C = g[0].length;
+  const st = blankState(s), den = exDen(s, x);
+  if (x.cell){ if (den) addPair(s, st, x.cell, den); else st.num.add(key(x.cell[0], x.cell[1])); }
+  const wrap = el('div',{class:'pollgrid'});
+  const left = el('div',{class:'tcol'}); left.appendChild(buildTable(s, st, true)); left.appendChild(colorKey());
+  wrap.appendChild(left);
+  const ask = el('div',{class:'ask'});
+  if (!x.cell){
+    ask.appendChild(el('p',{class:'askq'}, 'Click any box in the table.'));
+    ask.appendChild(el('p',{class:'sub'}, 'Then pick a total. Predict the percent before you show it.'));
+  } else {
+    const [r,c] = x.cell, n = g[r][c], margin = r===R-1 || c===C-1;
+    if (!x.mode){
+      ask.appendChild(el('p',{class:'who'}, 'The part is ' + n + '.'));
+      ask.appendChild(el('p',{class:'askq'}, 'Out of which total?'));
+      const row = el('div',{class:'choices'});
+      row.appendChild(el('button',{type:'button','data-act':'all',class:'primary'}, 'Everyone (' + g[R-1][C-1] + ')'));
+      if (!margin){
+        row.appendChild(el('button',{type:'button','data-act':'row'}, s.rows[r] + ' row (' + g[r][C-1] + ')'));
+        row.appendChild(el('button',{type:'button','data-act':'col'}, s.cols[c] + ' column (' + g[R-1][c] + ')'));
+      }
+      ask.appendChild(row);
+    } else {
+      const d = g[den[0]][den[1]];
+      ask.appendChild(fracEl(n, d, x.reveal));
+      ask.appendChild(el('p',{class:'say'}, exSentence(s, x, n, d)));
+      const row = el('div',{class:'choices'});
+      if (!x.reveal) row.appendChild(el('button',{type:'button','data-act':'reveal',class:'primary'}, 'Show percent'));
+      ask.appendChild(row);
+    }
+    const small = el('div',{class:'choices small'});
+    if (x.mode && !margin) small.appendChild(el('button',{type:'button','data-act':'retotal'}, 'Change total'));
+    small.appendChild(el('button',{type:'button','data-act':'reset'}, 'New box'));
+    ask.appendChild(small);
+  }
+  wrap.appendChild(ask);
+  box.appendChild(wrap);
+}
+
+// ---------- render ----------
+function render(){
+  const s = SCENES[si];
+  main.innerHTML = '';
+  const box = el('div',{class:'col'});
+  header(s, box);
+  if (s.type==='title'){
+    if (s.lead) box.appendChild(el('p',{class:'lead'}, s.lead));
+  }
+  else if (s.type==='vocab'){
+    const dl = el('dl',{class:'vocab'});
+    s.items.forEach(([t,d],i)=>{ const dt = el('dt',{},t), dd = el('dd',{},d); if (i>=step){ dt.classList.add('hide'); dd.classList.add('hide'); } dl.appendChild(dt); dl.appendChild(dd); });
+    box.appendChild(dl);
+  }
+  else if (s.type==='round'){
+    const dec = decText(s.n, s.d), eq = el('div',{class:'eq'});
+    if (step<2){ eq.appendChild(document.createTextNode(s.n + ' ÷ ' + s.d + ' = ')); eq.appendChild(el('span',{class:'q'}, step===0 ? '?' : dec)); }
+    else { eq.appendChild(document.createTextNode(dec + ' ≈ ')); eq.appendChild(el('span',{class:'q'}, pctOf(s.n,s.d) + '%')); }
+    box.appendChild(eq);
+    box.appendChild(el('p',{class:'lead'}, s.leads[step]));
+    if (step===2 && s.mistake) box.appendChild(el('p',{class:'sub'}, s.mistake));
+  }
+  else if (s.type==='table'){
+    if (s.pre) box.appendChild(el('p',{class:'sub'}, s.pre));
+    const stage = el('div',{class:'stage'});
+    const left = el('div',{class:'col tcol'});
+    const cur = step>0 ? s.steps[step-1] : null;
+    left.appendChild(buildTable(s, stepState(s, step), false));
+    const work = el('div',{class:'work'});
+    pairsOf(cur).forEach(p=>{ if (p.d) work.appendChild(fracEl(s.grid[p.n[0]][p.n[1]], s.grid[p.d[0]][p.d[1]], true)); });
+    work.appendChild(el('p',{class:'note'+(cur&&cur.ok?' ok':'')}, cur ? cur.note : (s.start||'')));
+    left.appendChild(work);
+    stage.appendChild(left);
+    if (s.qs) { stage.classList.add('hasq'); stage.appendChild(questionList(s, cur)); }
+    box.appendChild(stage);
+  }
+  else if (s.type==='explore'){
+    renderExplore(s, box);
+  }
+  main.appendChild(box);
+  main.scrollTop = 0;
+  // dots
+  const dots = $('dots'); dots.innerHTML = '';
+  SCENES.forEach((sc,i)=>{ const b = el('button',{type:'button','aria-label':'Part '+(i+1)+': '+(sc.title||'')}); if (i===si) b.classList.add('on'); b.addEventListener('click',()=>go(i,0)); dots.appendChild(b); });
+  $('prev').disabled = si===0 && step===0;
+  $('next').textContent = (si===SCENES.length-1 && step>=stepsOf(s)) ? 'End' : 'Next ▶';
+  pace();
+  try { history.replaceState(null,'','#part'+(si+1)+'-step'+step); } catch(e) {}
+}
+function pace(){
+  const s = SCENES[si], p = $('pace');
+  const mins = started ? (Date.now()-started)/60000 : 0;
+  if (s.until){ p.textContent = 'Move on by ' + s.until + ':00'; p.classList.toggle('late', mins >= s.until); }
+  else if (s.optional){ p.textContent = 'Optional. Skip if past 20:00'; p.classList.toggle('late', mins >= 20); }
+  else { p.textContent = ''; p.classList.remove('late'); }
+}
+function go(i, k){ si = Math.max(0, Math.min(SCENES.length-1, i)); step = Math.max(0, Math.min(stepsOf(SCENES[si]), k)); render(); }
+function next(){
+  if (!started) started = Date.now();
+  const n = stepsOf(SCENES[si]);
+  if (step < n) { step++; render(); }
+  else if (si < SCENES.length-1) { go(si+1, 0); }
+}
+function prev(){
+  if (step > 0) { step--; render(); }
+  else if (si > 0) { const p = si-1; go(p, stepsOf(SCENES[p])); }
+}
+
+// ---------- events ----------
+main.addEventListener('click', e=>{
+  if (SCENES[si].type!=='explore') return;
+  const x = exState(si);
+  const b = e.target.closest('button[data-act]');
+  if (b){
+    const a = b.dataset.act;
+    if (a==='all' || a==='row' || a==='col'){ x.mode = a; x.reveal = false; }
+    else if (a==='reveal') x.reveal = true;
+    else if (a==='retotal'){ x.mode = null; x.reveal = false; }
+    else if (a==='reset'){ x.cell = null; x.mode = null; x.reveal = false; }
+    render(); return;
+  }
+  const td = e.target.closest('td.pick'); if (!td) return;
+  const r = +td.dataset.r, c = +td.dataset.c, s = SCENES[si];
+  x.cell = [r,c]; x.reveal = false;
+  x.mode = (r===s.grid.length-1 || c===s.grid[0].length-1) ? 'all' : null;
+  render();
+});
+$('next').addEventListener('click', ()=>{ next(); $('next').blur(); });
+$('prev').addEventListener('click', ()=>{ prev(); $('prev').blur(); });
+$('closeHelp').addEventListener('click', ()=>$('help').classList.remove('show'));
+function toggleClock(){ showClock = !showClock; $('timebox').classList.toggle('hidden', !showClock); if (!started) started = Date.now(); pace(); }
+
+document.addEventListener('keydown', e=>{
+  if ($('help').classList.contains('show')){ if (['Escape','h','H','?'].includes(e.key)) $('help').classList.remove('show'); return; }
+  if (e.target.classList && e.target.classList.contains('pick') && (e.key==='Enter' || e.key===' ')) { e.preventDefault(); e.target.click(); return; }
+  if (e.target.tagName==='BUTTON' && (e.key===' ' || e.key==='Enter')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (/^[1-9]$/.test(e.key) && +e.key<=SCENES.length) go(+e.key-1, 0);
+  else if (e.key==='f' || e.key==='F') {
+    try {
+      const p = document.fullscreenElement ? document.exitFullscreen && document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(()=>{});
+    } catch (err) {}
+  }
+  else if (e.key==='t' || e.key==='T') toggleClock();
+  else if (e.key==='r' || e.key==='R') { if (SCENES[si].type==='explore') explore[si] = null; go(si, 0); }
+  else if (e.key==='h' || e.key==='H' || e.key==='?') $('help').classList.add('show');
+});
+
+setInterval(()=>{
+  if (!started) return;
+  const sec = Math.floor((Date.now()-started)/1000);
+  $('clock').textContent = Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  pace();
+}, 1000);
+
+// start from #partN-stepK if present
+(function(){
+  const m = /^#part(\d+)-step(\d+)$/.exec(location.hash);
+  if (m) { si = Math.max(0, Math.min(+m[1]-1, SCENES.length-1)); step = Math.min(+m[2], stepsOf(SCENES[si])); }
+  render();
+})();
+
+// self check of the lesson math (runs once, logs to the console only)
+(function(){
+  for (const s of SCENES) if (s.grid) {
+    const g = s.grid, R = g.length, C = g[0].length;
+    for (let r=0;r<R;r++){ let sum=0; for (let c=0;c<C-1;c++) sum+=g[r][c]; if (sum!==g[r][C-1]) console.error('Row total wrong', s.title, r); }
+    for (let c=0;c<C;c++){ let sum=0; for (let r=0;r<R-1;r++) sum+=g[r][c]; if (sum!==g[R-1][c]) console.error('Column total wrong', s.title, c); }
+  }
+})();
+</script>
+
+</body></html>

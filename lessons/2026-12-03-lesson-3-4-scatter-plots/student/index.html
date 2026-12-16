@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scatter Plots · Lesson 3.4 · Student page</title>
+<style>
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:#f7f9fc;color:#17304f;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dbe4ef;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.brand{font-weight:800;color:#245f9f;font-size:1.05rem;margin-right:auto}
+.name{display:flex;align-items:center;gap:6px;font-weight:700}
+input,textarea,select{font:inherit;color:#17304f;background:#fff;border:2px solid #9fb2c8;border-radius:10px;padding:7px 10px}
+input:focus,textarea:focus,button:focus-visible,.fp:focus-visible{outline:3px solid #e2842b;outline-offset:2px}
+textarea{width:100%;resize:vertical;min-height:2.6em}
+.name input{width:11em}
+button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #245f9f;background:#fff;color:#245f9f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:hover{background:#eaf2fb}button:active{transform:scale(.97)}
+button.pri{background:#245f9f;color:#fff}button.pri:hover{background:#1c4f87}
+button.on{background:#e2842b;border-color:#e2842b;color:#fff}
+button[disabled]{opacity:.45;cursor:default}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:#eef3f9;border-bottom:1px solid #dbe4ef}
+nav button{white-space:nowrap;padding:6px 13px;font-size:.92rem;border-color:#9fb2c8;color:#17304f}
+nav button[aria-current=true]{background:#17304f;border-color:#17304f;color:#fff}
+main{max-width:1250px;margin:0 auto;padding:14px 16px 96px}
+.eb{font-size:.85rem;font-weight:800;color:#c2571a;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:1.7rem;margin:2px 0 10px;line-height:1.15}
+h2{font-size:1.05rem;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.cols.one{grid-template-columns:minmax(0,760px)}
+.fig{position:sticky;top:112px;max-height:calc(100vh - 176px);overflow:auto;background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:10px 12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.fig{position:static;max-height:none}}
+.q{background:#fff;border:1px solid #dbe4ef;border-left:6px solid #245f9f;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.q p{margin:0 0 8px;font-weight:700}
+.q .hint{font-weight:400;color:#4b6079;font-size:.92rem;margin:0 0 6px}
+.note{background:#e8f1fb;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{display:flex;align-items:center;gap:6px;font-weight:600}
+.num{width:7.5em}.unit{width:6.5em}.letter{width:3.6em;text-transform:uppercase}
+.lab{display:block;font-weight:600;margin:6px 0 3px}
+.yn{display:flex;gap:8px;margin-bottom:8px}
+.yn label{display:flex;align-items:center;gap:6px;border:2px solid #9fb2c8;border-radius:999px;padding:5px 16px;font-weight:700;cursor:pointer;background:#fff}
+.yn input{width:1.1em;height:1.1em;margin:0}
+.yn label:has(input:checked){background:#17304f;border-color:#17304f;color:#fff}
+svg.plot{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+svg.plot.tap{cursor:crosshair}
+.tk{font-size:13.5px;fill:#3d5471;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.at{font-size:16px;font-weight:700;fill:#17304f}
+.pl{font-size:15px;font-weight:800;fill:#1456c8;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.fp{cursor:pointer}
+.under{margin-top:8px;font-size:.95rem}
+.pts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.pt{display:inline-flex;align-items:center;border:2px solid #1456c8;border-radius:999px;overflow:hidden;font-weight:700;background:#eef4ff}
+.pt span{padding:2px 10px}.pt button{border:0;border-left:2px solid #1456c8;border-radius:0;padding:2px 10px;background:transparent;color:#1456c8}
+.addpt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px dashed #c7d4e3}
+.addpt input{width:6.2em;padding:5px 8px}.nb{padding:4px 13px;font-size:1rem;min-width:44px}.addpt button,.modes button{padding:5px 13px;font-size:.92rem}
+.modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-weight:700}
+table.dt{border-collapse:separate;border-spacing:2px;width:100%;font-variant-numeric:tabular-nums}
+.dts{display:flex;gap:10px;margin-top:10px}
+.dt th,.dt td{padding:2px 5px;text-align:center;border-radius:6px;font-size:.88rem}
+.dt th{background:#dfe9f5}.dt td{background:#fff;border:1px solid #d5e0ee;font-weight:600}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #dbe4ef;padding:8px 16px;display:flex;align-items:center;gap:10px}
+footer .sp{flex:1;text-align:center;color:#4b6079;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#17304f;color:#fff;padding:7px 16px;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+#calc{position:fixed;right:14px;bottom:66px;z-index:30;width:290px;max-width:calc(100vw - 20px);background:#17304f;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(23,48,79,.35)}
+#calc[hidden]{display:none}
+.chead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin-bottom:8px}
+.chead button{padding:2px 12px;border-color:#fff;background:transparent;color:#fff}
+#cdisp{background:#fff;border-radius:10px;padding:6px 10px;text-align:right;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;outline-offset:2px}
+#chist{font-size:.85rem;color:#4b6079;min-height:1.2em;word-break:break-all}
+#cmain{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.15}
+#cmain.err{font-size:1.05rem;color:#b00020}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ckeys button{border:0;border-radius:10px;padding:11px 0;font-size:1.15rem;background:#e8f1fb;color:#17304f}
+.ckeys button.op{background:#ffd9ad}.ckeys button.eq{background:#e2842b;color:#fff;grid-column:span 2}.ckeys button.fn{background:#c9d8ea}
+.sum{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:14px 18px}
+.sum h2{margin-top:14px;color:#245f9f;border-bottom:1px solid #dbe4ef;padding-bottom:3px}
+.sum dl{margin:0}.sum dt{font-weight:700;margin-top:8px}.sum dd{margin:2px 0 0 0;padding:4px 10px;background:#f1f5fa;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sum dd.none{background:#fff3e2;color:#8a4a0c}.ddb{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.ddb button{padding:2px 12px;font-size:.88rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.small{font-size:.9rem;color:#4b6079}
+@media print{header,nav,footer,#calc,#toast,.bar,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.part{display:none!important}.part.printme{display:block!important}.sum{border:0;padding:0}}
+</style></head><body>
+<header>
+ <span class="brand">Lesson 3.4 · Scatter Plots</span>
+ <label class="name">Name <input id="nm" type="text" maxlength="40" autocomplete="off" placeholder="Your name"></label>
+ <button id="cbtn" aria-expanded="false" aria-controls="calc">Calculator</button>
+</header>
+<nav id="nav" aria-label="Parts of the lesson"></nav>
+<main id="main"></main>
+<footer><button id="bk">Back</button><span class="sp" id="pg" aria-live="polite"></span><button class="pri" id="nx">Next</button></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<aside id="calc" hidden aria-label="Calculator">
+ <div class="chead"><span>Calculator</span><button id="cx" aria-label="Close calculator">Close</button></div>
+ <div id="cdisp" tabindex="0" aria-label="Calculator display. You can type numbers here."><div id="chist"></div><div id="cmain" aria-live="polite">0</div></div>
+ <div class="ckeys" id="ckeys"></div>
+</aside>
+<script>
+const KEY='dream-l34-student-v1';
+const FORM_LINK='';/*FORM*/
+function formCfg(){try{const u=new URL(FORM_LINK),ids=[...u.searchParams.keys()].filter(k=>/^entry\.\d+$/.test(k));if(!/docs\.google\.com$/.test(u.hostname)||ids.length<2)return null;return {base:u.origin+u.pathname,name:ids[0],ans:ids[1]}}catch(_){return null}}
+let A={name:'',part:0,ans:{},pts:{},pick:{},idk:{}};
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&typeof o=='object'){A=Object.assign(A,o);A.ans=A.ans||{};A.pts=A.pts||{};A.pick=A.pick||{};A.idk=A.idk||{}}}}catch(_){}
+let saveT=null,saveOK=true;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(A));saveOK=true}catch(_){if(saveOK)toast('Your work is not being saved. Keep this tab open.');saveOK=false}},250)}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function fmt(v){return (Math.round(v*100)/100).toLocaleString('en-US').replace('-','−')}
+function fp(v){return String(Math.round(v*100)/100).replace('-','−')}
+let toastT=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ---------- data ---------- */
+const DOG=[[8,5],[10,7],[10,13],[10,15],[11,7],[12,14],[13,16],[14,22],[14,24],[15,24],[16,19],[18,40],[18,54],[19,42],[19.5,48],[20,19],[20.5,54],[21,23],[22,51],[23,52],[25,64],[25,88],[27,74],[27,108]];
+const CARS=[['A',1549,25],['B',1610,20],['C',1737,21],['D',1777,20],['E',1486,23],['F',1962,16],['G',2384,16],['H',1957,19],['I',2212,16],['J',1115,29],['K',2068,18],['L',1663,19],['M',2216,18],['N',1432,25],['O',1987,18],['P',1580,26],['Q',1234,30],['R',1656,23]];
+const CARP=CARS.map(c=>[c[1],c[2]]).concat([[1155,28],[1262,25]]);
+const COAT=[[-5,1550],[-3,1340],[3,1060],[8,1070],[15,680],[21,490],[23,410],[21,510],[17,600],[11,740],[6,940],[-2,1390]];
+const PL={
+ panda:{x0:0,x1:90,xs:12,y0:0,y1:110,ys:25,xl:'age in months',yl:'weight in kilograms',fixed:[[36,82]],flab:{0:'(36, 82)'},mode:'plot',max:1,sx:6,sy:5,xn:'age (months)',yn:'weight (kg)'},
+ dog:{x0:6,x1:30,xs:3,y0:0,y1:116,ys:16,xl:'dog height (inches)',yl:'dog weight (pounds)',fixed:DOG,mode:'none'},
+ car:{x0:1000,x1:2500,xs:250,y0:14,y1:32,ys:2,xl:'weight (kg)',yl:'fuel efficiency (mpg)',fixed:CARP,mode:'pick',modes:true,max:1,sx:4,sy:1,plab:'S',xn:'weight (kg)',yn:'mpg'},
+ coat:{x0:-6,x1:26,xs:2,y0:-200,y1:1700,ys:100,H:480,xl:'temperature (°C)',yl:'coat sales ($)',fixed:[],mode:'plot',max:12,sx:1,sy:10,xn:'temperature (°C)',yn:'coat sales ($)',count:true},
+ sketch:{x0:0,x1:10,xs:1,y0:0,y1:10,ys:1,H:330,noTicks:true,xl:()=>A.ans.s1x||'(your first variable)',yl:()=>A.ans.s1y||'(your second variable)',fixed:[],mode:'plot',max:30,sx:.5,sy:.5,noCoords:true,noAdd:true}
+};
+const MODE={car:'pick'},SEL={};
+
+/* ---------- page parts ---------- */
+function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||2)+'" placeholder="'+esc(ph||'Type your answer')+'" aria-label="'+esc(ph||'Your answer')+'"></textarea>'}
+function inp(k,cls,ph,lab,extra){return '<input data-k="'+k+'" class="'+cls+'" type="text" placeholder="'+esc(ph||'')+'" aria-label="'+esc(lab||ph||'Answer')+'" autocomplete="off" '+(extra||'')+'>'}
+function dtable(heads,rows,split){const per=Math.ceil(rows.length/split);let h='<div class="dts">';for(let j=0;j<split;j++){h+='<table class="dt"><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr>';for(let i=j*per;i<Math.min(rows.length,(j+1)*per);i++)h+='<tr>'+rows[i].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>';h+='</table>'}return h+'</div>'}
+const PARTS=[
+{nav:'Do Now',eb:'Do Now · silent, on your own',t:'Giant pandas',fig:'<div id="plot-panda"></div>',body:
+ '<div class="q"><p>1. A giant panda lives in a zoo. What does the point on the graph tell you about the panda? Write a full sentence.</p>'+ta('dn1','The panda is ...')+'</div>'+
+ '<div class="q"><p>2. Another giant panda is 6 years old and weighs 40 kg. Add a point to the graph to show this panda.</p><p class="hint">Tap the graph to put your point. Tap a different spot to move it, or use the arrow buttons under the graph.</p></div>'},
+{nav:'Guided Example',eb:'Guided Example · notes',t:'What is a scatter plot?',fig:'<div id="plot-dog"></div>',body:
+ '<div class="note">A scatter plot is a kind of graph that shows a dataset made of two numerical variables. In the example before, these two variables were age and weight. One variable is plotted as the <i>x</i>-coordinate, and the other is plotted on the <i>y</i>-coordinate.</div>'+
+ '<div class="q"><p>Data pairs are represented as ...</p>'+inp('ge1','','','Data pairs are represented as','style="width:100%"')+'</div>'+
+ '<div class="q"><p>In this example, what are the two variables?</p>'+inp('ge2','','','The two variables','style="width:100%"')+'</div>'+
+ '<div class="q"><p>In this example, each plotted point corresponds to ...</p>'+inp('ge3','','','Each plotted point corresponds to','style="width:100%"')+'<p style="margin-top:10px">... and the coordinates of each point tell us ...</p>'+inp('ge4','','','The coordinates of each point tell us','style="width:100%"')+'</div>'},
+{nav:'Activity 1',eb:'Activity 1',t:'Reading scatter plots',fig:'<div id="plot-car"></div>'+dtable(['car','weight (kg)','fuel efficiency (mpg)'],CARS.map(c=>[c[0],c[1].toLocaleString('en-US'),String(c[2])]),2),body:
+ '<div class="q"><p>1. Which point in the scatter plot represents Car L\'s measurements? Circle it.</p><p class="hint">Choose "Circle Car L" above the graph. Then tap the point.</p></div>'+
+ '<div class="q"><p>2. What is the fuel efficiency of the car with the greatest weight? Which letter represents the car?</p><div class="row"><label>Car letter '+inp('a1q2l','letter','','Car letter','maxlength="1"')+'</label><label>Fuel efficiency '+inp('a1q2v','num','number','Fuel efficiency number','inputmode="decimal"')+inp('a1q2u','unit','unit','Unit for fuel efficiency')+'</label></div></div>'+
+ '<div class="q"><p>3. What is the weight of the car with the greatest fuel efficiency?</p><div class="row"><label>Weight '+inp('a1q3v','num','number','Weight number','inputmode="decimal"')+inp('a1q3u','unit','unit','Unit for weight')+'</label></div></div>'+
+ '<div class="q"><p>4. Car S weighs 1,912 kilograms and gets 16 miles per gallon. On the scatter plot, plot and label a point that represents Car S\'s measurements.</p><p class="hint">Choose "Plot Car S" above the graph. Then type the two numbers under the graph, or tap the graph and use the arrows.</p></div>'+
+ '<div class="q"><p>5. Based on the data, do you think there is an association between car weight and fuel efficiency? Explain your reasoning.</p><div class="yn" role="radiogroup" aria-label="Is there an association?"><label><input type="radio" name="a1q5" data-k="a1q5" value="Yes">Yes</label><label><input type="radio" name="a1q5" data-k="a1q5" value="No">No</label></div>'+ta('a1q5r','My reason: ...')+'</div>'+
+ '<div class="q"><p>6. The table and the scatter plot are both representations of the same data. What are the benefits of each representation?</p><label class="lab" for="a1q6t">The table is good for ...</label><textarea id="a1q6t" data-k="a1q6t" rows="2"></textarea><label class="lab" for="a1q6s">The scatter plot is good for ...</label><textarea id="a1q6s" data-k="a1q6s" rows="2"></textarea></div>'},
+{nav:'Activity 2',eb:'Activity 2',t:'Creating scatter plots',fig:'<div id="plot-coat"></div>'+dtable(['temperature (°C)','coat sales ($)'],COAT.map(c=>[String(c[0]).replace('-','−'),c[1].toLocaleString('en-US')]),2),body:
+ '<div class="q"><p>1. On the axes, create a scatter plot of the data from the table.</p><p class="hint">Each row is one point. Tap the graph to add a point. Then use the arrow buttons under the graph to move it to the exact spot. You can also type the two numbers under the graph.</p></div>'+
+ '<div class="q"><p>2. What does the point (15, 680) represent? Write a full sentence.</p>'+ta('a2q2','In the month when ...')+'</div>'+
+ '<div class="q"><p>3. For the month with the lowest average temperature, find the total amount made from coat sales. Explain how you used the table to find this information.</p><div class="row"><label>Coat sales $ '+inp('a2q3v','num','number','Coat sales in dollars','inputmode="decimal"')+'</label></div>'+ta('a2q3r','How I used the table: ...')+'</div>'+
+ '<div class="q"><p>4. Based on the data, predict what the coat sales would be in a month where the average temperature is 18°C. Plot this prediction on the graph, and circle the point.</p><div class="row"><label>My prediction $ '+inp('a2q4','num','number','Predicted coat sales in dollars','inputmode="decimal"')+'</label></div><p class="hint" style="margin-top:6px">When you type a number, your prediction shows on the graph with a circle.</p></div>'},
+{nav:'Synthesis',eb:'Lesson Synthesis',t:'What goes on a scatter plot?',fig:'<h2>Your sketch</h2><div id="plot-sketch"></div>',body:
+ '<div class="q"><p>1. What kind of data can be put on a scatter plot? Come up with an example, and then create a sketch of this scatter plot.</p>'+ta('s1','Data that ...')+'<p style="margin-top:10px">My example. Name your two variables:</p><div class="row"><label>Bottom axis '+inp('s1x','','first variable','First variable, bottom axis')+'</label><label>Side axis '+inp('s1y','','second variable','Second variable, side axis')+'</label></div><p class="hint" style="margin-top:6px">Then tap the sketch to add points.</p></div>'+
+ '<div class="q"><p>2. What kind of data <b>cannot</b> be put on a scatter plot? Come up with an example.</p>'+ta('s2','Data that ...')+'</div>'},
+{nav:'My answers',eb:'Check your work',t:'My answers',one:true,body:'<div id="summary"></div>'}
+];
+const QL=[
+ ['Do Now'],['1. What does the point tell you about the panda?','dn1'],['2. My point for the 6 year old panda',{pts:'panda'}],
+ ['Guided Example'],['Data pairs are represented as ...','ge1'],['The two variables','ge2'],['Each plotted point corresponds to ...','ge3'],['The coordinates of each point tell us ...','ge4'],
+ ['Activity 1'],['1. The point I circled for Car L',{pick:'car'}],['2. Heaviest car: letter and fuel efficiency',{join:['a1q2l','a1q2v','a1q2u']}],['3. Weight of the car with the greatest fuel efficiency',{join:['a1q3v','a1q3u']}],['4. My point for Car S',{pts:'car'}],['5. Is there an association?',{join:['a1q5','a1q5r'],sep:'. '}],['6. The table is good for ...','a1q6t'],['6. The scatter plot is good for ...','a1q6s'],
+ ['Activity 2'],['1. Points I plotted',{pts:'coat',of:12}],['2. What the point (15, 680) represents','a2q2'],['3. Coat sales in the coldest month ($)','a2q3v'],['3. How I used the table','a2q3r'],['4. My prediction for 18°C ($)','a2q4'],
+ ['Synthesis'],['1. Data that can go on a scatter plot','s1'],['1. My two variables',{join:['s1x','s1y'],sep:' and ',need:2}],['2. Data that cannot go on a scatter plot','s2']
+];
+
+/* ---------- graphs ---------- */
+function geom(P){const W=600,H=P.H||420,L=74,R=24,T=20,B=58;return {W,H,L,R,T,B,pw:W-L-R,ph:H-T-B}}
+function drawPlot(id){const P=PL[id],el=$('plot-'+id);if(!el)return;const g=geom(P),{W,H,L,T,pw,ph}=g;
+ const X=x=>L+(x-P.x0)/(P.x1-P.x0)*pw,Y=y=>T+ph-(y-P.y0)/(P.y1-P.y0)*ph,ax=P.x0<0?0:P.x0,ay=P.y0<0?0:P.y0;
+ const xl=typeof P.xl=='function'?P.xl():P.xl,yl=typeof P.yl=='function'?P.yl():P.yl,mode=P.modes?MODE[id]:P.mode,my=A.pts[id]||[];
+ let h='';
+ if(P.modes)h+='<div class="modes" role="group" aria-label="What tapping the graph does"><span>Tapping will:</span><button data-mode="'+id+':pick" class="'+(mode=='pick'?'on':'')+'" aria-pressed="'+(mode=='pick')+'">Circle Car L</button><button data-mode="'+id+':plot" class="'+(mode=='plot'?'on':'')+'" aria-pressed="'+(mode=='plot')+'">Plot Car S</button></div>';
+ h+='<svg viewBox="0 0 '+W+' '+H+'" class="plot'+(mode!='none'?' tap':'')+'" data-plot="'+id+'" role="group" aria-label="Scatter plot. Bottom axis: '+esc(xl)+'. Side axis: '+esc(yl)+'.">';
+ h+='<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="#fff"/>';let tx='';
+ for(let x=P.x0;x<=P.x1+1e-9;x+=P.xs){h+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+ph)+'" stroke="#dbe4ef"/>';if(!P.noTicks)tx+='<text x="'+X(x)+'" y="'+(Y(ay)+17)+'" text-anchor="middle" class="tk">'+fmt(x)+'</text>'}
+ for(let y=P.y0;y<=P.y1+1e-9;y+=P.ys){h+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+pw)+'" y2="'+Y(y)+'" stroke="#dbe4ef"/>';if(!P.noTicks)tx+='<text x="'+(L-7)+'" y="'+(Y(y)+4.5)+'" text-anchor="end" class="tk">'+fmt(y)+'</text>'}
+ h+='<line x1="'+X(ax)+'" y1="'+T+'" x2="'+X(ax)+'" y2="'+(T+ph)+'" stroke="#17304f" stroke-width="2.2"/><line x1="'+L+'" y1="'+Y(ay)+'" x2="'+(L+pw)+'" y2="'+Y(ay)+'" stroke="#17304f" stroke-width="2.2"/>'+tx;
+ h+='<text x="'+(L+pw/2)+'" y="'+(H-9)+'" text-anchor="middle" class="at">'+esc(xl)+'</text><text transform="translate(17,'+(T+ph/2)+') rotate(-90)" text-anchor="middle" class="at">'+esc(yl)+'</text>';
+ const pk=A.pick[id];
+ P.fixed.forEach((p,i)=>{const cx=X(p[0]),cy=Y(p[1]);
+  if(mode=='pick')h+='<circle class="fp" data-fp="'+id+':'+i+'" tabindex="0" role="button" aria-pressed="'+(pk===i)+'" aria-label="Point '+(i+1)+' of '+P.fixed.length+'" cx="'+cx+'" cy="'+cy+'" r="13" fill="transparent"/>';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#17304f" pointer-events="none"/>';
+  if(pk===i)h+='<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="none" stroke="#d21f3c" stroke-width="3.5" pointer-events="none"/>';
+  if(P.flab&&P.flab[i])h+='<text x="'+(cx+12)+'" y="'+(cy-10)+'" class="pl" style="fill:#17304f">'+esc(P.flab[i])+'</text>'});
+ const sel=(SEL[id]!=null&&my[SEL[id]])?SEL[id]:-1;
+ my.forEach((p,pi)=>{const cx=X(p[0]),cy=Y(p[1]);if(pi==sel&&P.max!=1&&!P.noCoords)h+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#1456c833" stroke="#1456c8" stroke-width="2" stroke-dasharray="4 3"/>';h+='<circle cx="'+cx+'" cy="'+cy+'" r="7.5" fill="#1456c8" stroke="#fff" stroke-width="2"/>';
+  const t=P.plab||(P.noCoords||(my.length>4&&pi!=sel)?'':'('+fp(p[0])+', '+fp(p[1])+')');if(t)h+='<text x="'+(cx+(cx>W-140?-12:12))+'" y="'+(cy-10)+'" text-anchor="'+(cx>W-140?'end':'start')+'" class="pl">'+esc(t)+'</text>'});
+ if(id=='coat'){const v=parseFloat(String(A.ans.a2q4||'').replace(/[$,\s]/g,''));if(isFinite(v)&&v>=P.y0&&v<=P.y1){const cx=X(18),cy=Y(v);h+='<circle cx="'+cx+'" cy="'+cy+'" r="7.5" fill="#e2842b" stroke="#fff" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="16" fill="none" stroke="#d21f3c" stroke-width="3.5"/><text x="'+(cx+20)+'" y="'+(cy-12)+'" class="pl" style="fill:#8a4a0c">my prediction</text>'}}
+ h+='</svg><div class="under">';
+ if(mode=='pick')h+='<div>'+(pk==null?'No point circled yet.':'You circled one point. Tap it again to take the circle off.')+'</div>';
+ if(mode=='plot'){
+  if(P.count)h+='<div><b>Points plotted: '+my.length+' of '+P.max+'</b></div>';
+  if(!P.noCoords){const p=sel>=0?my[sel]:null;
+   if(p)h+='<div class="pts"><span>'+(P.plab?'Car S is at':'This point is')+' <b>('+fp(p[0])+', '+fp(p[1])+')</b>. Move it:</span>'+[['←',-1,0,'left'],['→',1,0,'right'],['↑',0,1,'up'],['↓',0,-1,'down']].map(n=>'<button class="nb" data-nudge="'+id+':'+n[1]+':'+n[2]+'" aria-label="Move the point '+n[3]+'">'+n[0]+'</button>').join('')+'<button class="nb" data-rm="'+id+':'+sel+'">Remove</button></div>';
+   else h+='<div class="pts"><span>'+(my.length?'Tap one of your points to move it or remove it.':'No point yet.')+'</span></div>'}
+  else h+='<div class="pts"><span>'+my.length+' point'+(my.length==1?'':'s')+' on your sketch.</span>'+(my.length?'<button data-clr="'+id+'" style="padding:3px 12px;font-size:.9rem">Clear sketch</button>':'')+'</div>';
+  if(!P.noAdd)h+='<div class="addpt"><span>Or type it:</span><label>'+esc(P.xn)+' <input type="text" inputmode="decimal" id="ax-'+id+'" autocomplete="off"></label><label>'+esc(P.yn)+' <input type="text" inputmode="decimal" id="ay-'+id+'" autocomplete="off"></label><button data-addpt="'+id+'">Add point</button></div>'}
+ el.innerHTML=h+'</div>'}
+function addPoint(id,x,y,exact){const P=PL[id];if(!(x>=P.x0&&x<=P.x1&&y>=P.y0&&y<=P.y1)){toast('That point is off the graph. Check your numbers.');return false}
+ const a=A.pts[id]||(A.pts[id]=[]);
+ if(a.some(p=>p[0]==x&&p[1]==y)){toast('That point is already on the graph.');return false}
+ if(P.max==1)a.length=0;else if(a.length>=P.max){toast('You already have '+P.max+' points. Tap a point, then Remove, to take one off.');return false}
+ a.push([x,y]);SEL[id]=a.length-1;save();drawPlot(id);return true}
+function tapPlot(svg,e){const id=svg.dataset.plot,P=PL[id],mode=P.modes?MODE[id]:P.mode;if(mode=='none')return;
+ const g=geom(P),m=svg.getScreenCTM();if(!m)return;const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const s=q.matrixTransform(m.inverse());
+ const X=x=>g.L+(x-P.x0)/(P.x1-P.x0)*g.pw,Y=y=>g.T+g.ph-(y-P.y0)/(P.y1-P.y0)*g.ph;
+ if(mode=='pick'){let best=-1,bd=22;P.fixed.forEach((p,i)=>{const d=Math.hypot(X(p[0])-s.x,Y(p[1])-s.y);if(d<bd){bd=d;best=i}});
+  if(best<0){toast('Tap right on a point to circle it.');return}A.pick[id]=A.pick[id]===best?null:best;save();drawPlot(id);return}
+ if(s.x<g.L-12||s.x>g.L+g.pw+12||s.y<g.T-12||s.y>g.T+g.ph+12)return;
+ const a=A.pts[id]||[];let hit=-1,hd=8;a.forEach((p,i)=>{const d=Math.hypot(X(p[0])-s.x,Y(p[1])-s.y);if(d<hd){hd=d;hit=i}});
+ if(hit>=0&&P.max!=1){if(P.noCoords){a.splice(hit,1);save()}else SEL[id]=hit;drawPlot(id);return}
+ let x=P.x0+(s.x-g.L)/g.pw*(P.x1-P.x0),y=P.y0+(g.T+g.ph-s.y)/g.ph*(P.y1-P.y0);
+ x=Math.round(x/P.sx)*P.sx;y=Math.round(y/P.sy)*P.sy;x=Math.min(P.x1,Math.max(P.x0,x));y=Math.min(P.y1,Math.max(P.y0,y));
+ addPoint(id,+x.toFixed(4),+y.toFixed(4))}
+function numIn(v){v=String(v).trim().replace(/−/g,'-').replace(/[$,\s]/g,'');return /^-?(\d+\.?\d*|\.\d+)$/.test(v)?parseFloat(v):NaN}
+
+/* ---------- build ---------- */
+$('main').innerHTML=PARTS.map((p,i)=>'<section class="part" id="p'+i+'" hidden aria-labelledby="h'+i+'"><div class="eb">'+esc(p.eb)+'</div><h1 id="h'+i+'" tabindex="-1">'+esc(p.t)+'</h1><div class="cols'+(p.fig?'':' one')+'">'+(p.fig?'<div class="fig">'+p.fig+'</div>':'')+'<div>'+p.body+'</div></div></section>').join('');
+$('nav').innerHTML=PARTS.map((p,i)=>'<button data-go="'+i+'">'+esc(p.nav)+'</button>').join('');
+function fill(){document.querySelectorAll('[data-k]').forEach(e=>{const v=A.ans[e.dataset.k];if(e.type=='radio')e.checked=(v===e.value);else e.value=v==null?'':v});$('nm').value=A.name||''}
+function show(i,focus){i=Math.max(0,Math.min(PARTS.length-1,i));A.part=i;save();
+ PARTS.forEach((p,j)=>{$('p'+j).hidden=j!=i});document.querySelectorAll('#nav button').forEach((b,j)=>b.setAttribute('aria-current',j==i?'true':'false'));
+ $('bk').disabled=i==0;$('nx').disabled=i==PARTS.length-1;$('pg').textContent='Part '+(i+1)+' of '+PARTS.length+' · '+PARTS[i].nav;
+ if(i==PARTS.length-1)summary();window.scrollTo(0,0);const nb=document.querySelector('#nav button[aria-current=true]');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(focus)$('h'+i).focus({preventScroll:true})}
+function val(k){const v=A.ans[k];return v==null?'':String(v).trim()}
+function answer(it){if(typeof it=='string')return val(it);
+ if(it.pts){const a=A.pts[it.pts]||[];if(!a.length)return '';const s=a.map(p=>'('+fp(p[0])+', '+fp(p[1])+')').join('  ');return it.of?a.length+' of '+it.of+' points: '+s:s}
+ if(it.pick){const i=A.pick[it.pick];if(i==null)return '';const p=PL[it.pick].fixed[i];return 'The point at about ('+fp(p[0])+', '+fp(p[1])+')'}
+ if(it.join){const v=it.join.map(val),n=v.filter(Boolean).length;if(!n||(it.need&&n<it.need&&0))return v.filter(Boolean).join(it.sep||' ');return v.filter(Boolean).join(it.sep||' ')}return ''}
+const IDK="I don't know";
+function ansOf(r,qi){return answer(r[1])||(A.idk[qi]?IDK:'')}
+function answersText(){let t='',sec='';QL.forEach((r,qi)=>{if(r.length==1){sec=r[0];t+='\n== '+sec+' ==\n';return}const a=ansOf(r,qi);t+=r[0]+'\n   '+(a||'(no answer)')+'\n'});return t.trim()}
+function sendForm(){const f=formCfg();if(!f)return;if(QL.some((r,qi)=>r.length>1&&!ansOf(r,qi))){summary();return}if(!A.name.trim()){toast('Type your name at the top first.');$('nm').focus();return}let t=answersText();if(t.length>3800)t=t.slice(0,3800)+'\n(cut off: too long)';
+ const url=f.base+'?usp=pp_url&'+f.name+'='+encodeURIComponent(A.name.trim())+'&'+f.ans+'='+encodeURIComponent(t);const w=window.open(url,'_blank','noopener');if(!w)location.href=url}
+function summary(){let done=0,tot=0,part=-1,open=false,h='<div class="sum"><div><b>Name:</b> '+(A.name?esc(A.name):'<span style="color:#b00020">No name yet. Type your name at the top.</span>')+'</div><div class="small">Lesson 3.4 · Scatter Plots · '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div>';
+ QL.forEach((r,qi)=>{if(r.length==1){if(open)h+='</dl>';part++;h+='<h2>'+esc(r[0])+'</h2><dl>';open=true;return}tot++;const real=answer(r[1]),a=real||(A.idk[qi]?IDK:'');if(a)done++;
+  h+='<dt>'+esc(r[0])+'</dt><dd class="'+(a?'':'none')+'">'+(a?esc(a):'No answer yet')+(real?'':' <span class="noprint ddb"><button data-go="'+part+'">Go to this part</button>'+(a?'<button data-idk="'+qi+'">Take back "I don\'t know"</button>':'<button data-idk="'+qi+'">I don\'t know</button>')+'</span>')+'</dd>'});
+ if(open)h+='</dl>';h+='</div>';const left=tot-done,f=formCfg(),ready=left==0&&A.name.trim();
+ let top='<div class="bar"><b>You answered '+done+' of '+tot+'.</b>'+(f&&ready?'<button class="pri" id="sf">Send to my teacher</button>':'')+'<button'+(f?'':' class="pri"')+' id="pr">Print or save as PDF</button><button id="rs">Start over</button></div>';
+ if(f)top+='<p class="noprint '+(ready?'small':'note')+'">'+(ready?'Click Send to my teacher. A form opens with your answers in it. Then click Submit on the form.':'<b>You can send your work when every question has an answer.</b> '+(left?left+' question'+(left==1?' is':'s are')+' left. ':'')+(A.name.trim()?'':'Type your name at the top. ')+(left?'If you tried and do not know one, click "I don\'t know" next to it.':''))+'</p>';
+ else top+='<p class="small noprint">Your work is saved on this device only. Your teacher cannot see it from another computer, so show this screen to your teacher.</p>';
+ $('summary').innerHTML=top+'<div id="rsbox" class="note" hidden><b>Erase all of your answers?</b> <button id="rsy">Yes, erase</button> <button id="rsn" class="pri">No, keep them</button></div>'+h}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='nm'){A.name=t.value;save();if(A.part==PARTS.length-1){clearTimeout(window._nt);window._nt=setTimeout(summary,400)}return}const k=t.dataset&&t.dataset.k;if(!k)return;
+ if(t.type=='radio'){if(t.checked)A.ans[k]=t.value}else A.ans[k]=t.value;save();if(k=='a2q4')drawPlot('coat');if(k=='s1x'||k=='s1y')drawPlot('sketch')});
+document.addEventListener('pointerdown',e=>{const svg=e.target.closest&&e.target.closest('svg[data-plot]');if(svg){tapPlot(svg,e)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go!=null)show(+d.go,true);
+ else if(d.idk!=null){if(A.idk[d.idk])delete A.idk[d.idk];else A.idk[d.idk]=true;save();summary()}
+ else if(d.mode){const [id,m]=d.mode.split(':');MODE[id]=m;drawPlot(id);const nb=document.querySelector('[data-mode="'+d.mode+'"]');if(nb)nb.focus()}
+ else if(d.rm){const [id,i]=d.rm.split(':');(A.pts[id]||[]).splice(+i,1);SEL[id]=null;save();drawPlot(id)}
+ else if(d.nudge){const [id,dx,dy]=d.nudge.split(':'),P=PL[id],a=A.pts[id]||[],p=a[SEL[id]];if(!p)return;const nx=+(p[0]+dx*P.sx).toFixed(4),ny=+(p[1]+dy*P.sy).toFixed(4);
+  if(nx<P.x0||nx>P.x1||ny<P.y0||ny>P.y1){toast('That is the edge of the graph.');return}if(a.some(q=>q!==p&&q[0]==nx&&q[1]==ny)){toast('Another point is already there.');return}
+  p[0]=nx;p[1]=ny;save();drawPlot(id);const nb=document.querySelector('[data-nudge="'+d.nudge+'"]');if(nb)nb.focus()}
+ else if(d.clr){A.pts[d.clr]=[];save();drawPlot(d.clr)}
+ else if(d.addpt){const id=d.addpt,x=numIn($('ax-'+id).value),y=numIn($('ay-'+id).value);if(isNaN(x)||isNaN(y)){toast('Type two numbers first.');return}if(addPoint(id,x,y)){const f=$('ax-'+id);if(f)f.focus()}}
+ else if(b.id=='bk')show(A.part-1,true);else if(b.id=='nx')show(A.part+1,true);
+ else if(b.id=='pr'){document.querySelectorAll('.part').forEach(p=>p.classList.remove('printme'));$('p'+(PARTS.length-1)).classList.add('printme');window.print()}
+ else if(b.id=='sf')sendForm();
+ else if(b.id=='rs'){$('rsbox').hidden=false;$('rsn').focus()}
+ else if(b.id=='rsn'){$('rsbox').hidden=true}
+ else if(b.id=='rsy'){const n=A.name;A={name:n,part:PARTS.length-1,ans:{},pts:{},pick:{},idk:{}};save();fill();Object.keys(PL).forEach(drawPlot);summary();toast('Your answers were erased.')}
+ else if(b.id=='cbtn')calcToggle();else if(b.id=='cx')calcToggle(false);
+ else if(d.ck!=null)cpress(d.ck)});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(t.classList&&t.classList.contains('fp')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const [id,i]=t.dataset.fp.split(':');A.pick[id]=A.pick[id]===+i?null:+i;save();drawPlot(id);const n=document.querySelector('[data-fp="'+id+':'+i+'"]');if(n)n.focus();return}
+ if(t.id&&/^a[xy]-/.test(t.id)&&e.key=='Enter'){e.preventDefault();const b=document.querySelector('[data-addpt="'+t.id.slice(3)+'"]');if(b)b.click();return}
+ if(t.closest&&t.closest('#calc')){if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k=='Escape'){calcToggle(false);return}
+  if(k=='Tab')return;if(t.tagName=='BUTTON'&&(k=='Enter'||k==' '))return;
+  const map={'*':'×','x':'×','X':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'⌫','Delete':'C','c':'C','C':'C'};
+  const c=map[k]||(/^[0-9.+()%]$/.test(k)?k:null);if(c){e.preventDefault();cpress(c)}}});
+
+/* ---------- calculator ---------- */
+let cx='',cres=null,cjust=false;
+const CK=[['C','fn','Clear'],['⌫','fn','Backspace'],['(','fn','Open parenthesis'],[')','fn','Close parenthesis'],['7'],['8'],['9'],['÷','op','Divide'],['4'],['5'],['6'],['×','op','Times'],['1'],['2'],['3'],['−','op','Minus'],['0'],['.',null,'Decimal point'],['%','fn','Percent'],['+','op','Plus'],['Ans','fn','Last answer'],['±','fn','Make negative'],['=','eq','Equals']];
+$('ckeys').innerHTML=CK.map(k=>'<button data-ck="'+k[0]+'" class="'+(k[1]||'')+'"'+(k[2]?' aria-label="'+k[2]+'"':'')+'>'+k[0]+'</button>').join('');
+function calcEval(s){let i=0;s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s+/g,'');if(!s)throw 0;
+ function post(v){while(s[i]=='%'){i++;v=v/100}return v}
+ function prim(){if(s[i]=='('){i++;const v=expr();if(s[i]!=')')throw 0;i++;return post(v)}if(s[i]=='-'){i++;return -prim()}if(s[i]=='+'){i++;return prim()}
+  const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return post(parseFloat(m[0]))}
+ function term(){let v=prim();for(;;){if(s[i]=='('){v*=prim();continue}if(s[i]=='*'||s[i]=='/'){const o=s[i++],r=prim();if(o=='/'){if(r===0)throw 'div0';v/=r}else v*=r;continue}break}return v}
+ function expr(){let v=term();while(s[i]=='+'||s[i]=='-'){const o=s[i++],r=term();v=o=='+'?v+r:v-r}return v}
+ const v=expr();if(i<s.length)throw 0;if(!isFinite(v))throw 0;return v}
+function cfmt(v){let r=Number(v.toPrecision(12));if(Object.is(r,-0))r=0;let t=String(r);if(/e/.test(t))return t;return t.replace('-','−')}
+function cshow(err){const m=$('cmain');m.classList.toggle('err',!!err);m.textContent=err||(cjust?cfmt(cres):(cx||'0'))}
+function cpress(k){const ops='+−×÷';
+ if(k=='C'){cx='';cjust=false;$('chist').textContent='';cshow();return}
+ if(k=='⌫'){if(cjust){cx='';cjust=false;$('chist').textContent=''}else cx=cx.slice(0,-1);cshow();return}
+ if(k=='='){if(cjust||!cx)return;let open=(cx.match(/\(/g)||[]).length-(cx.match(/\)/g)||[]).length,ex=cx;while(open-->0)ex+=')';
+  try{const v=calcEval(ex);cres=v;$('chist').textContent=ex+' =';cx='';cjust=true;cshow()}catch(er){cshow(er=='div0'?'You cannot divide by 0.':'Check what you typed.')}return}
+ if(k=='Ans'){if(cres==null)return;if(cjust){cx='';cjust=false}if(/[0-9.)%]$/.test(cx))cx+='×';cx+=cfmt(cres);cshow();return}
+ if(k=='±'){if(cjust){cx='−('+cfmt(cres)+')';cjust=false}else if(cx.startsWith('−(')&&cx.endsWith(')')){cx=cx.slice(2,-1)}else cx=cx?'−('+cx+')':'−';cshow();return}
+ if(cx.length>=40&&!cjust){toast('That is too long for the calculator.');return}
+ if(ops.includes(k)){if(cjust){cx=cfmt(cres);cjust=false}if(!cx&&k!='−')return;if(cx&&ops.includes(cx.slice(-1))&&!(k=='−'&&'×÷'.includes(cx.slice(-1))))cx=cx.slice(0,-1);if(!cx&&k!='−')return;cx+=k;cshow();return}
+ if(k=='%'){if(cjust){cx=cfmt(cres);cjust=false}if(!/[0-9.)%]$/.test(cx))return;cx+=k;cshow();return}
+ if(cjust){cx='';cjust=false;$('chist').textContent=''}
+ if(k=='.'){const m=/(\d*\.?\d*)$/.exec(cx)[1];if(m.includes('.'))return;if(!m)cx+='0'}
+ cx+=k;cshow()}
+function calcToggle(v){const c=$('calc'),open=v==null?c.hidden:v;c.hidden=!open;$('cbtn').setAttribute('aria-expanded',open?'true':'false');$('cbtn').classList.toggle('on',open);if(open)$('cdisp').focus();else $('cbtn').focus()}
+
+fill();Object.keys(PL).forEach(drawPlot);show(A.part||0);
+</script></body></html>

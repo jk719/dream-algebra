@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach · Lesson 4.3H · Absolute Value and Transformations</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#f7f9fc;color:#17304f;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 26px;gap:12px}
+.brand{font-weight:800;font-size:19px;color:#245f9f}.tag{font-size:14px;color:#5b7088}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;color:#245f9f;display:none}
+main{flex:1;display:flex;gap:26px;padding:4px 30px 8px;min-height:0;overflow:auto}
+.left{flex:1;min-width:0}.right{flex:1.12;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+main.notbl .right{display:none}
+.eb{font-size:16px;font-weight:700;color:#c2571a;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(26px,3.4vw,44px);margin:4px 0 10px;line-height:1.08}
+.line{font-size:clamp(16px,1.75vw,23px);margin:5px 0;line-height:1.3}
+.q{font-size:clamp(18px,2vw,26px);font-weight:800;margin:8px 0 6px;padding:10px 14px;border-radius:12px;background:#17304f;color:#fff;line-height:1.25}
+.more{font-size:15px;color:#5b7088;margin:6px 0 2px}
+.step{font-size:clamp(18px,2.05vw,27px);margin:7px 0;padding:8px 13px;border-radius:12px;background:#e8f1fb;border-left:6px solid #245f9f;font-weight:600;font-variant-numeric:tabular-nums}
+.step.new{background:#fff3e2;border-left-color:#e2842b}
+table{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed}
+th,td{padding:clamp(7px,1.3vh,16px) 4px;text-align:center;border-radius:10px;font-size:clamp(15px,1.75vw,26px);font-variant-numeric:tabular-nums}
+th{background:#dfe9f5;font-weight:700;font-size:clamp(13px,1.4vw,20px)}
+td{background:#fff;border:2px solid #d5e0ee;font-weight:700}
+td.tot{background:#f1f5fa}td.blank{border-style:dashed;color:transparent}
+td.p{background:#ffe1bd;border-color:#e2842b;box-shadow:0 0 0 3px #e2842b55}
+td.t{background:#cfe2f7;border-color:#245f9f;box-shadow:0 0 0 3px #245f9f55}
+td.nw{animation:pop .5s}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.key{font-size:15px;color:#5b7088}.key b.o{color:#c2571a}.key b.b{color:#245f9f}
+footer{display:flex;align-items:center;gap:10px;padding:9px 26px;border-top:1px solid #dbe4ef;background:#fff}
+button{font:inherit;font-weight:700;font-size:17px;padding:9px 19px;border-radius:999px;border:2px solid #245f9f;background:#fff;color:#245f9f;cursor:pointer;box-shadow:0 1px 2px rgba(23,48,79,.12);transition:background .15s ease,color .15s ease,transform .08s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+button:hover{background:#eaf2fb;box-shadow:0 3px 8px rgba(23,48,79,.16)}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid #e2842b;outline-offset:2px}
+button.pri:hover{background:#1c4f87}button.on:hover{background:#cf7522}
+button.pri{background:#245f9f;color:#fff}.sp{flex:1}.pg{color:#5b7088;font-size:15px}
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;touch-action:none;z-index:5}
+body.pen #ink{pointer-events:auto;cursor:crosshair}
+#wrap{position:relative;flex:1;display:flex;min-height:0}
+button.on{background:#e2842b;border-color:#e2842b;color:#fff}
+.dot{width:30px;height:30px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #9fb2c8;display:none}
+body.pen .dot,body.pen #clr,body.pen #er,body.pen #ui{display:inline-block}
+#er,#ui{display:none}
+body.erase #ink{cursor:cell}
+footer{flex-wrap:wrap;row-gap:6px}
+@media(max-width:1250px){body.pen .pg{display:none}footer button{padding:8px 11px;font-size:15px}}
+.dot.sel{box-shadow:0 0 0 3px #17304f}
+#clr{display:none}
+footer button{padding:9px 14px;font-size:16px}
+.plot{width:100%;height:auto;max-height:66vh;display:block}.plot.wdt{max-height:45vh}
+.plot text{font-family:inherit}.tk{font-size:14px;fill:#3d5471;paint-order:stroke;stroke:#fff;stroke-width:3px;font-variant-numeric:tabular-nums}
+.at{font-size:17px;font-weight:700;fill:#17304f}.pl{font-size:17px;font-weight:800;fill:#17304f;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.ch{font-size:15px;font-weight:800;fill:#8a4a0c}
+.dts{display:flex;gap:10px;width:100%}table.dt{border-spacing:2px}
+.dt th,.dt td{padding:2px 4px;font-size:clamp(12px,1.22vw,18px);border-radius:6px}.dt td{border-width:1px;font-weight:600}
+tr.hr td{background:#ffe1bd;border-color:#e2842b;box-shadow:0 0 0 2px #e2842b55}
+.crowd{margin:8px 0 4px;padding:9px 12px 11px;border-radius:12px;background:#fff;border:2px solid #245f9f}
+.crowd.live{position:relative;z-index:6}
+.crowd.ro{padding:6px 10px 8px;border-width:1px;background:#f4f8fd}
+.ct{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800;color:#245f9f;text-transform:uppercase;letter-spacing:.04em}
+.crow{display:flex;gap:8px;margin:6px 0 8px;flex-wrap:wrap}
+.crow input{flex:1;min-width:150px;font:inherit;font-weight:600;font-size:clamp(17px,1.8vw,24px);padding:7px 12px;border-radius:10px;border:2px solid #9fb2c8;color:#17304f;background:#fff}
+.crow input:focus{outline:3px solid #e2842b;outline-offset:1px;border-color:#245f9f}
+button.mini{font-size:15px;padding:6px 14px}
+button.opt{font-size:clamp(16px,1.6vw,21px);padding:6px 16px;background:#eaf2fb}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{display:inline-flex;align-items:stretch;border-radius:999px;background:#fff3e2;border:2px solid #e2842b;overflow:hidden;animation:pop .35s}
+.chip button{border:0;border-radius:0;background:transparent;box-shadow:none;color:#17304f;font-size:inherit;font-weight:700;padding:4px 12px;text-align:left}
+.chip button:hover{background:#ffe1bd;box-shadow:none}
+.chip button.cm{padding:4px 14px 4px 12px;min-width:38px;text-align:center;border-left:2px solid #e2842b;color:#8a4a0c}
+.chip b{color:#c2571a;margin-left:6px}
+.crowd.ro .chip{border-width:1px;animation:none}.crowd.ro .chip span{padding:2px 10px;font-weight:700}
+.cnone{font-size:15px;color:#5b7088}
+.tight2 h1,.tight2 .eb{display:none}.tight .line,.tight .more{display:none}.tight h1{font-size:clamp(20px,2.3vw,30px);margin:2px 0 6px}.tight .q{font-size:clamp(16px,1.7vw,22px);padding:8px 12px}.tight .chips{gap:5px}.tight .chip button{padding:3px 9px}
+#cd{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(22px,2.6vw,36px);color:#fff;background:#245f9f;border-radius:999px;padding:2px 20px;cursor:pointer;border:0}
+#cd.low{background:#e2842b}#cd.done{background:#d21f3c;animation:blink 1s steps(2,start) 6}
+@keyframes blink{50%{opacity:.35}}
+button.tmr{font-size:15px;padding:5px 14px;border-color:#e2842b;color:#8a4a0c;background:#fff8ee}
+button.tmr:hover{background:#ffe9cc}
+.tmrow{margin:2px 0 6px}
+.ros{margin-top:9px;padding-top:8px;border-top:1px dashed #9fb2c8}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+button.rn{font-size:calc(18px*var(--cz,1));padding:4px 14px;border-color:#9fb2c8;color:#4b6079;background:#fff}
+button.rn.ok{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+button.rn.ok:hover{background:#187a41}
+#ros{position:fixed;z-index:9;inset:0;background:rgba(15,30,50,.6);display:none;align-items:center;justify-content:center}
+#ros>div{background:#fff;padding:22px 26px;border-radius:16px;font-size:18px;line-height:1.5;width:min(520px,92vw)}
+#ros textarea{width:100%;height:210px;font:inherit;font-size:20px;border:2px solid #9fb2c8;border-radius:10px;padding:8px 12px;margin:8px 0}
+#ros select{font:inherit;font-size:18px;padding:5px 10px;border-radius:10px;border:2px solid #9fb2c8}
+#help{position:fixed;z-index:9;inset:0;background:rgba(15,30,50,.6);display:none;align-items:center;justify-content:center}
+#help div{background:#fff;padding:26px 32px;border-radius:16px;font-size:19px;line-height:1.7}
+
+td.blank{color:#9fb2c8!important;font-size:clamp(18px,2vw,30px)}
+table.tt.focus td:not(.p):not(.t):not(.nw):not(.rw):not(.cl):not(.bad){opacity:.25;transition:opacity .3s}
+table.tt.focus th:not(.hh){opacity:.45}
+table.tt.focus.blur td:not(.p):not(.t):not(.nw):not(.rw):not(.cl):not(.bad){filter:blur(6px);opacity:.5;transition:filter .35s,opacity .35s}
+table.tt.focus.blur th.ah{opacity:1}table.tt.focus.blur th:not(.hh):not(.ah){filter:blur(4px);opacity:.55}
+td.rw,td.cl{background:#fff6d1;border-color:#e0b400;box-shadow:0 0 0 4px #f5c40070}
+th.hh{background:#ffd84d!important;color:#17304f;animation:hbeat 1.1s ease-in-out infinite}
+th.rh.hh::before{content:"▶ ";color:#c2571a}
+@keyframes hbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+td.p{background:#ffd3a3!important;border-color:#e2842b!important;animation:pulseO 1.1s ease-in-out infinite;position:relative;z-index:2}
+td.t{background:#bcd8f7!important;border-color:#245f9f!important;animation:pulseB 1.1s ease-in-out infinite;position:relative;z-index:2}
+@keyframes pulseO{0%,100%{box-shadow:0 0 0 3px #e2842b88}50%{box-shadow:0 0 0 11px #e2842b33}}
+@keyframes pulseB{0%,100%{box-shadow:0 0 0 3px #245f9f88}50%{box-shadow:0 0 0 11px #245f9f33}}
+td.nw{background:#cdf3dc!important;border-color:#1f8a4c!important;color:#0f5c30;animation:popg .7s cubic-bezier(.2,1.8,.4,1)}
+@keyframes popg{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+td.nw.p{animation:popg .7s cubic-bezier(.2,1.8,.4,1),pulseO 1.1s .7s ease-in-out infinite}
+td.bad{color:#d21f3c!important;text-decoration:line-through 4px;background:#ffe3e8!important;border-color:#d21f3c!important;animation:shake .5s 2}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.popc{white-space:pre-wrap;margin-top:12px;font-size:clamp(24px,3vw,44px);font-weight:800;background:#17304f;color:#fff;border-radius:18px;padding:12px 26px;text-align:center;font-variant-numeric:tabular-nums;animation:popin .55s cubic-bezier(.2,1.7,.4,1);box-shadow:0 8px 24px rgba(23,48,79,.28)}
+@keyframes popin{0%{transform:scale(.2) translateY(30px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.frac{margin-top:12px;display:flex;align-items:center;gap:20px;background:#fff;border:3px solid #17304f;border-radius:18px;padding:10px 24px;animation:popin .55s cubic-bezier(.2,1.7,.4,1);font-variant-numeric:tabular-nums}
+.frac .lab{font-size:clamp(14px,1.4vw,19px);font-weight:800;text-align:right;line-height:2.4}
+.frac .lab .o{color:#c2571a}.frac .lab .b{color:#245f9f}
+.frac .fr{display:flex;flex-direction:column;align-items:center;font-size:clamp(30px,3.6vw,54px);font-weight:800;line-height:1.15}
+.frac .top{color:#c2571a;border-bottom:5px solid #17304f;padding:0 14px}
+.frac .bot{color:#245f9f;padding:0 14px}
+.frac .eq{font-size:clamp(28px,3.3vw,50px);font-weight:800;color:#17304f}
+.shd{animation:fadein .5s}@keyframes fadein{from{opacity:0}}
+.duo{display:flex;gap:14px;width:100%;align-items:flex-start}.duo>div{flex:1;min-width:0}main.wide .left{flex:.62}main.wide .right{flex:1.38} td.slide,th.slide{animation:slidein .7s cubic-bezier(.2,1.6,.4,1)}@keyframes slidein{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}} .step.ask{background:#f1e8fb;border-left-color:#7a3db8;color:#3d1d66}.popc.askc{background:#7a3db8} .ql{font-size:15px;font-weight:800;fill:#7a3db8;paint-order:stroke;stroke:#fff;stroke-width:3px}
+
+#calc{position:fixed;right:18px;bottom:74px;z-index:8;width:16.5em;font-size:18px;background:#17304f;border-radius:.9em;padding:.5em;box-shadow:0 12px 34px rgba(15,30,50,.5);user-select:none;-webkit-user-select:none}
+#calc[hidden]{display:none}
+#cb2{font-size:15px;padding:5px 16px;white-space:nowrap}
+#clink{display:block;text-align:center;color:#cfe0f5;font-size:.72em;font-weight:700;margin-top:.7em;padding:.15em 0;text-decoration:underline}#clink:hover{color:#fff}
+body.cdk main.wide th{font-size:clamp(11px,1vw,15px);overflow-wrap:anywhere;padding-left:2px;padding-right:2px}body.cdk main.wide .key{font-size:12px}
+#cbar{display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:.85em;padding:.05em .2em .4em .35em;cursor:grab;touch-action:none}
+#cbar span{font-weight:600;opacity:.7;font-size:.82em}
+#calc button{font-size:1em;font-weight:700;border-radius:.5em;border:0;padding:0;box-shadow:0 .14em 0 rgba(0,0,0,.4);height:2.15em;background:#fff;color:#17304f;position:relative;transition:none}
+#calc button:hover{background:#eef4fb;box-shadow:0 .14em 0 rgba(0,0,0,.4)}
+#calc button:active,#calc button.hit{transform:translateY(.12em);box-shadow:none;filter:brightness(.8)}
+#calc #cx{width:1.9em;height:1.55em;background:#3b5676;color:#fff;box-shadow:none}
+#cscr{background:#e6efd8;color:#16240f;border-radius:.45em;height:7.1em;padding:.3em .5em;font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:1.08em;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative;font-weight:700}
+#cscr .ce{text-align:left;white-space:pre-wrap;word-break:break-all}#cscr .cr{text-align:right}
+#cscr .cur{display:inline-block;width:.58em;height:1.02em;background:#16240f;vertical-align:text-bottom;animation:cblink 1s steps(2,start) infinite}
+@keyframes cblink{50%{opacity:0}}
+#cscr .cm{position:absolute;inset:0;background:#e6efd8;padding:.3em .5em}
+#cscr .cm b{background:#16240f;color:#e6efd8;padding:0 .25em}
+#cstrip{height:1.9em;overflow:hidden;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:.2em;align-items:center;margin:.3em 0 .1em;color:#cfe0f5;font-size:.72em;white-space:nowrap}
+#cstrip i{font-style:normal;background:#2c4a70;color:#fff;border-radius:.4em;padding:.08em .4em;font-weight:700}
+#cstrip em{font-style:normal;margin-right:auto;opacity:.8}
+#cpad{display:grid;grid-template-columns:repeat(4,1fr);gap:.32em;padding-top:.3em}
+#calc button.op{background:#cfe2f7}#calc button.fn{background:#dfe5ee;font-size:.9em;height:2.39em}
+#calc button.sec{background:#7a3db8;color:#fff;font-size:.9em;height:2.39em}#calc button.sec.on{background:#ffd84d;color:#17304f}
+#calc button.ent{grid-column:1/-1;background:#e2842b;color:#fff;font-weight:800}
+#cpad button:not(.ent){height:2.4em}#cpad button.fn:not(.ent),#cpad button.sec{height:2.67em}
+#calc button[data-s]:not(.ent){padding-top:.95em}
+#calc button[data-s]::after{content:attr(data-s);position:absolute;top:.2em;left:50%;transform:translateX(-50%);font-size:.7em;line-height:1.35;background:#7a3db8;color:#fff;border-radius:.8em;padding:0 .6em;font-weight:800;white-space:nowrap;font-family:Georgia,'Times New Roman',serif}
+#calc button.fn[data-s]::after{font-size:.86em;line-height:1.2}
+#calc button.ent[data-s]::after{left:auto;right:.5em;transform:none;top:50%;margin-top:-.68em;font-family:inherit}
+
+.ln.an{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl 2.6s ease-in-out forwards}@keyframes drawl{to{stroke-dashoffset:0}}
+.lnl.an{opacity:0;animation:fadel .5s ease forwards}@keyframes fadel{to{opacity:1}}
+.dt td.dc{background:#ffd84d;border-color:#e0b400;box-shadow:0 0 0 2px #f5c40070}
+
+.left.wo{display:flex;flex-direction:column;min-height:100%}
+.woh{display:flex;justify-content:space-between;align-items:baseline}.won{font-size:15px;font-weight:700;color:#5b7088}
+.q.wq{font-size:clamp(24px,3vw,44px);padding:12px 20px;margin-top:4px;font-variant-numeric:tabular-nums}.q.wq.sm{font-size:clamp(19px,2.2vw,31px)}
+.q.wq sup,.it sup,.sent sup,.ansbar sup{font-size:.6em;vertical-align:super;line-height:0}
+.sent{font-size:clamp(21px,2.5vw,36px);font-weight:600;line-height:1.95;margin-top:.15em}
+.sent0{font-size:clamp(15px,1.5vw,21px);color:#3d5471;margin:8px 0 0;font-weight:600}
+.bl{display:inline-block;width:8.5em;border-bottom:4px solid #17304f;height:1.3em;vertical-align:-.25em;margin:0 .25em}
+.its{display:grid;gap:0 40px;margin-top:8px}.its.c2{grid-template-columns:1fr 1fr}
+.it{font-size:clamp(22px,2.6vw,38px);font-weight:700;padding:.3em 0;border-bottom:2px dashed #d5e0ee;font-variant-numeric:tabular-nums}.it b{color:#245f9f;margin-right:.4em}
+.nls{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-top:10px}
+.nlc{display:flex;align-items:flex-start;gap:10px;border-bottom:2px dashed #d5e0ee;padding:6px 0;min-height:19vh}.nlc b{font-size:clamp(20px,2.2vw,30px);color:#245f9f}
+.nl{width:62%;height:auto;flex:none}.nt{font-size:17px;fill:#17304f;font-weight:600;font-family:inherit}
+.bx{display:grid;width:min(54%,600px);margin-top:16px}.bx div{height:clamp(56px,12vh,104px)}
+.bx .bh{border:2px dashed #9fb2c8;background:#f1f5fa}.bx .bc{border:3px solid #17304f;background:#fff}
+.wex{margin-top:auto;display:flex;gap:50px;font-size:clamp(18px,2vw,28px);font-weight:700;color:#17304f;padding-bottom:6px}.wex .bl{width:6.5em}
+.ansbar{margin-top:auto;border-radius:14px;padding:9px 16px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;border:2px dashed #c3d1e2;color:#7c8da3;font-size:15px;min-height:54px}
+.wex+.ansbar{margin-top:6px}
+.ansbar.on{background:#cdf3dc;border:3px solid #1f8a4c;color:#0f5c30;font-size:clamp(20px,2.3vw,33px);font-weight:800;animation:popin .45s cubic-bezier(.2,1.7,.4,1);font-variant-numeric:tabular-nums}
+.ansbar.on>b{font-size:.6em;text-transform:uppercase;letter-spacing:.05em;color:#1f8a4c;align-self:center}
+.ansbar .ac i{font-style:normal;color:#1f8a4c;font-weight:700;margin-right:.3em;font-size:.8em}
+.ansbar em{flex-basis:100%;font-style:normal;font-size:.62em;font-weight:600;color:#245238}
+.tmrow{position:relative;z-index:6}
+
+.wg{display:flex;gap:34px;align-items:flex-start;margin-top:10px;flex-wrap:nowrap}
+.cg{height:min(calc(100vh - 330px),44vw);width:auto;flex:none;max-width:100%}.cg.sm{height:min(calc(100vh - 370px),38vw)}
+.cg .gl{stroke:#d9e2ee;stroke-width:1}.cg .ax{stroke:#17304f;stroke-width:2.4}.cg text{font-family:inherit;font-weight:700;fill:#3d5471}
+.cg .cl{font-size:15px;font-weight:800}
+.cg .dl{stroke:#e2842b;stroke-width:2.5;stroke-dasharray:7 6}
+.cg .an{stroke-dasharray:1;stroke-dashoffset:1;animation:drawin 1.1s ease-out forwards}
+@keyframes drawin{to{stroke-dashoffset:0}}
+.cg .pz{animation:pz 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pz{50%{transform:scale(1.6)}}
+.cg .fd{opacity:0;animation:fdin .4s .9s forwards}@keyframes fdin{to{opacity:1}}
+.wtb{width:auto!important;flex:none;margin:0!important;border-collapse:collapse;font-size:clamp(18px,2vw,28px);font-weight:700;font-variant-numeric:tabular-nums}
+.wtb th,.wtb td{border:2.5px solid #17304f;padding:.18em .9em;text-align:center;min-width:2.8em;height:1.55em}
+.wtb th{background:#e7eef7;font-style:italic}
+.wtb td.ta{background:#cdf3dc;color:#0f5c30;animation:popin .45s cubic-bezier(.2,1.7,.4,1) both}
+.ansbar.on{box-shadow:0 0 0 0 rgba(31,138,76,.5);animation:popin .45s cubic-bezier(.2,1.7,.4,1),glow 1.6s .5s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(31,138,76,0)}0%{box-shadow:0 0 0 0 rgba(31,138,76,.45)}}
+.its.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:800px){.wg{gap:12px;flex-wrap:wrap}.cg,.cg.sm{height:auto;width:100%}.its.c5{grid-template-columns:1fr 1fr}.wtb{font-size:18px}}
+
+.cdp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;gap:2.2vh;padding:2vh 0}
+.cdp .ct{font-size:clamp(18px,2.4vw,32px);font-weight:800;color:#c2571a;letter-spacing:.06em;text-transform:uppercase}
+.cdp .cdate{font-size:clamp(22px,3vw,44px);font-weight:800;color:#17304f}
+.cdp .cu{display:flex;gap:clamp(8px,1.6vw,24px);flex-wrap:wrap;justify-content:center}
+.cdp .cb{background:#17304f;color:#fff;border-radius:22px;padding:1.6vh 1.4vw 1.2vh;min-width:clamp(96px,14vw,220px);box-shadow:0 10px 30px rgba(23,48,79,.25)}
+.cdp .cb b{display:block;font-size:clamp(48px,9vw,140px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cdp .cb i{display:block;font-style:normal;font-size:clamp(13px,1.5vw,22px);font-weight:800;letter-spacing:.12em;color:#ffd84d;margin-top:.6vh}
+.cdp .cb.d{background:#e2842b}.cdp .cb.d i{color:#fff}
+.cdp .csub{font-size:clamp(16px,1.9vw,26px);color:#5b7088;font-weight:600}
+
+.cdp .cb.one{padding:2.4vh 5vw 2vh;border-radius:30px}.cdp .cb.one b{font-size:clamp(110px,26vh,300px)}.cdp .cb.one i{font-size:clamp(18px,2.4vw,34px)}
+@media(max-width:700px){.cdp .cb.one b{font-size:30vw}.cdp .cb{min-width:19vw;padding:1.2vh 1.5vw 1vh;border-radius:14px}.cdp .cb b{font-size:9.5vw}.cdp .cb i{font-size:10px}}
+@media(max-width:800px){main{flex-direction:column;padding:6px 14px}}
+</style></head><body>
+<header><span class="brand">Math Discovery · Teach</span><span class="tag">Lesson 4.3H · Absolute Value and Transformations · 12/9 · Indigo</span><button id="cd" hidden aria-live="off" title="Click to stop the timer"></button><span id="timer">0:00</span><button id="cb2" title="Turn the calculator on or off. Shortcut: K">Calculator on</button></header>
+<div id="wrap"><main id="main"><div class="left" id="left"></div><div class="right" id="right"></div></main><canvas id="ink"></canvas></div>
+<footer><button id="bk">Back</button><button id="un">Undo</button><span class="pg" id="pg"></span><span class="sp"></span><button id="pn">Pen</button><button class="dot sel" data-c="#d21f3c" style="background:#d21f3c" aria-label="Red pen"></button><button class="dot" data-c="#1456c8" style="background:#1456c8" aria-label="Blue pen"></button><button class="dot" data-c="#111111" style="background:#111" aria-label="Black pen"></button><button id="er">Eraser</button><button id="ui">Undo ink</button><button id="clr">Clear ink</button><button id="rl" hidden>Class list</button><button id="cb">Calculator</button><button id="tm">Timer</button><button id="hp">Help</button><button class="pri" id="nx">Next</button></footer>
+<div id="help"><div><b>Keys</b><br>Right arrow or Space: next step<br>Left arrow: back<br>1 to 9: jump to parts 1 to 9<br><b>Write on page</b>: the pen is on when the page opens. Every problem has its own blank space and keeps its own ink. Press Next once to show the answer, and again for the next problem.<br>N or Down arrow: finish this question at once<br>R: restart this part<br>P: pen on or off &nbsp; E: eraser &nbsp; C: clear ink<br>U or Ctrl+Z: undo the last thing &nbsp; I: undo ink only<br>T: timer &nbsp; K: calculator &nbsp; F: full screen &nbsp; H: help<br><b>Calculator</b>: click the keys, or type numbers on the keyboard while it is open. Drag it by the top bar. ÷ shows as / and × shows as *. For a percent, multiply by 100. MATH, ENTER, ENTER turns the last answer into a fraction. The link at the bottom opens an online TI-84 site in a new tab. While it is open, number keys type into the calculator and do not jump parts.<br><b>Each question</b> shows first with a purple Think first card. Take student answers, then press Next to start the answer steps.<br><b>Countdown</b>: orange Start buttons run a countdown at the top. Click the countdown to stop it.<br><br><b style="color:#b08a00">Yellow</b> = the row or column to look at. <b style="color:#c2571a">Orange</b> = the part. <b style="color:#245f9f">Blue</b> = the whole (total). <b style="color:#1f8a4c">Green</b> = a number we just filled in.</div></div>
+<div id="calc" hidden role="dialog" aria-label="Calculator"><div id="cbar"><b>Calculator</b><span>drag to move</span><button id="cx" aria-label="Close calculator">✕</button></div><div id="cscr" aria-live="polite"></div><div id="cstrip" aria-hidden="true"></div><div id="cpad"></div><a id="clink" href="https://t84calculator.com" target="_blank" rel="noopener">Open the online TI-84 site in a new tab ↗</a></div>
+<div id="ros"><div role="dialog" aria-label="Class list"><b>Class list</b> <select id="rsel" aria-label="Which class"></select><br><span style="font-size:15px;color:#5b7088">One first name per line. Names stay on this computer only. They are never added to the answers.</span><textarea id="rta" aria-label="First names, one per line" spellcheck="false"></textarea><button class="pri" id="rsv">Save and close</button> <button id="rcl">Cancel</button></div></div>
+<script>
+const S=[{"eb": "Indigo · Countdown", "t": "Countdown", "cdpage": 1}, {"eb": "Unit 4 · Lesson 4.3H · AI-F.IF.7b, AI-F.BF.3", "t": "Absolute Value and Transformations", "lines": ["Goal: I can find the absolute value of a number and graph absolute value functions.", "Goal: I can write the equation of a function that is shifted up, down, left, or right.", "Have out: your Lesson 4.3H handout and a pencil."]}, {"eb": "Do Now · 5 minutes silent, then go over it", "t": "Do Now", "wo": 1, "lines": ["Silent, on your own. Try every question."], "steps": [{"t": "", "q": "1. What kind of function is shown in the table?", "tb": {"h": ["x", "k(x)"], "r": [["2", "5"], ["4", "10"], ["6", "13"], ["8", "14"], ["10", "13"], ["12", "10"], ["14", "5"]]}}, {"t": "", "q": "1. What kind of function is shown in the table?", "ans": 1, "tb": {"h": ["x", "k(x)"], "r": [["2", "5"], ["4", "10"], ["6", "13"], ["8", "14"], ["10", "13"], ["12", "10"], ["14", "5"]]}, "al": [["", "Quadratic"]], "note": "The y-values go up, then come back down the same way (5, 10, 13, 14, 13, 10, 5). The differences 5, 3, 1, −1, −3, −5 change by −2 every time."}, {"t": "", "q": "2a. Use the graph of v(x). Fill in the table.", "tb": {"h": ["x", "v(x)"], "r": [["0", ""], ["1", ""], ["2", ""], ["3", ""], ["4", ""], ["5", ""]]}, "cg": {"xr": [0, 5], "yr": [0, 25], "ys": 5, "w": 1, "given": [{"c": "#d0342c", "lab": "v(x)", "segs": [[[-0.3, 0.812], [-0.28, 0.824], [-0.26, 0.835], [-0.24, 0.847], [-0.22, 0.859], [-0.2, 0.871], [-0.18, 0.883], [-0.16, 0.895], [-0.14, 0.908], [-0.12, 0.92], [-0.1, 0.933], [-0.08, 0.946], [-0.06, 0.959], [-0.04, 0.973], [-0.02, 0.986], [0.0, 1.0], [0.02, 1.014], [0.04, 1.028], [0.06, 1.042], [0.08, 1.057], [0.1, 1.072], [0.12, 1.087], [0.14, 1.102], [0.16, 1.117], [0.18, 1.133], [0.2, 1.149], [0.22, 1.165], [0.24, 1.181], [0.26, 1.197], [0.28, 1.214], [0.3, 1.231], [0.32, 1.248], [0.34, 1.266], [0.36, 1.283], [0.38, 1.301], [0.4, 1.32], [0.42, 1.338], [0.44, 1.357], [0.46, 1.376], [0.48, 1.395], [0.5, 1.414], [0.52, 1.434], [0.54, 1.454], [0.56, 1.474], [0.58, 1.495], [0.6, 1.516], [0.62, 1.537], [0.64, 1.558], [0.66, 1.58], [0.68, 1.602], [0.7, 1.625], [0.72, 1.647], [0.74, 1.67], [0.76, 1.693], [0.78, 1.717], [0.8, 1.741], [0.82, 1.765], [0.84, 1.79], [0.86, 1.815], [0.88, 1.84], [0.9, 1.866], [0.92, 1.892], [0.94, 1.919], [0.96, 1.945], [0.98, 1.972], [1.0, 2.0], [1.02, 2.028], [1.04, 2.056], [1.06, 2.085], [1.08, 2.114], [1.1, 2.144], [1.12, 2.173], [1.14, 2.204], [1.16, 2.235], [1.18, 2.266], [1.2, 2.297], [1.22, 2.329], [1.24, 2.362], [1.26, 2.395], [1.28, 2.428], [1.3, 2.462], [1.32, 2.497], [1.34, 2.532], [1.36, 2.567], [1.38, 2.603], [1.4, 2.639], [1.42, 2.676], [1.44, 2.713], [1.46, 2.751], [1.48, 2.789], [1.5, 2.828], [1.52, 2.868], [1.54, 2.908], [1.56, 2.949], [1.58, 2.99], [1.6, 3.031], [1.62, 3.074], [1.64, 3.117], [1.66, 3.16], [1.68, 3.204], [1.7, 3.249], [1.72, 3.294], [1.74, 3.34], [1.76, 3.387], [1.78, 3.434], [1.8, 3.482], [1.82, 3.531], [1.84, 3.58], [1.86, 3.63], [1.88, 3.681], [1.9, 3.732], [1.92, 3.784], [1.94, 3.837], [1.96, 3.891], [1.98, 3.945], [2.0, 4.0], [2.02, 4.056], [2.04, 4.112], [2.06, 4.17], [2.08, 4.228], [2.1, 4.287], [2.12, 4.347], [2.14, 4.408], [2.16, 4.469], [2.18, 4.532], [2.2, 4.595], [2.22, 4.659], [2.24, 4.724], [2.26, 4.79], [2.28, 4.857], [2.3, 4.925], [2.32, 4.993], [2.34, 5.063], [2.36, 5.134], [2.38, 5.205], [2.4, 5.278], [2.42, 5.352], [2.44, 5.426], [2.46, 5.502], [2.48, 5.579], [2.5, 5.657], [2.52, 5.736], [2.54, 5.816], [2.56, 5.897], [2.58, 5.979], [2.6, 6.063], [2.62, 6.148], [2.64, 6.233], [2.66, 6.32], [2.68, 6.409], [2.7, 6.498], [2.72, 6.589], [2.74, 6.681], [2.76, 6.774], [2.78, 6.869], [2.8, 6.964], [2.82, 7.062], [2.84, 7.16], [2.86, 7.26], [2.88, 7.362], [2.9, 7.464], [2.92, 7.568], [2.94, 7.674], [2.96, 7.781], [2.98, 7.89], [3.0, 8.0], [3.02, 8.112], [3.04, 8.225], [3.06, 8.34], [3.08, 8.456], [3.1, 8.574], [3.12, 8.694], [3.14, 8.815], [3.16, 8.938], [3.18, 9.063], [3.2, 9.19], [3.22, 9.318], [3.24, 9.448], [3.26, 9.58], [3.28, 9.714], [3.3, 9.849], [3.32, 9.987], [3.34, 10.126], [3.36, 10.267], [3.38, 10.411], [3.4, 10.556], [3.42, 10.703], [3.44, 10.853], [3.46, 11.004], [3.48, 11.158], [3.5, 11.314], [3.52, 11.472], [3.54, 11.632], [3.56, 11.794], [3.58, 11.959], [3.6, 12.126], [3.62, 12.295], [3.64, 12.467], [3.66, 12.641], [3.68, 12.817], [3.7, 12.996], [3.72, 13.177], [3.74, 13.361], [3.76, 13.548], [3.78, 13.737], [3.8, 13.929], [3.82, 14.123], [3.84, 14.32], [3.86, 14.52], [3.88, 14.723], [3.9, 14.929], [3.92, 15.137], [3.94, 15.348], [3.96, 15.562], [3.98, 15.78], [4.0, 16.0], [4.02, 16.223], [4.04, 16.45], [4.06, 16.679], [4.08, 16.912], [4.1, 17.148], [4.12, 17.388], [4.14, 17.63], [4.16, 17.877], [4.18, 18.126], [4.2, 18.379], [4.22, 18.636], [4.24, 18.896], [4.26, 19.16], [4.28, 19.427], [4.3, 19.698], [4.32, 19.973], [4.34, 20.252], [4.36, 20.535], [4.38, 20.821], [4.4, 21.112], [4.42, 21.407], [4.44, 21.706], [4.46, 22.009], [4.48, 22.316], [4.5, 22.627], [4.52, 22.943], [4.54, 23.264], [4.56, 23.588], [4.58, 23.918], [4.6, 24.251], [4.62, 24.59], [4.64, 24.933]]], "dom": false, "arrow": true}]}}, {"t": "", "q": "2a. Use the graph of v(x). Fill in the table.", "ans": 1, "tb": {"h": ["x", "v(x)"], "r": [["0", ""], ["1", ""], ["2", ""], ["3", ""], ["4", ""], ["5", ""]]}, "cg": {"xr": [0, 5], "yr": [0, 25], "ys": 5, "w": 1, "given": [{"c": "#d0342c", "lab": "v(x)", "segs": [[[-0.3, 0.812], [-0.28, 0.824], [-0.26, 0.835], [-0.24, 0.847], [-0.22, 0.859], [-0.2, 0.871], [-0.18, 0.883], [-0.16, 0.895], [-0.14, 0.908], [-0.12, 0.92], [-0.1, 0.933], [-0.08, 0.946], [-0.06, 0.959], [-0.04, 0.973], [-0.02, 0.986], [0.0, 1.0], [0.02, 1.014], [0.04, 1.028], [0.06, 1.042], [0.08, 1.057], [0.1, 1.072], [0.12, 1.087], [0.14, 1.102], [0.16, 1.117], [0.18, 1.133], [0.2, 1.149], [0.22, 1.165], [0.24, 1.181], [0.26, 1.197], [0.28, 1.214], [0.3, 1.231], [0.32, 1.248], [0.34, 1.266], [0.36, 1.283], [0.38, 1.301], [0.4, 1.32], [0.42, 1.338], [0.44, 1.357], [0.46, 1.376], [0.48, 1.395], [0.5, 1.414], [0.52, 1.434], [0.54, 1.454], [0.56, 1.474], [0.58, 1.495], [0.6, 1.516], [0.62, 1.537], [0.64, 1.558], [0.66, 1.58], [0.68, 1.602], [0.7, 1.625], [0.72, 1.647], [0.74, 1.67], [0.76, 1.693], [0.78, 1.717], [0.8, 1.741], [0.82, 1.765], [0.84, 1.79], [0.86, 1.815], [0.88, 1.84], [0.9, 1.866], [0.92, 1.892], [0.94, 1.919], [0.96, 1.945], [0.98, 1.972], [1.0, 2.0], [1.02, 2.028], [1.04, 2.056], [1.06, 2.085], [1.08, 2.114], [1.1, 2.144], [1.12, 2.173], [1.14, 2.204], [1.16, 2.235], [1.18, 2.266], [1.2, 2.297], [1.22, 2.329], [1.24, 2.362], [1.26, 2.395], [1.28, 2.428], [1.3, 2.462], [1.32, 2.497], [1.34, 2.532], [1.36, 2.567], [1.38, 2.603], [1.4, 2.639], [1.42, 2.676], [1.44, 2.713], [1.46, 2.751], [1.48, 2.789], [1.5, 2.828], [1.52, 2.868], [1.54, 2.908], [1.56, 2.949], [1.58, 2.99], [1.6, 3.031], [1.62, 3.074], [1.64, 3.117], [1.66, 3.16], [1.68, 3.204], [1.7, 3.249], [1.72, 3.294], [1.74, 3.34], [1.76, 3.387], [1.78, 3.434], [1.8, 3.482], [1.82, 3.531], [1.84, 3.58], [1.86, 3.63], [1.88, 3.681], [1.9, 3.732], [1.92, 3.784], [1.94, 3.837], [1.96, 3.891], [1.98, 3.945], [2.0, 4.0], [2.02, 4.056], [2.04, 4.112], [2.06, 4.17], [2.08, 4.228], [2.1, 4.287], [2.12, 4.347], [2.14, 4.408], [2.16, 4.469], [2.18, 4.532], [2.2, 4.595], [2.22, 4.659], [2.24, 4.724], [2.26, 4.79], [2.28, 4.857], [2.3, 4.925], [2.32, 4.993], [2.34, 5.063], [2.36, 5.134], [2.38, 5.205], [2.4, 5.278], [2.42, 5.352], [2.44, 5.426], [2.46, 5.502], [2.48, 5.579], [2.5, 5.657], [2.52, 5.736], [2.54, 5.816], [2.56, 5.897], [2.58, 5.979], [2.6, 6.063], [2.62, 6.148], [2.64, 6.233], [2.66, 6.32], [2.68, 6.409], [2.7, 6.498], [2.72, 6.589], [2.74, 6.681], [2.76, 6.774], [2.78, 6.869], [2.8, 6.964], [2.82, 7.062], [2.84, 7.16], [2.86, 7.26], [2.88, 7.362], [2.9, 7.464], [2.92, 7.568], [2.94, 7.674], [2.96, 7.781], [2.98, 7.89], [3.0, 8.0], [3.02, 8.112], [3.04, 8.225], [3.06, 8.34], [3.08, 8.456], [3.1, 8.574], [3.12, 8.694], [3.14, 8.815], [3.16, 8.938], [3.18, 9.063], [3.2, 9.19], [3.22, 9.318], [3.24, 9.448], [3.26, 9.58], [3.28, 9.714], [3.3, 9.849], [3.32, 9.987], [3.34, 10.126], [3.36, 10.267], [3.38, 10.411], [3.4, 10.556], [3.42, 10.703], [3.44, 10.853], [3.46, 11.004], [3.48, 11.158], [3.5, 11.314], [3.52, 11.472], [3.54, 11.632], [3.56, 11.794], [3.58, 11.959], [3.6, 12.126], [3.62, 12.295], [3.64, 12.467], [3.66, 12.641], [3.68, 12.817], [3.7, 12.996], [3.72, 13.177], [3.74, 13.361], [3.76, 13.548], [3.78, 13.737], [3.8, 13.929], [3.82, 14.123], [3.84, 14.32], [3.86, 14.52], [3.88, 14.723], [3.9, 14.929], [3.92, 15.137], [3.94, 15.348], [3.96, 15.562], [3.98, 15.78], [4.0, 16.0], [4.02, 16.223], [4.04, 16.45], [4.06, 16.679], [4.08, 16.912], [4.1, 17.148], [4.12, 17.388], [4.14, 17.63], [4.16, 17.877], [4.18, 18.126], [4.2, 18.379], [4.22, 18.636], [4.24, 18.896], [4.26, 19.16], [4.28, 19.427], [4.3, 19.698], [4.32, 19.973], [4.34, 20.252], [4.36, 20.535], [4.38, 20.821], [4.4, 21.112], [4.42, 21.407], [4.44, 21.706], [4.46, 22.009], [4.48, 22.316], [4.5, 22.627], [4.52, 22.943], [4.54, 23.264], [4.56, 23.588], [4.58, 23.918], [4.6, 24.251], [4.62, 24.59], [4.64, 24.933]]], "dom": false, "arrow": true}]}, "al": [["", "1, 2, 4, 8, 16, 32"]], "note": "x = 5 is above the top of the graph. Each value doubles, so 16 · 2 = 32.", "tbans": ["1", "2", "4", "8", "16", "32"], "cga": {"dots": [[0, 1], [1, 2], [2, 4], [3, 8], [4, 16]]}}, {"t": "", "q": "2b. Linear, quadratic, or exponential? How do you know?", "tb": {"h": ["x", "v(x)"], "r": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"], ["5", "32"]]}}, {"t": "", "q": "2b. Linear, quadratic, or exponential? How do you know?", "ans": 1, "tb": {"h": ["x", "v(x)"], "r": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"], ["5", "32"]]}, "al": [["", "Exponential"]], "note": "Every time x goes up 1, v(x) is multiplied by 2. Multiplying by the same number each time means exponential."}], "secs": 300, "tl": "Do Now"}, {"eb": "Guided Example · Absolute value", "t": "Absolute value", "wo": 1, "lines": ["Copy each example onto your handout as we go.", "Make a table first. Put the x where the inside equals 0 in the middle of the table."], "steps": [{"t": "", "q": "f(x) = |x| gives the distance from 0. Find each value.", "cols": 5, "items": [["", "|9| ="], ["", "|−9| ="], ["", "|−4.2| ="], ["", "|0| ="], ["", "|−6/7| ="]], "ih": 14}, {"t": "", "q": "f(x) = |x| gives the distance from 0. Find each value.", "ans": 1, "cols": 5, "items": [["", "|9| ="], ["", "|−9| ="], ["", "|−4.2| ="], ["", "|0| ="], ["", "|−6/7| ="]], "ih": 14, "al": [["|9| =", "9"], ["|−9| =", "9"], ["|−4.2| =", "4.2"], ["|0| =", "0"], ["|−6/7| =", "6/7"]], "note": "Distance is never negative. Absolute value makes a negative number positive. 0 stays 0."}, {"t": "", "q": "Graph f(x) = |x| − 3.", "tb": {"h": ["x", "f(x)"], "r": [["-3", ""], ["-2", ""], ["-1", ""], ["0", ""], ["1", ""], ["2", ""], ["3", ""]]}, "cg": {"xr": [-8, 8], "yr": [-8, 8]}}, {"t": "", "q": "Graph f(x) = |x| − 3.", "ans": 1, "tb": {"h": ["x", "f(x)"], "r": [["-3", ""], ["-2", ""], ["-1", ""], ["0", ""], ["1", ""], ["2", ""], ["3", ""]]}, "cg": {"xr": [-8, 8], "yr": [-8, 8]}, "al": [["Vertex:", "(0, −3)"]], "note": "The − 3 is OUTSIDE the bars, so the V moves DOWN 3.", "tbans": ["0", "-1", "-2", "-3", "-2", "-1", "0"], "cga": {"c": "#1f6fd1", "lab": "f(x)", "vtx": [0, -3], "dots": [[-3, 0], [-2, -1], [-1, -2], [0, -3], [1, -2], [2, -1], [3, 0]], "segs": [[[-8.0, 5.0], [0.0, -3.0], [8.0, 5.0]]], "dom": false}}, {"t": "", "q": "Graph g(x) = |x − 3|.", "tb": {"h": ["x", "g(x)"], "r": [["0", ""], ["1", ""], ["2", ""], ["3", ""], ["4", ""], ["5", ""], ["6", ""]]}, "cg": {"xr": [-8, 8], "yr": [-8, 8]}}, {"t": "", "q": "Graph g(x) = |x − 3|.", "ans": 1, "tb": {"h": ["x", "g(x)"], "r": [["0", ""], ["1", ""], ["2", ""], ["3", ""], ["4", ""], ["5", ""], ["6", ""]]}, "cg": {"xr": [-8, 8], "yr": [-8, 8]}, "al": [["Vertex:", "(3, 0)"]], "note": "The − 3 is INSIDE the bars, so the V moves RIGHT 3. Inside works backwards.", "tbans": ["3", "2", "1", "0", "1", "2", "3"], "cga": {"c": "#1f6fd1", "lab": "g(x)", "vtx": [3, 0], "dots": [[0, 3], [1, 2], [2, 1], [3, 0], [4, 1], [5, 2], [6, 3]], "segs": [[[-5.0, 8.0], [3.0, 0.0], [8.0, 5.0]]], "dom": false}}]}, {"eb": "Activity 1 · Graphing with absolute value", "t": "Graph over a domain", "wo": 1, "lines": ["Find the vertex first. Then plot the two ends of the domain.", "Closed dots at the ends. No arrows, because the domain stops there."], "steps": [{"t": "", "q": "a.  f(x) = |x − 2|,  domain = [−4, 4]", "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-4, 4]}}, {"t": "", "q": "a.  f(x) = |x − 2|,  domain = [−4, 4]", "ans": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-4, 4]}, "al": [["Vertex:", "(2, 0)"], ["Ends:", "(−4, 6), (4, 2)"]], "note": "Inside − 2: right 2. Left end (−4, 6), right end (4, 2).", "cga": {"c": "#1f6fd1", "lab": "f(x)", "vtx": [2, 0], "ends": [[-4, 6], [4, 2]], "segs": [[[-4.0, 6.0], [2.0, 0.0], [4.0, 2.0]]], "dom": true}}, {"t": "", "q": "b.  g(x) = |x| − 3,  domain = [−8, 8]", "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-8, 8]}}, {"t": "", "q": "b.  g(x) = |x| − 3,  domain = [−8, 8]", "ans": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-8, 8]}, "al": [["Vertex:", "(0, −3)"], ["Ends:", "(−8, 5), (8, 5)"]], "note": "Outside − 3: down 3. Ends (−8, 5) and (8, 5).", "cga": {"c": "#1f6fd1", "lab": "g(x)", "vtx": [0, -3], "ends": [[-8, 5], [8, 5]], "segs": [[[-8.0, 5.0], [0.0, -3.0], [8.0, 5.0]]], "dom": true}}, {"t": "", "q": "c.  h(x) = −|x| + 3,  domain = [−7, 7]", "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-7, 7]}}, {"t": "", "q": "c.  h(x) = −|x| + 3,  domain = [−7, 7]", "ans": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-7, 7]}, "al": [["Vertex:", "(0, 3)"], ["Ends:", "(−7, −4), (7, −4)"]], "note": "The negative in front flips the V upside down. Ends (−7, −4) and (7, −4).", "cga": {"c": "#1f6fd1", "lab": "h(x)", "vtx": [0, 3], "ends": [[-7, -4], [7, -4]], "segs": [[[-7.0, -4.0], [0.0, 3.0], [7.0, -4.0]]], "dom": true}}, {"t": "", "q": "d.  j(x) = 2|x + 3|,  domain = [−7, 1]", "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-7, 1]}}, {"t": "", "q": "d.  j(x) = 2|x + 3|,  domain = [−7, 1]", "ans": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "dom": [-7, 1]}, "al": [["Vertex:", "(−3, 0)"], ["Ends:", "(−7, 8), (1, 8)"]], "note": "Inside + 3: left 3. The 2 makes it steeper: up 2 for every 1 over. Ends (−7, 8) and (1, 8).", "cga": {"c": "#1f6fd1", "lab": "j(x)", "vtx": [-3, 0], "ends": [[-7, 8], [1, 8]], "segs": [[[-7.0, 8.0], [-3.0, 0.0], [1.0, 8.0]]], "dom": true}}], "secs": 480, "tl": "Activity 1"}, {"eb": "Guided Example · Transformations", "t": "Shifting a function", "wo": 1, "lines": ["A transformation changes a function to make a new one.", "Today: shifts. Up, down, left, right."], "steps": [{"t": "", "q": "Compare f(x) = 4x and g(x) = 4x + 2. Describe the transformation.", "small": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1}}, {"t": "", "q": "Compare f(x) = 4x and g(x) = 4x + 2. Describe the transformation.", "ans": 1, "small": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1}, "al": [["", "g(x) is f(x) shifted up 2."]], "note": "Adding 2 OUTSIDE moves every point up 2.", "cga": {"c": "#1f6fd1", "lab": "g(x)", "lp": [-2.5, 6.4], "segs": [[[-2.5, -8.0], [-2.48, -7.92], [-2.46, -7.84], [-2.44, -7.76], [-2.42, -7.68], [-2.4, -7.6], [-2.38, -7.52], [-2.36, -7.44], [-2.34, -7.36], [-2.32, -7.28], [-2.3, -7.2], [-2.28, -7.12], [-2.26, -7.04], [-2.24, -6.96], [-2.22, -6.88], [-2.2, -6.8], [-2.18, -6.72], [-2.16, -6.64], [-2.14, -6.56], [-2.12, -6.48], [-2.1, -6.4], [-2.08, -6.32], [-2.06, -6.24], [-2.04, -6.16], [-2.02, -6.08], [-2.0, -6.0], [-1.98, -5.92], [-1.96, -5.84], [-1.94, -5.76], [-1.92, -5.68], [-1.9, -5.6], [-1.88, -5.52], [-1.86, -5.44], [-1.84, -5.36], [-1.82, -5.28], [-1.8, -5.2], [-1.78, -5.12], [-1.76, -5.04], [-1.74, -4.96], [-1.72, -4.88], [-1.7, -4.8], [-1.68, -4.72], [-1.66, -4.64], [-1.64, -4.56], [-1.62, -4.48], [-1.6, -4.4], [-1.58, -4.32], [-1.56, -4.24], [-1.54, -4.16], [-1.52, -4.08], [-1.5, -4.0], [-1.48, -3.92], [-1.46, -3.84], [-1.44, -3.76], [-1.42, -3.68], [-1.4, -3.6], [-1.38, -3.52], [-1.36, -3.44], [-1.34, -3.36], [-1.32, -3.28], [-1.3, -3.2], [-1.28, -3.12], [-1.26, -3.04], [-1.24, -2.96], [-1.22, -2.88], [-1.2, -2.8], [-1.18, -2.72], [-1.16, -2.64], [-1.14, -2.56], [-1.12, -2.48], [-1.1, -2.4], [-1.08, -2.32], [-1.06, -2.24], [-1.04, -2.16], [-1.02, -2.08], [-1.0, -2.0], [-0.98, -1.92], [-0.96, -1.84], [-0.94, -1.76], [-0.92, -1.68], [-0.9, -1.6], [-0.88, -1.52], [-0.86, -1.44], [-0.84, -1.36], [-0.82, -1.28], [-0.8, -1.2], [-0.78, -1.12], [-0.76, -1.04], [-0.74, -0.96], [-0.72, -0.88], [-0.7, -0.8], [-0.68, -0.72], [-0.66, -0.64], [-0.64, -0.56], [-0.62, -0.48], [-0.6, -0.4], [-0.58, -0.32], [-0.56, -0.24], [-0.54, -0.16], [-0.52, -0.08], [-0.5, 0.0], [-0.48, 0.08], [-0.46, 0.16], [-0.44, 0.24], [-0.42, 0.32], [-0.4, 0.4], [-0.38, 0.48], [-0.36, 0.56], [-0.34, 0.64], [-0.32, 0.72], [-0.3, 0.8], [-0.28, 0.88], [-0.26, 0.96], [-0.24, 1.04], [-0.22, 1.12], [-0.2, 1.2], [-0.18, 1.28], [-0.16, 1.36], [-0.14, 1.44], [-0.12, 1.52], [-0.1, 1.6], [-0.08, 1.68], [-0.06, 1.76], [-0.04, 1.84], [-0.02, 1.92], [0.0, 2.0], [0.02, 2.08], [0.04, 2.16], [0.06, 2.24], [0.08, 2.32], [0.1, 2.4], [0.12, 2.48], [0.14, 2.56], [0.16, 2.64], [0.18, 2.72], [0.2, 2.8], [0.22, 2.88], [0.24, 2.96], [0.26, 3.04], [0.28, 3.12], [0.3, 3.2], [0.32, 3.28], [0.34, 3.36], [0.36, 3.44], [0.38, 3.52], [0.4, 3.6], [0.42, 3.68], [0.44, 3.76], [0.46, 3.84], [0.48, 3.92], [0.5, 4.0], [0.52, 4.08], [0.54, 4.16], [0.56, 4.24], [0.58, 4.32], [0.6, 4.4], [0.62, 4.48], [0.64, 4.56], [0.66, 4.64], [0.68, 4.72], [0.7, 4.8], [0.72, 4.88], [0.74, 4.96], [0.76, 5.04], [0.78, 5.12], [0.8, 5.2], [0.82, 5.28], [0.84, 5.36], [0.86, 5.44], [0.88, 5.52], [0.9, 5.6], [0.92, 5.68], [0.94, 5.76], [0.96, 5.84], [0.98, 5.92], [1.0, 6.0], [1.02, 6.08], [1.04, 6.16], [1.06, 6.24], [1.08, 6.32], [1.1, 6.4], [1.12, 6.48], [1.14, 6.56], [1.16, 6.64], [1.18, 6.72], [1.2, 6.8], [1.22, 6.88], [1.24, 6.96], [1.26, 7.04], [1.28, 7.12], [1.3, 7.2], [1.32, 7.28], [1.34, 7.36], [1.36, 7.44], [1.38, 7.52], [1.4, 7.6], [1.42, 7.68], [1.44, 7.76], [1.46, 7.84], [1.48, 7.92], [1.5, 8.0]]], "dom": false}, "cgb": {"c": "#8a97a8", "lab": "f(x)", "segs": [[[-2.0, -8.0], [-1.98, -7.92], [-1.96, -7.84], [-1.94, -7.76], [-1.92, -7.68], [-1.9, -7.6], [-1.88, -7.52], [-1.86, -7.44], [-1.84, -7.36], [-1.82, -7.28], [-1.8, -7.2], [-1.78, -7.12], [-1.76, -7.04], [-1.74, -6.96], [-1.72, -6.88], [-1.7, -6.8], [-1.68, -6.72], [-1.66, -6.64], [-1.64, -6.56], [-1.62, -6.48], [-1.6, -6.4], [-1.58, -6.32], [-1.56, -6.24], [-1.54, -6.16], [-1.52, -6.08], [-1.5, -6.0], [-1.48, -5.92], [-1.46, -5.84], [-1.44, -5.76], [-1.42, -5.68], [-1.4, -5.6], [-1.38, -5.52], [-1.36, -5.44], [-1.34, -5.36], [-1.32, -5.28], [-1.3, -5.2], [-1.28, -5.12], [-1.26, -5.04], [-1.24, -4.96], [-1.22, -4.88], [-1.2, -4.8], [-1.18, -4.72], [-1.16, -4.64], [-1.14, -4.56], [-1.12, -4.48], [-1.1, -4.4], [-1.08, -4.32], [-1.06, -4.24], [-1.04, -4.16], [-1.02, -4.08], [-1.0, -4.0], [-0.98, -3.92], [-0.96, -3.84], [-0.94, -3.76], [-0.92, -3.68], [-0.9, -3.6], [-0.88, -3.52], [-0.86, -3.44], [-0.84, -3.36], [-0.82, -3.28], [-0.8, -3.2], [-0.78, -3.12], [-0.76, -3.04], [-0.74, -2.96], [-0.72, -2.88], [-0.7, -2.8], [-0.68, -2.72], [-0.66, -2.64], [-0.64, -2.56], [-0.62, -2.48], [-0.6, -2.4], [-0.58, -2.32], [-0.56, -2.24], [-0.54, -2.16], [-0.52, -2.08], [-0.5, -2.0], [-0.48, -1.92], [-0.46, -1.84], [-0.44, -1.76], [-0.42, -1.68], [-0.4, -1.6], [-0.38, -1.52], [-0.36, -1.44], [-0.34, -1.36], [-0.32, -1.28], [-0.3, -1.2], [-0.28, -1.12], [-0.26, -1.04], [-0.24, -0.96], [-0.22, -0.88], [-0.2, -0.8], [-0.18, -0.72], [-0.16, -0.64], [-0.14, -0.56], [-0.12, -0.48], [-0.1, -0.4], [-0.08, -0.32], [-0.06, -0.24], [-0.04, -0.16], [-0.02, -0.08], [0.0, 0.0], [0.02, 0.08], [0.04, 0.16], [0.06, 0.24], [0.08, 0.32], [0.1, 0.4], [0.12, 0.48], [0.14, 0.56], [0.16, 0.64], [0.18, 0.72], [0.2, 0.8], [0.22, 0.88], [0.24, 0.96], [0.26, 1.04], [0.28, 1.12], [0.3, 1.2], [0.32, 1.28], [0.34, 1.36], [0.36, 1.44], [0.38, 1.52], [0.4, 1.6], [0.42, 1.68], [0.44, 1.76], [0.46, 1.84], [0.48, 1.92], [0.5, 2.0], [0.52, 2.08], [0.54, 2.16], [0.56, 2.24], [0.58, 2.32], [0.6, 2.4], [0.62, 2.48], [0.64, 2.56], [0.66, 2.64], [0.68, 2.72], [0.7, 2.8], [0.72, 2.88], [0.74, 2.96], [0.76, 3.04], [0.78, 3.12], [0.8, 3.2], [0.82, 3.28], [0.84, 3.36], [0.86, 3.44], [0.88, 3.52], [0.9, 3.6], [0.92, 3.68], [0.94, 3.76], [0.96, 3.84], [0.98, 3.92], [1.0, 4.0], [1.02, 4.08], [1.04, 4.16], [1.06, 4.24], [1.08, 4.32], [1.1, 4.4], [1.12, 4.48], [1.14, 4.56], [1.16, 4.64], [1.18, 4.72], [1.2, 4.8], [1.22, 4.88], [1.24, 4.96], [1.26, 5.04], [1.28, 5.12], [1.3, 5.2], [1.32, 5.28], [1.34, 5.36], [1.36, 5.44], [1.38, 5.52], [1.4, 5.6], [1.42, 5.68], [1.44, 5.76], [1.46, 5.84], [1.48, 5.92], [1.5, 6.0], [1.52, 6.08], [1.54, 6.16], [1.56, 6.24], [1.58, 6.32], [1.6, 6.4], [1.62, 6.48], [1.64, 6.56], [1.66, 6.64], [1.68, 6.72], [1.7, 6.8], [1.72, 6.88], [1.74, 6.96], [1.76, 7.04], [1.78, 7.12], [1.8, 7.2], [1.82, 7.28], [1.84, 7.36], [1.86, 7.44], [1.88, 7.52], [1.9, 7.6], [1.92, 7.68], [1.94, 7.76], [1.96, 7.84], [1.98, 7.92], [2.0, 8.0]]], "dom": false}, "shift": [[0, 0], [0, 2]]}, {"t": "", "q": "f(x) = (x + 2)^2.  g(x) is a vertical shift of f(x), 5 units up. Write an equation for g(x).", "sent0": "Up and down: add or subtract OUTSIDE the function.", "small": 1}, {"t": "", "q": "f(x) = (x + 2)^2.  g(x) is a vertical shift of f(x), 5 units up. Write an equation for g(x).", "ans": 1, "sent0": "Up and down: add or subtract OUTSIDE the function.", "small": 1, "al": [["g(x) =", "(x + 2)^2 + 5"]]}, {"t": "", "q": "k(x) = |2x + 3|.  r(x) is a vertical shift of k(x), 7 units down. Write an equation for r(x).", "small": 1}, {"t": "", "q": "k(x) = |2x + 3|.  r(x) is a vertical shift of k(x), 7 units down. Write an equation for r(x).", "ans": 1, "small": 1, "al": [["r(x) =", "|2x + 3| − 7"]], "note": "Down 7 is − 7 outside the bars. Do not touch the inside."}, {"t": "", "q": "Left and right: add or subtract INSIDE the function.", "sent": ["We ____ to move left and ____ to move right.", "This is backwards from what you expect."]}, {"t": "", "q": "Left and right: add or subtract INSIDE the function.", "ans": 1, "sent": ["We ____ to move left and ____ to move right.", "This is backwards from what you expect."], "al": [["Left:", "add (+) inside"], ["Right:", "subtract (−) inside"]]}, {"t": "", "q": "p(x) = x^2 − 4.  q(x) is a horizontal shift of p(x), 3 units right. Write an equation for q(x).", "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1}, "small": 1}, {"t": "", "q": "p(x) = x^2 − 4.  q(x) is a horizontal shift of p(x), 3 units right. Write an equation for q(x).", "ans": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1}, "small": 1, "al": [["q(x) =", "(x − 3)^2 − 4"]], "note": "Right 3: replace x with (x − 3). The vertex moves from (0, −4) to (3, −4).", "cga": {"c": "#1f6fd1", "lab": "q(x)", "vtx": [3, -4], "segs": [[[-0.46, 7.972], [-0.44, 7.834], [-0.42, 7.696], [-0.4, 7.56], [-0.38, 7.424], [-0.36, 7.29], [-0.34, 7.156], [-0.32, 7.022], [-0.3, 6.89], [-0.28, 6.758], [-0.26, 6.628], [-0.24, 6.498], [-0.22, 6.368], [-0.2, 6.24], [-0.18, 6.112], [-0.16, 5.986], [-0.14, 5.86], [-0.12, 5.734], [-0.1, 5.61], [-0.08, 5.486], [-0.06, 5.364], [-0.04, 5.242], [-0.02, 5.12], [0.0, 5.0], [0.02, 4.88], [0.04, 4.762], [0.06, 4.644], [0.08, 4.526], [0.1, 4.41], [0.12, 4.294], [0.14, 4.18], [0.16, 4.066], [0.18, 3.952], [0.2, 3.84], [0.22, 3.728], [0.24, 3.618], [0.26, 3.508], [0.28, 3.398], [0.3, 3.29], [0.32, 3.182], [0.34, 3.076], [0.36, 2.97], [0.38, 2.864], [0.4, 2.76], [0.42, 2.656], [0.44, 2.554], [0.46, 2.452], [0.48, 2.35], [0.5, 2.25], [0.52, 2.15], [0.54, 2.052], [0.56, 1.954], [0.58, 1.856], [0.6, 1.76], [0.62, 1.664], [0.64, 1.57], [0.66, 1.476], [0.68, 1.382], [0.7, 1.29], [0.72, 1.198], [0.74, 1.108], [0.76, 1.018], [0.78, 0.928], [0.8, 0.84], [0.82, 0.752], [0.84, 0.666], [0.86, 0.58], [0.88, 0.494], [0.9, 0.41], [0.92, 0.326], [0.94, 0.244], [0.96, 0.162], [0.98, 0.08], [1.0, 0.0], [1.02, -0.08], [1.04, -0.158], [1.06, -0.236], [1.08, -0.314], [1.1, -0.39], [1.12, -0.466], [1.14, -0.54], [1.16, -0.614], [1.18, -0.688], [1.2, -0.76], [1.22, -0.832], [1.24, -0.902], [1.26, -0.972], [1.28, -1.042], [1.3, -1.11], [1.32, -1.178], [1.34, -1.244], [1.36, -1.31], [1.38, -1.376], [1.4, -1.44], [1.42, -1.504], [1.44, -1.566], [1.46, -1.628], [1.48, -1.69], [1.5, -1.75], [1.52, -1.81], [1.54, -1.868], [1.56, -1.926], [1.58, -1.984], [1.6, -2.04], [1.62, -2.096], [1.64, -2.15], [1.66, -2.204], [1.68, -2.258], [1.7, -2.31], [1.72, -2.362], [1.74, -2.412], [1.76, -2.462], [1.78, -2.512], [1.8, -2.56], [1.82, -2.608], [1.84, -2.654], [1.86, -2.7], [1.88, -2.746], [1.9, -2.79], [1.92, -2.834], [1.94, -2.876], [1.96, -2.918], [1.98, -2.96], [2.0, -3.0], [2.02, -3.04], [2.04, -3.078], [2.06, -3.116], [2.08, -3.154], [2.1, -3.19], [2.12, -3.226], [2.14, -3.26], [2.16, -3.294], [2.18, -3.328], [2.2, -3.36], [2.22, -3.392], [2.24, -3.422], [2.26, -3.452], [2.28, -3.482], [2.3, -3.51], [2.32, -3.538], [2.34, -3.564], [2.36, -3.59], [2.38, -3.616], [2.4, -3.64], [2.42, -3.664], [2.44, -3.686], [2.46, -3.708], [2.48, -3.73], [2.5, -3.75], [2.52, -3.77], [2.54, -3.788], [2.56, -3.806], [2.58, -3.824], [2.6, -3.84], [2.62, -3.856], [2.64, -3.87], [2.66, -3.884], [2.68, -3.898], [2.7, -3.91], [2.72, -3.922], [2.74, -3.932], [2.76, -3.942], [2.78, -3.952], [2.8, -3.96], [2.82, -3.968], [2.84, -3.974], [2.86, -3.98], [2.88, -3.986], [2.9, -3.99], [2.92, -3.994], [2.94, -3.996], [2.96, -3.998], [2.98, -4.0], [3.0, -4.0], [3.02, -4.0], [3.04, -3.998], [3.06, -3.996], [3.08, -3.994], [3.1, -3.99], [3.12, -3.986], [3.14, -3.98], [3.16, -3.974], [3.18, -3.968], [3.2, -3.96], [3.22, -3.952], [3.24, -3.942], [3.26, -3.932], [3.28, -3.922], [3.3, -3.91], [3.32, -3.898], [3.34, -3.884], [3.36, -3.87], [3.38, -3.856], [3.4, -3.84], [3.42, -3.824], [3.44, -3.806], [3.46, -3.788], [3.48, -3.77], [3.5, -3.75], [3.52, -3.73], [3.54, -3.708], [3.56, -3.686], [3.58, -3.664], [3.6, -3.64], [3.62, -3.616], [3.64, -3.59], [3.66, -3.564], [3.68, -3.538], [3.7, -3.51], [3.72, -3.482], [3.74, -3.452], [3.76, -3.422], [3.78, -3.392], [3.8, -3.36], [3.82, -3.328], [3.84, -3.294], [3.86, -3.26], [3.88, -3.226], [3.9, -3.19], [3.92, -3.154], [3.94, -3.116], [3.96, -3.078], [3.98, -3.04], [4.0, -3.0], [4.02, -2.96], [4.04, -2.918], [4.06, -2.876], [4.08, -2.834], [4.1, -2.79], [4.12, -2.746], [4.14, -2.7], [4.16, -2.654], [4.18, -2.608], [4.2, -2.56], [4.22, -2.512], [4.24, -2.462], [4.26, -2.412], [4.28, -2.362], [4.3, -2.31], [4.32, -2.258], [4.34, -2.204], [4.36, -2.15], [4.38, -2.096], [4.4, -2.04], [4.42, -1.984], [4.44, -1.926], [4.46, -1.868], [4.48, -1.81], [4.5, -1.75], [4.52, -1.69], [4.54, -1.628], [4.56, -1.566], [4.58, -1.504], [4.6, -1.44], [4.62, -1.376], [4.64, -1.31], [4.66, -1.244], [4.68, -1.178], [4.7, -1.11], [4.72, -1.042], [4.74, -0.972], [4.76, -0.902], [4.78, -0.832], [4.8, -0.76], [4.82, -0.688], [4.84, -0.614], [4.86, -0.54], [4.88, -0.466], [4.9, -0.39], [4.92, -0.314], [4.94, -0.236], [4.96, -0.158], [4.98, -0.08], [5.0, 0.0], [5.02, 0.08], [5.04, 0.162], [5.06, 0.244], [5.08, 0.326], [5.1, 0.41], [5.12, 0.494], [5.14, 0.58], [5.16, 0.666], [5.18, 0.752], [5.2, 0.84], [5.22, 0.928], [5.24, 1.018], [5.26, 1.108], [5.28, 1.198], [5.3, 1.29], [5.32, 1.382], [5.34, 1.476], [5.36, 1.57], [5.38, 1.664], [5.4, 1.76], [5.42, 1.856], [5.44, 1.954], [5.46, 2.052], [5.48, 2.15], [5.5, 2.25], [5.52, 2.35], [5.54, 2.452], [5.56, 2.554], [5.58, 2.656], [5.6, 2.76], [5.62, 2.864], [5.64, 2.97], [5.66, 3.076], [5.68, 3.182], [5.7, 3.29], [5.72, 3.398], [5.74, 3.508], [5.76, 3.618], [5.78, 3.728], [5.8, 3.84], [5.82, 3.952], [5.84, 4.066], [5.86, 4.18], [5.88, 4.294], [5.9, 4.41], [5.92, 4.526], [5.94, 4.644], [5.96, 4.762], [5.98, 4.88], [6.0, 5.0], [6.02, 5.12], [6.04, 5.242], [6.06, 5.364], [6.08, 5.486], [6.1, 5.61], [6.12, 5.734], [6.14, 5.86], [6.16, 5.986], [6.18, 6.112], [6.2, 6.24], [6.22, 6.368], [6.24, 6.498], [6.26, 6.628], [6.28, 6.758], [6.3, 6.89], [6.32, 7.022], [6.34, 7.156], [6.36, 7.29], [6.38, 7.424], [6.4, 7.56], [6.42, 7.696], [6.44, 7.834], [6.46, 7.972]]], "dom": false}, "cgb": {"c": "#8a97a8", "lab": "p(x)", "segs": [[[-3.46, 7.972], [-3.44, 7.834], [-3.42, 7.696], [-3.4, 7.56], [-3.38, 7.424], [-3.36, 7.29], [-3.34, 7.156], [-3.32, 7.022], [-3.3, 6.89], [-3.28, 6.758], [-3.26, 6.628], [-3.24, 6.498], [-3.22, 6.368], [-3.2, 6.24], [-3.18, 6.112], [-3.16, 5.986], [-3.14, 5.86], [-3.12, 5.734], [-3.1, 5.61], [-3.08, 5.486], [-3.06, 5.364], [-3.04, 5.242], [-3.02, 5.12], [-3.0, 5.0], [-2.98, 4.88], [-2.96, 4.762], [-2.94, 4.644], [-2.92, 4.526], [-2.9, 4.41], [-2.88, 4.294], [-2.86, 4.18], [-2.84, 4.066], [-2.82, 3.952], [-2.8, 3.84], [-2.78, 3.728], [-2.76, 3.618], [-2.74, 3.508], [-2.72, 3.398], [-2.7, 3.29], [-2.68, 3.182], [-2.66, 3.076], [-2.64, 2.97], [-2.62, 2.864], [-2.6, 2.76], [-2.58, 2.656], [-2.56, 2.554], [-2.54, 2.452], [-2.52, 2.35], [-2.5, 2.25], [-2.48, 2.15], [-2.46, 2.052], [-2.44, 1.954], [-2.42, 1.856], [-2.4, 1.76], [-2.38, 1.664], [-2.36, 1.57], [-2.34, 1.476], [-2.32, 1.382], [-2.3, 1.29], [-2.28, 1.198], [-2.26, 1.108], [-2.24, 1.018], [-2.22, 0.928], [-2.2, 0.84], [-2.18, 0.752], [-2.16, 0.666], [-2.14, 0.58], [-2.12, 0.494], [-2.1, 0.41], [-2.08, 0.326], [-2.06, 0.244], [-2.04, 0.162], [-2.02, 0.08], [-2.0, 0.0], [-1.98, -0.08], [-1.96, -0.158], [-1.94, -0.236], [-1.92, -0.314], [-1.9, -0.39], [-1.88, -0.466], [-1.86, -0.54], [-1.84, -0.614], [-1.82, -0.688], [-1.8, -0.76], [-1.78, -0.832], [-1.76, -0.902], [-1.74, -0.972], [-1.72, -1.042], [-1.7, -1.11], [-1.68, -1.178], [-1.66, -1.244], [-1.64, -1.31], [-1.62, -1.376], [-1.6, -1.44], [-1.58, -1.504], [-1.56, -1.566], [-1.54, -1.628], [-1.52, -1.69], [-1.5, -1.75], [-1.48, -1.81], [-1.46, -1.868], [-1.44, -1.926], [-1.42, -1.984], [-1.4, -2.04], [-1.38, -2.096], [-1.36, -2.15], [-1.34, -2.204], [-1.32, -2.258], [-1.3, -2.31], [-1.28, -2.362], [-1.26, -2.412], [-1.24, -2.462], [-1.22, -2.512], [-1.2, -2.56], [-1.18, -2.608], [-1.16, -2.654], [-1.14, -2.7], [-1.12, -2.746], [-1.1, -2.79], [-1.08, -2.834], [-1.06, -2.876], [-1.04, -2.918], [-1.02, -2.96], [-1.0, -3.0], [-0.98, -3.04], [-0.96, -3.078], [-0.94, -3.116], [-0.92, -3.154], [-0.9, -3.19], [-0.88, -3.226], [-0.86, -3.26], [-0.84, -3.294], [-0.82, -3.328], [-0.8, -3.36], [-0.78, -3.392], [-0.76, -3.422], [-0.74, -3.452], [-0.72, -3.482], [-0.7, -3.51], [-0.68, -3.538], [-0.66, -3.564], [-0.64, -3.59], [-0.62, -3.616], [-0.6, -3.64], [-0.58, -3.664], [-0.56, -3.686], [-0.54, -3.708], [-0.52, -3.73], [-0.5, -3.75], [-0.48, -3.77], [-0.46, -3.788], [-0.44, -3.806], [-0.42, -3.824], [-0.4, -3.84], [-0.38, -3.856], [-0.36, -3.87], [-0.34, -3.884], [-0.32, -3.898], [-0.3, -3.91], [-0.28, -3.922], [-0.26, -3.932], [-0.24, -3.942], [-0.22, -3.952], [-0.2, -3.96], [-0.18, -3.968], [-0.16, -3.974], [-0.14, -3.98], [-0.12, -3.986], [-0.1, -3.99], [-0.08, -3.994], [-0.06, -3.996], [-0.04, -3.998], [-0.02, -4.0], [0.0, -4.0], [0.02, -4.0], [0.04, -3.998], [0.06, -3.996], [0.08, -3.994], [0.1, -3.99], [0.12, -3.986], [0.14, -3.98], [0.16, -3.974], [0.18, -3.968], [0.2, -3.96], [0.22, -3.952], [0.24, -3.942], [0.26, -3.932], [0.28, -3.922], [0.3, -3.91], [0.32, -3.898], [0.34, -3.884], [0.36, -3.87], [0.38, -3.856], [0.4, -3.84], [0.42, -3.824], [0.44, -3.806], [0.46, -3.788], [0.48, -3.77], [0.5, -3.75], [0.52, -3.73], [0.54, -3.708], [0.56, -3.686], [0.58, -3.664], [0.6, -3.64], [0.62, -3.616], [0.64, -3.59], [0.66, -3.564], [0.68, -3.538], [0.7, -3.51], [0.72, -3.482], [0.74, -3.452], [0.76, -3.422], [0.78, -3.392], [0.8, -3.36], [0.82, -3.328], [0.84, -3.294], [0.86, -3.26], [0.88, -3.226], [0.9, -3.19], [0.92, -3.154], [0.94, -3.116], [0.96, -3.078], [0.98, -3.04], [1.0, -3.0], [1.02, -2.96], [1.04, -2.918], [1.06, -2.876], [1.08, -2.834], [1.1, -2.79], [1.12, -2.746], [1.14, -2.7], [1.16, -2.654], [1.18, -2.608], [1.2, -2.56], [1.22, -2.512], [1.24, -2.462], [1.26, -2.412], [1.28, -2.362], [1.3, -2.31], [1.32, -2.258], [1.34, -2.204], [1.36, -2.15], [1.38, -2.096], [1.4, -2.04], [1.42, -1.984], [1.44, -1.926], [1.46, -1.868], [1.48, -1.81], [1.5, -1.75], [1.52, -1.69], [1.54, -1.628], [1.56, -1.566], [1.58, -1.504], [1.6, -1.44], [1.62, -1.376], [1.64, -1.31], [1.66, -1.244], [1.68, -1.178], [1.7, -1.11], [1.72, -1.042], [1.74, -0.972], [1.76, -0.902], [1.78, -0.832], [1.8, -0.76], [1.82, -0.688], [1.84, -0.614], [1.86, -0.54], [1.88, -0.466], [1.9, -0.39], [1.92, -0.314], [1.94, -0.236], [1.96, -0.158], [1.98, -0.08], [2.0, 0.0], [2.02, 0.08], [2.04, 0.162], [2.06, 0.244], [2.08, 0.326], [2.1, 0.41], [2.12, 0.494], [2.14, 0.58], [2.16, 0.666], [2.18, 0.752], [2.2, 0.84], [2.22, 0.928], [2.24, 1.018], [2.26, 1.108], [2.28, 1.198], [2.3, 1.29], [2.32, 1.382], [2.34, 1.476], [2.36, 1.57], [2.38, 1.664], [2.4, 1.76], [2.42, 1.856], [2.44, 1.954], [2.46, 2.052], [2.48, 2.15], [2.5, 2.25], [2.52, 2.35], [2.54, 2.452], [2.56, 2.554], [2.58, 2.656], [2.6, 2.76], [2.62, 2.864], [2.64, 2.97], [2.66, 3.076], [2.68, 3.182], [2.7, 3.29], [2.72, 3.398], [2.74, 3.508], [2.76, 3.618], [2.78, 3.728], [2.8, 3.84], [2.82, 3.952], [2.84, 4.066], [2.86, 4.18], [2.88, 4.294], [2.9, 4.41], [2.92, 4.526], [2.94, 4.644], [2.96, 4.762], [2.98, 4.88], [3.0, 5.0], [3.02, 5.12], [3.04, 5.242], [3.06, 5.364], [3.08, 5.486], [3.1, 5.61], [3.12, 5.734], [3.14, 5.86], [3.16, 5.986], [3.18, 6.112], [3.2, 6.24], [3.22, 6.368], [3.24, 6.498], [3.26, 6.628], [3.28, 6.758], [3.3, 6.89], [3.32, 7.022], [3.34, 7.156], [3.36, 7.29], [3.38, 7.424], [3.4, 7.56], [3.42, 7.696], [3.44, 7.834], [3.46, 7.972]]], "dom": false}, "shift": [[0, -4], [3, -4]]}, {"t": "", "q": "s(x) = |x + 2| − 9.  u(x) is a horizontal shift of s(x), 5 units left. Write an equation for u(x).", "small": 1}, {"t": "", "q": "s(x) = |x + 2| − 9.  u(x) is a horizontal shift of s(x), 5 units left. Write an equation for u(x).", "ans": 1, "small": 1, "al": [["u(x) =", "|x + 7| − 9"]], "note": "Left 5: add 5 inside. x + 2 + 5 = x + 7. (The handout mixes t and x and says \"equation for s(t)\". It means u.)"}, {"t": "", "q": "a(x) = (x − 4)^3 + 7.  b(x) is a shift of a(x), 4 units down and 3 units left. Write an equation for b(x).", "small": 1}, {"t": "", "q": "a(x) = (x − 4)^3 + 7.  b(x) is a shift of a(x), 4 units down and 3 units left. Write an equation for b(x).", "ans": 1, "small": 1, "al": [["b(x) =", "(x − 1)^3 + 3"]], "note": "Inside: left 3 means + 3, so x − 4 + 3 = x − 1.  Outside: down 4, so 7 − 4 = 3."}]}, {"eb": "Activity 2 · Shifting functions", "t": "Shifting functions", "wo": 1, "lines": ["Inside the function: left and right (backwards).", "Outside the function: up and down."], "steps": [{"t": "", "q": "1. Isabella shifts f(x) = (x + 5)^2 − 2 left 3 units. Write the equation of g(x).", "small": 1}, {"t": "", "q": "1. Isabella shifts f(x) = (x + 5)^2 − 2 left 3 units. Write the equation of g(x).", "ans": 1, "small": 1, "al": [["g(x) =", "(x + 8)^2 − 2"]], "note": "Left 3: add 3 inside. x + 5 + 3 = x + 8. The − 2 does not change."}, {"t": "", "q": "2. Given f(x) = x^2, which function shifts f(x) left 3 units?", "cols": 2, "ih": 9, "items": [["a.", "g(x) = x^2 + 3"], ["b.", "h(x) = x^2 − 3"], ["c.", "j(x) = (x + 3)^2"], ["d.", "k(x) = (x − 3)^2"]]}, {"t": "", "q": "2. Given f(x) = x^2, which function shifts f(x) left 3 units?", "ans": 1, "cols": 2, "ih": 9, "items": [["a.", "g(x) = x^2 + 3"], ["b.", "h(x) = x^2 − 3"], ["c.", "j(x) = (x + 3)^2"], ["d.", "k(x) = (x − 3)^2"]], "al": [["", "c.  j(x) = (x + 3)^2"]], "note": "a moves up 3. b moves down 3. d moves right 3."}, {"t": "", "q": "3. f(x) = |4x| − 8 is graphed. Graph g(x) = |4(x − 2)| − 5.", "small": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1, "given": [{"c": "#d0342c", "lab": "f(x)", "lp": [-7.6, 5.4], "segs": [[[-4.0, 8.0], [0.0, -8.0], [4.0, 8.0]]], "dom": false}]}}, {"t": "", "q": "3. f(x) = |4x| − 8 is graphed. Graph g(x) = |4(x − 2)| − 5.", "ans": 1, "small": 1, "cg": {"xr": [-8, 8], "yr": [-8, 8], "sm": 1, "given": [{"c": "#d0342c", "lab": "f(x)", "lp": [-7.6, 5.4], "segs": [[[-4.0, 8.0], [0.0, -8.0], [4.0, 8.0]]], "dom": false}]}, "al": [["Shift:", "right 2, up 3"], ["Vertex:", "(2, −5)"]], "note": "The vertex moves from (0, −8) to (2, −5). Same steepness: from the vertex, over 1 and up 4.", "cga": {"c": "#1f6fd1", "lab": "g(x)", "lp": [5.4, 5.4], "vtx": [2, -5], "dots": [[0, 3], [1, -1], [2, -5], [3, -1], [4, 3]], "segs": [[[-1.24, 7.96], [2.0, -5.0], [5.24, 7.96]]], "dom": false}, "shift": [[0, -8], [2, -5]]}, {"t": "", "q": "4. Mariam takes m(x) = (x − 4)^5 + 3 and gets b(x) = (x − 9)^5 − 6. What transformation did she do?", "small": 1}, {"t": "", "q": "4. Mariam takes m(x) = (x − 4)^5 + 3 and gets b(x) = (x − 9)^5 − 6. What transformation did she do?", "ans": 1, "small": 1, "al": [["", "Right 5 and down 9"]], "note": "Inside: x − 4 became x − 9, that is 5 more subtracted, so right 5.  Outside: + 3 became − 6, that is down 9."}], "secs": 420, "tl": "Activity 2"}, {"eb": "Activity 3 · Mixed Regents practice", "t": "Regents practice", "wo": 1, "lines": ["These are Regents style questions. Show your work."], "steps": [{"t": "", "q": "1. f(x) is shifted three units right and four units up. The result is", "cols": 2, "ih": 9, "items": [["a.", "f(x − 3) + 4"], ["b.", "f(x + 3) + 4"], ["c.", "f(x + 4) − 3"], ["d.", "f(x − 4) − 3"]]}, {"t": "", "q": "1. f(x) is shifted three units right and four units up. The result is", "ans": 1, "cols": 2, "ih": 9, "items": [["a.", "f(x − 3) + 4"], ["b.", "f(x + 3) + 4"], ["c.", "f(x + 4) − 3"], ["d.", "f(x − 4) − 3"]], "al": [["", "a.  f(x − 3) + 4"]], "note": "Right 3 is − 3 inside. Up 4 is + 4 outside."}, {"t": "", "q": "2a. The graphs show p(x) and q(x). Describe the transformation.", "small": 1, "cg": {"xr": [-5, 5], "yr": [-5, 5], "sm": 1, "given": [{"c": "#d0342c", "lab": "p(x)", "segs": [[[-3, -2], [-2, -1.75], [-1.5, -1.3], [-1, 0.6], [-0.5, 1.9], [0, 2.4], [0.5, 2.85], [1, 3], [1.5, 2.6], [2, 1.4], [2.5, 1.0], [3, 0.6], [3.5, 0.1], [3.85, -1.2], [4, -4]]], "smooth": 1, "ends": [[-3, -2], [4, -4]]}, {"c": "#7b3fb5", "lab": "q(x)", "lp": [-3.6, 1.6], "segs": [[[-4, 0], [-3, 0.25], [-2.5, 0.7], [-2, 2.6], [-1.5, 3.9], [-1, 4.4], [-0.5, 4.85], [0, 5], [0.5, 4.6], [1, 3.4], [1.5, 3.0], [2, 2.6], [2.5, 2.1], [2.85, 0.8], [3, -2]]], "smooth": 1, "ends": [[-4, 0], [3, -2]]}]}}, {"t": "", "q": "2a. The graphs show p(x) and q(x). Describe the transformation.", "ans": 1, "small": 1, "cg": {"xr": [-5, 5], "yr": [-5, 5], "sm": 1, "given": [{"c": "#d0342c", "lab": "p(x)", "segs": [[[-3, -2], [-2, -1.75], [-1.5, -1.3], [-1, 0.6], [-0.5, 1.9], [0, 2.4], [0.5, 2.85], [1, 3], [1.5, 2.6], [2, 1.4], [2.5, 1.0], [3, 0.6], [3.5, 0.1], [3.85, -1.2], [4, -4]]], "smooth": 1, "ends": [[-3, -2], [4, -4]]}, {"c": "#7b3fb5", "lab": "q(x)", "lp": [-3.6, 1.6], "segs": [[[-4, 0], [-3, 0.25], [-2.5, 0.7], [-2, 2.6], [-1.5, 3.9], [-1, 4.4], [-0.5, 4.85], [0, 5], [0.5, 4.6], [1, 3.4], [1.5, 3.0], [2, 2.6], [2.5, 2.1], [2.85, 0.8], [3, -2]]], "smooth": 1, "ends": [[-4, 0], [3, -2]]}]}, "al": [["", "Left 1 and up 2"]], "note": "Match the end dots. (−3, −2) moved to (−4, 0). (4, −4) moved to (3, −2). Over 1 left, up 2.", "shift": [[-3, -2], [-4, 0]], "shift2": [[4, -4], [3, -2]]}, {"t": "", "q": "2b. Write an equation for q(x) in terms of p(x)."}, {"t": "", "q": "2b. Write an equation for q(x) in terms of p(x).", "ans": 1, "al": [["q(x) =", "p(x + 1) + 2"]], "note": "Left 1 is + 1 inside. Up 2 is + 2 outside."}, {"t": "", "q": "3. Express the product of (1 − 2x) and (3 − 5x) as a polynomial in standard form.", "grid": [2, 2], "small": 1}, {"t": "", "q": "3. Express the product of (1 − 2x) and (3 − 5x) as a polynomial in standard form.", "ans": 1, "grid": [2, 2], "small": 1, "al": [["=", "10x^2 − 11x + 3"]], "note": "Boxes: 3,  −5x,  −6x,  10x^2.  Standard form puts x^2 first."}], "secs": 360, "tl": "Activity 3"}, {"eb": "Wrap up", "t": "Big ideas", "lines": ["Absolute value is the distance from 0. It is never negative.", "Outside the function: + moves up, − moves down.", "Inside the function: + moves left, − moves right. Backwards.", "y = |x − h| + k has its vertex at (h, k)."]}];let si=0,st=0,t0=null,ti=null;const H=[],INK={};let pen=false,col='#d21f3c',cur=null;const CROWD={},CHK={};
+const RKEY='dream-teach-roster-v1',RNAMES=['Small group','Red','Green','Blue','Indigo'];let ROS={cur:'Small group',lists:{}};
+try{const r=JSON.parse(localStorage.getItem(RKEY)||'null');if(r&&r.lists){ROS=r}}catch(_){}
+RNAMES.forEach(n=>{if(!Array.isArray(ROS.lists[n]))ROS.lists[n]=[]});if(!RNAMES.includes(ROS.cur))ROS.cur=RNAMES[0];
+function rsave(){try{localStorage.setItem(RKEY,JSON.stringify(ROS))}catch(_){}}
+function roster(){return ROS.lists[ROS.cur]||[]}
+function mmss(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let cdEnd=0,cdT=null,cdLab='';
+function cdTick(){const e=$('cd'),r=Math.ceil((cdEnd-Date.now())/1000);e.hidden=false;if(r<=0){e.textContent=(cdLab?cdLab+' · ':'')+'Time is up';e.className='done';clearInterval(cdT);cdT=null;return}e.className=r<=10?'low':'';e.textContent=(cdLab?cdLab+' · ':'')+mmss(r)}
+function cdStart(secs,lab){cdEnd=Date.now()+secs*1000;cdLab=lab||'';clearInterval(cdT);cdTick();cdT=setInterval(cdTick,250)}
+function cdStop(){clearInterval(cdT);cdT=null;$('cd').hidden=true}
+function tbtn(secs,lab,word){return '<button class="tmr" data-secs="'+secs+'" data-lab="'+esc(lab||'')+'">Start '+mmss(secs)+(word?' '+word:' timer')+'</button>'}
+function rosOpen(){const sel=$('rsel');sel.innerHTML=RNAMES.map(n=>'<option'+(n==ROS.cur?' selected':'')+'>'+esc(n)+'</option>').join('');$('rta').value=roster().join('\n');$('ros').style.display='flex';$('rta').focus()}
+function rosClose(saveIt){if(saveIt){ROS.cur=$('rsel').value;ROS.lists[ROS.cur]=$('rta').value.split('\n').map(x=>x.trim().slice(0,24)).filter(Boolean).slice(0,40);rsave()}$('ros').style.display='none';render()}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function txt(s){return typeof s=='string'?s:s.t}
+function has(a,r,c){return (a||[]).some(x=>x[0]==r&&x[1]==c)}
+function tbl(s){const T=s.tbl,R=T.rows.length,C=T.cols.length,c=st>0?s.steps[st-1]:{};
+ let filled=[],set={},rr=[],rc=[];for(let i=0;i<st;i++){const q=s.steps[i];if(q.fill)filled=filled.concat(q.fill);(q.set||[]).forEach(x=>set[x[0]+','+x[1]]=x[2]);rr=rr.concat(q.rr||[]);rc=rc.concat(q.rc||[])}
+ const hidR=r=>(T.hr||[]).includes(r)&&!rr.includes(r),hidC=j=>(T.hc||[]).includes(j)&&!rc.includes(j),newR=r=>(c.rr||[]).includes(r),newC=j=>(c.rc||[]).includes(j);
+ const rows=c.row||[],cols=c.col||[],foc=rows.length||cols.length||(c.p||[]).length||(c.tot||[]).length||(c.bad||[]).length;
+ const tc=T.totals===undefined?true:T.totals;const cells=[].concat(c.p||[],c.tot||[],c.fill||[],c.bad||[]),aR=r=>rows.includes(r)||cells.some(x=>x[0]==r),aC=j=>cols.includes(j)||cells.some(x=>x[1]==j);
+ let h='<table class="tt'+(foc?' focus':'')+(c.blur?' blur':'')+'"><tr><th></th>'+T.cols.map((x,j)=>hidC(j)?'':'<th class="'+(cols.includes(j)?'hh':'')+(aC(j)?' ah':'')+(newC(j)?' slide':'')+'">'+esc(x)+'</th>').join('')+'</tr>';
+ for(let r=0;r<R;r++){if(hidR(r))continue;h+='<tr><th class="rh'+(rows.includes(r)?' hh':'')+(aR(r)?' ah':'')+(newR(r)?' slide':'')+'">'+esc(T.rows[r])+'</th>';for(let j=0;j<C;j++){if(hidC(j))continue;
+  const bl=has(T.blanks,r,j)&&!has(filled,r,j);let k=[];
+  if((tc===true&&(r==R-1||j==C-1))||(tc=='col'&&j==C-1))k.push('tot');if(bl)k.push('blank');
+  if(rows.includes(r))k.push('rw');if(cols.includes(j))k.push('cl');
+  if(has(c.p,r,j))k.push('p');if(has(c.tot,r,j))k.push('t');if(has(c.fill,r,j))k.push('nw');if(has(c.bad,r,j))k.push('bad');if(newR(r)||newC(j))k.push('slide');
+  const v=set[r+','+j]!=null?set[r+','+j]:T.g[r][j];
+  h+='<td class="'+k.join(' ')+'">'+(bl?'?':esc(v.toLocaleString('en-US')))+'</td>'}h+='</tr>'}
+ return h+'</table><div class="key"><b class="o">Orange</b> = the part &nbsp;·&nbsp; <b class="b">Blue</b> = the whole &nbsp;·&nbsp; <b style="color:#1f8a4c">Green</b> = just filled in &nbsp;·&nbsp; <b style="color:#b08a00">Yellow</b> = look here</div>'}
+function card(s){const c=st>0?s.steps[st-1]:null;if(!c)return'';let h='';
+ if(c.frac){const f=c.frac;h+='<div class="frac"><div class="lab"><div class="o">part</div><div class="b">whole</div></div><div class="fr"><div class="top">'+esc(f.a)+'</div><div class="bot">'+esc(f.b)+'</div></div><div class="eq">'+esc(f.r)+'</div></div>'}
+ if(c.pop)h+='<div class="popc'+(c.ask?' askc':'')+'">'+esc(c.pop)+'</div>';
+ return h}
+
+function fmt(v){return (Math.round(v*100)/100).toLocaleString('en-US').replace('-','−')}
+function chip(x,y,t,anchor){const w=9.2*String(t).length+14;const x0=anchor=='end'?x-w:x-w/2;
+ return '<rect x="'+x0+'" y="'+(y-12)+'" width="'+w+'" height="23" rx="7" fill="#fff3e2" stroke="#e2842b" stroke-width="2"/><text x="'+(x0+w/2)+'" y="'+(y+5)+'" text-anchor="middle" class="ch">'+esc(t)+'</text>'}
+function plot(s){const P=s.plot,g=(st>0&&s.steps[st-1].g)||{},W=600,Hh=P.H||420,L=74,R=24,T=20,B=P.x0<0||P.y0<0?40:60,pw=W-L-R,ph=Hh-T-B;
+ const X=x=>L+(x-P.x0)/(P.x1-P.x0)*pw,Y=y=>T+ph-(y-P.y0)/(P.y1-P.y0)*ph,ax=P.x0<0?0:P.x0,ay=P.y0<0?0:P.y0,both=P.x0<0&&P.y0<0;
+ let h='<svg viewBox="0 0 '+W+' '+Hh+'" class="plot'+(s.dt?' wdt':'')+'"'+(P.mh?' style="max-height:'+P.mh+'vh"':'')+' role="img" aria-label="Scatter plot: '+esc(P.yl)+' against '+esc(P.xl)+'">';
+ h+='<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="#fff"/>';let tx='';
+ for(let x=P.x0,i=0;x<=P.x1+1e-9;x+=P.xs,i++){h+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+ph)+'" stroke="#dbe4ef"/>';
+  if(i%(P.xe||1)==0)tx+='<text x="'+X(x)+'" y="'+(Y(ay)+17)+'" text-anchor="middle" class="tk">'+fmt(x)+'</text>'}
+ for(let y=P.y0,i=0;y<=P.y1+1e-9;y+=P.ys,i++){h+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+pw)+'" y2="'+Y(y)+'" stroke="#dbe4ef"/>';
+  if(i%(P.ye||1)==0)tx+='<text x="'+(L-7)+'" y="'+(Y(y)+4.5)+'" text-anchor="end" class="tk">'+fmt(y)+'</text>'}
+ 
+ h+='<line x1="'+X(ax)+'" y1="'+T+'" x2="'+X(ax)+'" y2="'+(T+ph)+'" stroke="#17304f" stroke-width="2.2"/><line x1="'+L+'" y1="'+Y(ay)+'" x2="'+(L+pw)+'" y2="'+Y(ay)+'" stroke="#17304f" stroke-width="2.2"/>'+tx;
+ h+='<text x="'+(L+pw/2)+'" y="'+(Hh-9)+'" text-anchor="middle" class="at">'+esc(P.xl)+'</text><text transform="translate(17,'+(T+ph/2)+') rotate(-90)" text-anchor="middle" class="at">'+esc(P.yl)+'</text>';
+ if(g.trend){const a=g.trend,x1=X(a[0][0]),y1=Y(a[0][1]),x2=X(a[1][0]),y2=Y(a[1][1]),an=Math.atan2(y2-y1,x2-x1),c=Math.cos(an),sn=Math.sin(an);
+  h+='<g opacity=".38"><line x1="'+x1+'" y1="'+y1+'" x2="'+(x2-18*c)+'" y2="'+(y2-18*sn)+'" stroke="#e2842b" stroke-width="16" stroke-linecap="round"/><polygon points="'+(x2+14*c)+','+(y2+14*sn)+' '+(x2-22*c-20*sn)+','+(y2-22*sn+20*c)+' '+(x2-22*c+20*sn)+','+(y2-22*sn-20*c)+'" fill="#e2842b"/></g>'}
+ (g.lines||[]).forEach(q=>{const x1=X(q.a[0]),y1=Y(q.a[1]),x2=X(q.b[0]),y2=Y(q.b[1]),dl=(q.d||0);
+  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+q.c+'" stroke-width="'+(q.w||4)+'" stroke-linecap="round" pathLength="1" class="ln'+(q.an?' an':'')+'" style="animation-delay:'+dl+'s"/>';
+  if(q.l)h+='<text x="'+(q.l.length>2?X(5.2):x1+8)+'" y="'+(q.l.length>2?Y(9.2):y1+(q.a[1]>9?16:-8))+'" class="pl lnl'+(q.an?' an':'')+'" style="fill:'+q.c+';animation-delay:'+(dl+2.4)+'s">'+esc(q.l)+'</text>'});
+ if(g.shade){const z=g.shade;h+='<rect class="shd" x="'+X(z[0])+'" y="'+Y(z[3])+'" width="'+(X(z[1])-X(z[0]))+'" height="'+(Y(z[2])-Y(z[3]))+'" fill="#ffd84d" opacity=".5"/>'}
+ if(g.qx!=null)h+='<line x1="'+X(g.qx)+'" y1="'+T+'" x2="'+X(g.qx)+'" y2="'+(T+ph)+'" stroke="#7a3db8" stroke-width="4" stroke-dasharray="12 7"/>';
+ if(g.qy!=null)h+='<line x1="'+L+'" y1="'+Y(g.qy)+'" x2="'+(L+pw)+'" y2="'+Y(g.qy)+'" stroke="#7a3db8" stroke-width="4" stroke-dasharray="12 7"/>';
+ if(g.qx!=null&&g.qy!=null)h+='<text x="'+(X(10)-6)+'" y="'+(Y(10)+18)+'" text-anchor="end" class="ql">likes both</text><text x="'+(X(0)+6)+'" y="'+(Y(0)-8)+'" class="ql">dislikes both</text>';
+ const n=g.n==null?(P.n0!=null?P.n0:P.pts.length):g.n,hl=g.hl||[],ring=g.ring||[],lab=g.lab||{};
+ if(g.v)h+='<line x1="'+X(g.v[0])+'" y1="'+Y(g.v[1])+'" x2="'+X(g.v[0])+'" y2="'+Y(ay)+'" stroke="#e2842b" stroke-width="3" stroke-dasharray="7 5"/>';
+ if(g.h)h+='<line x1="'+X(g.h[0])+'" y1="'+Y(g.h[1])+'" x2="'+L+'" y2="'+Y(g.h[1])+'" stroke="#e2842b" stroke-width="3" stroke-dasharray="7 5"/>';
+ P.pts.slice(0,n).forEach((p,i)=>{if(!hl.includes(i))h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5.5" fill="#17304f"/>'});
+ P.pts.slice(0,n).forEach((p,i)=>{if(hl.includes(i))h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="10" fill="#e2842b" stroke="#fff" stroke-width="2.5"/>';
+  if(ring.includes(i))h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="17" fill="none" stroke="#d21f3c" stroke-width="3.5"/>';
+  if(lab[i]!=null){const q=Array.isArray(lab[i])?lab[i]:[lab[i],13,-11];h+='<text x="'+(X(p[0])+q[1])+'" y="'+(Y(p[1])+q[2])+'" class="pl">'+esc(q[0])+'</text>'}});
+ (g.add||[]).forEach(p=>{const cx=X(p.x),cy=Y(p.y);
+  h+=p.bad?'<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#fff" stroke="#d21f3c" stroke-width="3.5"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="8.5" fill="#245f9f" stroke="#fff" stroke-width="2.5"/>';
+  if(p.ring)h+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="none" stroke="#d21f3c" stroke-width="3.5"/>';
+  if(p.l)h+='<text x="'+(cx+(p.lx==null?13:p.lx))+'" y="'+(cy+(p.ly==null?-11:p.ly))+'" class="pl"'+(p.bad?' style="fill:#d21f3c"':'')+'>'+esc(p.l)+'</text>'});
+ if(g.v)h+=chip(X(g.v[0]),Y(ay)+13,g.vt||fmt(g.v[0]),'mid');
+ if(g.h)h+=chip(L-4,Y(g.h[1]),g.ht||fmt(g.h[1]),'end');
+ return h+'</svg><div class="key"><b class="o">Orange</b> = the point we are looking at &nbsp;·&nbsp; <b class="b">Blue</b> = a point we added</div>'}
+function dtab(s){const D=s.dt,g=(st>0&&s.steps[st-1].g)||{},k=D.split||1,per=Math.ceil(D.rows.length/k);let h='<div class="dts">';
+ for(let j=0;j<k;j++){h+='<table class="dt"><tr>'+D.heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+  for(let i=j*per;i<Math.min(D.rows.length,(j+1)*per);i++)h+='<tr class="'+((g.row||[]).includes(i)?'hr':'')+'">'+D.rows[i].map((x,c)=>'<td class="'+(g.dcol===c?'dc':'')+'">'+esc(x)+'</td>').join('')+'</tr>';h+='</table>'}
+ return h+'</div>'}
+function ckey(t){const r=String(t).toLowerCase().trim().replace(/\s+/g,' ');let k=r.replace(/\s*([,()])\s*/g,'$1').replace(/^\$\s*/,'').replace(/[.!?]+$/,'');if(k.indexOf('(')<0)k=k.replace(/(\d),(?=\d{3}(?!\d))/g,'$1');return k||r}
+function csnap(id){return (CROWD[id]||[]).map(x=>({t:x.t,n:x.n}))}
+function cmark(id){H.push({k:'crowd',id:id,si:si,st:st,was:csnap(id),chk:Object.assign({},CHK[id]||{})});if(H.length>500)H.shift()}
+function cadd(id,t){t=String(t).trim().replace(/\s+/g,' ').slice(0,60);if(!t)return;const ci=$('cin');if(ci)ci.value='';cmark(id);const a=CROWD[id]||(CROWD[id]=[]),k=ckey(t),f=a.find(x=>ckey(x.t)==k);if(f)f.n++;else a.push({t:t,n:1});render()}
+function cstep(id,i,d){const a=CROWD[id]||[];if(!a[i])return;cmark(id);a[i].n+=d;if(a[i].n<=0)a.splice(i,1);render()}
+function cclear(id){if(!(CROWD[id]||[]).length&&!Object.keys(CHK[id]||{}).length)return;cmark(id);CROWD[id]=[];CHK[id]={};render()}
+function cchk(id,n){const c=CHK[id]||(CHK[id]={});if(c[n])delete c[n];else c[n]=true;render()}
+function crowdBox(s,g0){if(!st)return'';let c=null,live=false;for(let i=st-1;i>=g0;i--){if(s.steps[i].crowd){c=s.steps[i].crowd;live=(i==st-1);break}}
+ if(!c)return'';const a=CROWD[c.id]||[],tot=a.reduce((x,y)=>x+y.n,0);if(!live&&!a.length)return'';
+ let h='<div class="crowd'+(live?' live':' ro')+'" data-id="'+esc(c.id)+'"><div class="ct"><span>Class answers'+(tot?' · '+tot:'')+'</span><span>'+(live&&c.secs?tbtn(c.secs,'Answer'):'')+(live&&(a.length||Object.keys(CHK[c.id]||{}).length)?' <button class="mini" data-act="clear">Clear</button>':'')+'</span></div>';
+ if(live){h+='<div class="crow"><input id="cin" type="text" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(c.opts?'Or type an answer':'Type an answer, then press Enter')+'" aria-label="Type one student answer">';
+  (c.opts||[]).forEach(o=>h+='<button class="opt" data-act="opt" data-t="'+esc(o)+'">'+esc(o)+'</button>');h+='<button class="mini pri" data-act="add">Add</button></div>'}
+ h+='<div class="chips" aria-live="polite">';
+ a.forEach((x,i)=>{const z=(live?19:17)+Math.min(x.n-1,5)*(live?3:2),lab=esc(x.t)+(x.n>1?'<b>×'+x.n+'</b>':'');
+  h+='<span class="chip" style="font-size:calc('+z+'px*var(--cz,1))">'+(live?'<button data-act="plus" data-i="'+i+'" aria-label="One more for '+esc(x.t)+'">'+lab+'</button><button class="cm" data-act="minus" data-i="'+i+'" aria-label="Take one away from '+esc(x.t)+'">−</button>':'<span>'+lab+'</span>')+'</span>'});
+ if(live&&!a.length)h+='<span class="cnone">No answers yet.</span>';
+ h+='</div>';
+ if(live){const R=roster(),ck=CHK[c.id]||{},n=R.filter(x=>ck[x]).length;
+  if(R.length){h+='<div class="ros"><div class="ct"><span>Answered: '+n+' of '+R.length+(n<R.length?' · still working: '+(R.length-n):' · everyone is in')+'</span></div><div class="rchips">';
+   R.forEach((x,i)=>h+='<button class="rn'+(ck[x]?' ok':'')+'" data-act="chk" data-i="'+i+'" aria-pressed="'+(!!ck[x])+'">'+(ck[x]?'✓ ':'')+esc(x)+'</button>');h+='</div></div>'}
+  else h+='<div class="ros"><button class="mini" data-act="roster">Add a class list to check off who answered</button></div>'}
+ return h+'</div>'}
+function grp(){const s=S[si];if(!st)return 0;const q=s.steps[st-1].q||'';let i=st-1;while(i>0&&(s.steps[i-1].q||'')==q)i--;return i}
+
+function cgPath(pts,sm,X,Y){if(!sm||pts.length<3)return 'M'+pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L');
+ let d='M'+X(pts[0][0]).toFixed(1)+' '+Y(pts[0][1]).toFixed(1);for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  d+=' C'+[c1,c2,p2].map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}return d}
+function cgArrow(a,b,col,X,Y){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L;
+ return '<polygon points="'+(x2+ux*4)+','+(y2+uy*4)+' '+(x2-ux*13-uy*7)+','+(y2-uy*13+ux*7)+' '+(x2-ux*13+uy*7)+','+(y2-uy*13-ux*7)+'" fill="'+col+'"/>'}
+function cgCurve(cv,X,Y,an){let h='';const col=cv.c||'#1f6fd1';
+ (cv.segs||[]).forEach(s=>{if(s.length<2)return;h+='<path d="'+cgPath(s,cv.smooth,X,Y)+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'+(an?' pathLength="1" class="an"':'')+'/>';
+  if(!cv.dom&&!cv.ends){const n=s.length;h+='<g'+(an?' class="fd"':'')+'>'+cgArrow(s[1],s[0],col,X,Y)+cgArrow(s[n-2],s[n-1],col,X,Y)+'</g>'}});
+ const lab=cv.lab;if(lab&&cv.segs&&cv.segs.length){const s=cv.segs[0],p=cv.lp||s[s.length-1];h+='<text x="'+(X(p[0])+(X(p[0])>360?-48:8))+'" y="'+(Y(p[1])+(Y(p[1])<40?24:-8))+'" class="cl'+(an?' fd':'')+'" style="fill:'+col+'">'+esc(lab)+'</text>'}
+ (cv.ends||[]).forEach(p=>h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6.5" fill="'+col+'"'+(an?' class="fd"':'')+'/>');
+ (cv.dots||[]).forEach(p=>h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="#fff" stroke="'+col+'" stroke-width="3"'+(an?' class="fd"':'')+'/>');
+ if(cv.vtx)h+='<circle cx="'+X(cv.vtx[0])+'" cy="'+Y(cv.vtx[1])+'" r="8" fill="#e2842b" class="pz"/>';
+ return h}
+function cgSVG(g,c){const W=460,H=460,pd=30,xr=g.xr,yr=g.yr,X=v=>pd+(v-xr[0])/(xr[1]-xr[0])*(W-2*pd),Y=v=>H-pd-(v-yr[0])/(yr[1]-yr[0])*(H-2*pd);
+ const xs=g.xs||(xr[1]-xr[0]>10?2:1),ys=g.ys||(yr[1]-yr[0]>10?2:1);
+ let h='<svg viewBox="0 0 '+W+' '+H+'" class="cg'+(g.sm?' sm':'')+'" role="img" aria-label="Coordinate grid">';
+ for(let v=Math.ceil(xr[0]);v<=xr[1];v++)h+='<line class="gl" x1="'+X(v)+'" y1="'+Y(yr[0])+'" x2="'+X(v)+'" y2="'+Y(yr[1])+'"/>';
+ for(let v=Math.ceil(yr[0]);v<=yr[1];v++)h+='<line class="gl" x1="'+X(xr[0])+'" y1="'+Y(v)+'" x2="'+X(xr[1])+'" y2="'+Y(v)+'"/>';
+ const ax=Math.min(Math.max(0,xr[0]),xr[1]),ay=Math.min(Math.max(0,yr[0]),yr[1]);
+ h+='<line class="ax" x1="'+(X(xr[0])-8)+'" y1="'+Y(ay)+'" x2="'+(X(xr[1])+8)+'" y2="'+Y(ay)+'"/><line class="ax" x1="'+X(ax)+'" y1="'+(Y(yr[0])+8)+'" x2="'+X(ax)+'" y2="'+(Y(yr[1])-8)+'"/>';
+ h+=cgArrow([xr[1],ay],[xr[1]+.0001+ (xr[1]-xr[0])*.03,ay],'#17304f',X,Y)+cgArrow([ax,yr[1]],[ax,yr[1]+(yr[1]-yr[0])*.03],'#17304f',X,Y);
+ if(xr[0]<0)h+=cgArrow([xr[0],ay],[xr[0]-(xr[1]-xr[0])*.03,ay],'#17304f',X,Y);if(yr[0]<0)h+=cgArrow([ax,yr[0]],[ax,yr[0]-(yr[1]-yr[0])*.03],'#17304f',X,Y);
+ for(let v=Math.ceil(xr[0]);v<=xr[1];v++)if(v&&v%xs==0)h+='<text x="'+X(v)+'" y="'+(Y(ay)+19)+'" text-anchor="middle" font-size="13">'+(v<0?'−'+(-v):v)+'</text>';
+ for(let v=Math.ceil(yr[0]);v<=yr[1];v++)if(v&&v%ys==0)h+='<text x="'+(X(ax)-7)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="13">'+(v<0?'−'+(-v):v)+'</text>';
+ h+='<text x="'+(X(xr[1])+2)+'" y="'+(Y(ay)-10)+'" font-size="15" font-style="italic">x</text><text x="'+(X(ax)+10)+'" y="'+(Y(yr[1])+4)+'" font-size="15" font-style="italic">y</text>';
+ if(g.dom)g.dom.forEach(v=>h+='<line class="dl" x1="'+X(v)+'" y1="'+Y(yr[0])+'" x2="'+X(v)+'" y2="'+Y(yr[1])+'"/>');
+ (g.given||[]).forEach(cv=>h+=cgCurve(cv,X,Y,false));
+ if(c&&c.ans){if(c.cgb)h+=cgCurve(Object.assign({},c.cgb,{dots:null,vtx:null}),X,Y,false);
+  [c.shift,c.shift2].forEach(sh=>{if(!sh)return;h+='<g class="fd"><line x1="'+X(sh[0][0])+'" y1="'+Y(sh[0][1])+'" x2="'+X(sh[1][0])+'" y2="'+Y(sh[1][1])+'" stroke="#e2842b" stroke-width="4" stroke-dasharray="8 6"/>'+cgArrow(sh[0],sh[1],'#e2842b',X,Y)+'</g>'});
+  if(c.cga)h+=cgCurve(c.cga,X,Y,!!(c.cga.segs&&c.cga.segs.length))}
+ return h+'</svg>'}
+function wtb(t,c){let h='<table class="wtb"><tr><th>'+esc(t.h[0])+'</th><th>'+esc(t.h[1])+'</th></tr>';
+ t.r.forEach((r,i)=>{const a=c&&c.ans&&c.tbans?c.tbans[i]:'';h+='<tr><td>'+esc(r[0].replace('-','−'))+'</td><td'+(a?' class="ta" style="animation-delay:'+(i*0.12)+'s"':'')+'>'+esc((a||r[1]).replace('-','−'))+'</td></tr>'});return h+'</table>'}
+
+const CDN_END="2027-01-27",CDN_AT=Date.parse("2027-01-27T13:15:00-05:00"),CDN_OFF=new Set(["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-04", "2027-01-18", "2027-02-15", "2027-02-16", "2027-02-17", "2027-02-18", "2027-02-19", "2027-03-26", "2027-04-05", "2027-04-06", "2027-04-07", "2027-04-08", "2027-04-09", "2027-05-31"]),CDN_HMS=[['h',3600000,'HOURS'],['m',60000,'MINUTES'],['s',1000,'SECONDS']];
+function cdnIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function cdnCount(){const d=new Date();d.setHours(0,0,0,0);const p=CDN_END.split('-'),end=new Date(+p[0],p[1]-1,+p[2]);let n=0;
+ while(d<end){const w=d.getDay();if(w>0&&w<6&&!CDN_OFF.has(cdnIso(d)))n++;d.setDate(d.getDate()+1)}return n}
+function cdPage(){return '<div class="cdp"><div class="ct">Indigo · Countdown to the Algebra 1 Regents</div><div class="cu"><div class="cb d"><b id="cd_n">0</b><i id="cd_l">SCHOOL DAYS</i></div>'+CDN_HMS.map(p=>'<div class="cb"><b id="cd_'+p[0]+'">00</b><i>'+p[2]+'</i></div>').join('')+'</div><div class="cdate">Wednesday, January 27, 2027 · 1:15 PM</div><div class="csub">Every class until then counts.</div></div>'}
+function cdnTick(){const x=document.getElementById('cd_n');if(!x)return;const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
+ const n=cdnCount();set('cd_n',String(n));set('cd_l',n==1?'SCHOOL DAY':'SCHOOL DAYS');
+ let r=CDN_AT-Date.now();r=r>0?r%86400000:0;CDN_HMS.forEach(p=>{const v=Math.floor(r/p[1]);r-=v*p[1];set('cd_'+p[0],String(v).padStart(2,'0'))})}
+setInterval(cdnTick,250);
+
+function fx(t){return esc(t).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/_{3,}/g,'<span class="bl"></span>')}
+function nlarr(x,y,d,c){return '<polygon points="'+(x+d*3)+','+y+' '+(x-d*11)+','+(y-7)+' '+(x-d*11)+','+(y+7)+'" fill="'+(c||'#17304f')+'"/>'}
+function nldot(x,y,cl){return '<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+(cl?'#c2571a':'#fff')+'" stroke="#c2571a" stroke-width="3.5"/>'}
+function nl(f){const W=440,X=v=>30+(v+8)/16*380,ya=62,yi=24;let h='<svg viewBox="0 0 '+W+' 96" class="nl" role="img" aria-label="Number line from negative 8 to 8">';
+ h+='<line x1="12" y1="'+ya+'" x2="'+(W-12)+'" y2="'+ya+'" stroke="#17304f" stroke-width="2.5"/>'+nlarr(10,ya,-1)+nlarr(W-10,ya,1);
+ for(let v=-8;v<=8;v++){h+='<line x1="'+X(v)+'" y1="'+(ya-(v==0?13:6))+'" x2="'+X(v)+'" y2="'+(ya+(v==0?13:6))+'" stroke="'+(v==0?'#17304f':'#7c8da3')+'" stroke-width="'+(v==0?3:2)+'"/>';
+  if(v%2==0)h+='<text x="'+X(v)+'" y="'+(ya+29)+'" text-anchor="middle" class="nt">'+(v<0?'−'+(-v):v)+'</text>'}
+ const x1=f.a==null?X(f.la):X(f.a),x2=f.b==null?X(f.lb):X(f.b);
+ h+='<line x1="'+x1+'" y1="'+yi+'" x2="'+x2+'" y2="'+yi+'" stroke="#c2571a" stroke-width="4.5"/>';
+ h+=f.a==null?nlarr(x1,yi,-1,'#c2571a'):nldot(x1,yi,f.ac);h+=f.b==null?nlarr(x2,yi,1,'#c2571a'):nldot(x2,yi,f.bc);
+ return h+'</svg>'}
+function drawWO(s,g0){const P=s.steps[g0],c=s.steps[st-1];let n=0,k=0,seen=null;s.steps.forEach((x,i)=>{if(x.q!==seen){seen=x.q;n++;if(i<=g0)k=n}});
+ let h='<div class="woh"><span class="eb">'+esc(s.eb)+'</span><span class="won">Problem '+k+' of '+n+'</span></div>';
+ h+='<div class="q wq'+(P.small?' sm':'')+'">'+fx(P.q)+'</div>';
+ if(P.sent0)h+='<div class="sent0">'+fx(P.sent0)+'</div>';
+ if(P.sent)h+=P.sent.map(x=>'<div class="sent">'+fx(x)+'</div>').join('');
+ if(P.nl)h+='<div class="nls">'+P.nl.map(f=>'<div class="nlc"><b>'+esc(f.l)+'</b>'+nl(f)+'</div>').join('')+'</div>';
+ if(P.items)h+='<div class="its c'+(P.cols||1)+'">'+P.items.map(x=>'<div class="it" style="min-height:'+(P.ih||10)+'vh"><b>'+esc(x[0])+'</b>'+fx(x[1])+'</div>').join('')+'</div>';
+ if(P.tb||P.cg){h+='<div class="wg">';if(P.tb)h+=wtb(P.tb,c);if(P.cg)h+=cgSVG(P.cg,c);h+='</div>'}
+ if(P.grid){const r=P.grid[0],cc=P.grid[1];h+='<div class="bx" style="grid-template-columns:.6fr repeat('+cc+',1fr)">';for(let i=0;i<=r;i++)for(let j=0;j<=cc;j++)h+='<div class="'+(i==0&&j==0?'b0':(i==0||j==0?'bh':'bc'))+'"></div>';h+='</div>'}
+ if(P.extra)h+='<div class="wex">'+P.extra.map(x=>'<span>'+fx(x)+'</span>').join('')+'</div>';
+ h+='<div class="ansbar'+(c.ans?' on':'')+'">';
+ if(c.ans){h+='<b>Answer</b>';if(c.al)h+=c.al.map(x=>'<span class="ac">'+(x[0]?'<i>'+fx(x[0])+'</i>':'')+fx(x[1])+'</span>').join('');else h+='<span class="ac">'+fx(c.t)+'</span>';if(c.note)h+='<em>'+fx(c.note)+'</em>'}
+ else h+='Work it out in the space above. Press Next to check the answer here.';
+ h+='</div>';const L=$('left');L.innerHTML=h;L.classList.add('wo')}
+function draw(from,g0){const s=S[si];if(s.cdpage){$('left').innerHTML=cdPage();cdnTick();return}if(s.wo&&st>0){drawWO(s,g0);return}let h='<div class="eb">'+esc(s.eb)+'</div><h1>'+esc(s.t)+'</h1>';
+ if(s.secs&&st==0)h+='<div class="tmrow">'+tbtn(s.secs,s.tl||'Work time','work timer')+'</div>';
+ (s.lines||[]).forEach(l=>h+='<div class="line">'+esc(l)+'</div>');
+ if(st>0&&s.steps[st-1].q)h+='<div class="q">'+esc(s.steps[st-1].q)+'</div>';
+ if(st==0&&(s.steps||[]).length)h+='<div class="more">Press Right arrow or Space. One small step per press.</div>';
+ if(from>g0)h+='<div class="more">Earlier steps hidden. Left arrow goes back.</div>';
+ (s.steps||[]).slice(from,st).forEach((l,i)=>{if(l.ask&&from+i!=st-1)return;h+='<div class="step'+(l.ask?' ask':(from+i==st-1?' new':''))+'">'+esc(txt(l))+'</div>'});
+ if(st>0&&s.steps[st-1].secs&&!s.steps[st-1].crowd)h+='<div class="tmrow">'+tbtn(s.steps[st-1].secs,'')+'</div>';
+ h+=crowdBox(s,g0);
+ $('left').innerHTML=h}
+function render(){const s=S[si],n=(s.steps||[]).length,m=$('main');
+ $('right').innerHTML=(s.plot&&s.tbl?'<div class="duo"><div>'+plot(s)+'</div><div>'+tbl(s)+'</div></div>':(s.plot?plot(s):'')+(s.dt?dtab(s):'')+(s.tbl?tbl(s):''))+card(s);m.className=(s.tbl||s.plot)?(s.plot&&s.tbl?'wide':''):'notbl';
+ const L=$('left');L.className='left';L.style.removeProperty('--cz');const g0=grp();let from=g0;draw(from,g0);
+ while(from<st-1&&m.scrollHeight>m.clientHeight+2){from++;draw(from,g0)}
+ if(m.scrollHeight>m.clientHeight+2)L.classList.add('tight');
+ if(L.querySelector('.crowd')&&m.scrollHeight>m.clientHeight+2)L.classList.add('tight2');
+ let z=1;while(z>0.8&&L.querySelector('.chip')&&m.scrollHeight>m.clientHeight+2){z-=0.05;L.style.setProperty('--cz',z.toFixed(2))}
+ $('pg').textContent='Part '+(si+1)+' of '+S.length+(n?' · step '+st+' of '+n:'');
+ $('nx').textContent=(st<n)?'Show next':(si<S.length-1?'Next part':'End')}
+function skipq(){const s=S[si],n=(s.steps||[]).length;if(st>=n){next();return}
+ const q=s.steps[st].q||'';let i=st;while(i<n&&(s.steps[i].q||'')==q)i++;mark();st=i;render()}
+function mark(){H.push({k:'step',si:si,st:st});if(H.length>500)H.shift()}
+function next(){const n=(S[si].steps||[]).length;if(st<n){mark();st++}else if(si<S.length-1){mark();si++;st=0}render()}
+function prev(){if(st>0)st--;else if(si>0){si--;st=(S[si].steps||[]).length}render()}
+function timer(){const e=$('timer');if(ti){clearInterval(ti);ti=null;e.style.display='none';return}t0=Date.now();e.style.display='';e.textContent='0:00';
+ ti=setInterval(()=>{const d=Math.floor((Date.now()-t0)/1000);e.textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500)}
+function help(){const e=$('help');e.style.display=e.style.display=='flex'?'none':'flex'}
+$('nx').onclick=e=>{next();e.target.blur()};$('bk').onclick=e=>{prev();e.target.blur()};$('tm').onclick=e=>{timer();e.target.blur()};$('hp').onclick=e=>{help();e.target.blur()};$('help').onclick=help;
+document.addEventListener('keydown',e=>{if($('ros').style.display=='flex'){if(e.key=='Escape')rosClose(false);return}
+ if(ckb(e))return;
+ const ci=e.target&&e.target.id=='cin'?e.target:null;
+ if(ci){if(e.key=='Enter'){e.preventDefault();cadd(ci.closest('.crowd').dataset.id,ci.value);return}if(e.key=='Escape'){ci.blur();return}
+  if((e.ctrlKey||e.metaKey)&&(e.key=='z'||e.key=='Z')&&ci.value===''){e.preventDefault();undo();return}
+  if(ci.value!==''||!['ArrowRight','ArrowLeft','ArrowDown','PageDown','PageUp',' '].includes(e.key))return}
+ else{const box=$('cin');if(e.target&&e.target.tagName=='BUTTON'&&e.target.closest('.crowd')&&(e.key==' '||e.key=='Enter'))return;
+  if(box&&e.key.length==1&&e.key!=' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&$('help').style.display!='flex'){box.focus();return}}
+ if((e.ctrlKey||e.metaKey)&&(e.key=='z'||e.key=='Z')){e.preventDefault();undo();return}
+ if(e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key;
+ if($('help').style.display=='flex'){help();e.preventDefault();return}
+ if(k=='ArrowRight'||k==' '||k=='PageDown'){e.preventDefault();next()}
+ else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();prev()}
+ else if(/^[0-9]$/.test(k)){const i=k=='0'?9:+k-1;if(i<S.length){mark();si=i;st=0;render()}}
+ else if(k=='n'||k=='N'||k=='ArrowDown'){e.preventDefault();skipq()}
+ else if(k=='r'||k=='R'){mark();st=0;render()}
+ else if(k=='p'||k=='P')togglePen()
+ else if(k=='c'||k=='C')clearInk()
+ else if(k=='e'||k=='E')toggleErase()
+ else if(k=='i'||k=='I')undoInk()
+ else if(k=='u'||k=='U'||k=='Backspace'){e.preventDefault();undo()}else if(k=='t'||k=='T')timer()
+ else if(k=='k'||k=='K')ctoggle()
+ else if(k=='f'||k=='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+ else if(k=='h'||k=='H'||k=='?')help()});
+
+const cv=$('ink'),cx=cv.getContext('2d');
+function ikey(){return si+'_'+(st?grp():'i')}
+function strokes(){const k=ikey();return INK[k]||(INK[k]=[])}
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));paint()}
+function paint(){const w=cv.width,h=cv.height,d=window.devicePixelRatio||1;cx.clearRect(0,0,w,h);cx.lineCap='round';cx.lineJoin='round';
+ strokes().forEach(s=>{cx.strokeStyle=s.c;cx.fillStyle=s.c;cx.lineWidth=4*d;const p=s.p;
+  if(p.length==1){cx.beginPath();cx.arc(p[0][0]*w,p[0][1]*h,2.5*d,0,7);cx.fill();return}
+  cx.beginPath();cx.moveTo(p[0][0]*w,p[0][1]*h);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2*w,my=(p[i][1]+p[i+1][1])/2*h;cx.quadraticCurveTo(p[i][0]*w,p[i][1]*h,mx,my)}const L=p[p.length-1];cx.lineTo(L[0]*w,L[1]*h);cx.stroke()})}
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+let erasing=false,er=null;
+function dseg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+function eraseAt(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=strokes(),R=16;
+ for(let i=a.length-1;i>=0;i--){const p=a[i].p;let hit=false;
+  if(p.length==1)hit=Math.hypot(x-p[0][0]*r.width,y-p[0][1]*r.height)<R;
+  else for(let j=0;j<p.length-1&&!hit;j++)hit=dseg(x,y,p[j][0]*r.width,p[j][1]*r.height,p[j+1][0]*r.width,p[j+1][1]*r.height)<R;
+  if(hit){er.items.push([i,a[i]]);a.splice(i,1)}}paint()}
+cv.addEventListener('pointerdown',e=>{if(!pen)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(erasing){er={k:'erase',si:si,st:st,ik:ikey(),items:[]};eraseAt(e);return}
+ cur={c:col,p:[pt(e)]};strokes().push(cur);paint()});
+cv.addEventListener('pointermove',e=>{if(er){e.preventDefault();eraseAt(e);return}if(!cur)return;e.preventDefault();cur.p.push(pt(e));paint()});
+function endStroke(){if(er){if(er.items.length)H.push(er);er=null;return}if(!cur)return;H.push({k:'ink',si:si,st:st,ik:ikey()});cur=null}
+cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
+function setErase(v){erasing=v;document.body.classList.toggle('erase',v);$('er').classList.toggle('on',v)}
+function togglePen(){pen=!pen;document.body.classList.toggle('pen',pen);$('pn').classList.toggle('on',pen);$('pn').textContent=pen?'Pen on':'Pen';if(!pen)setErase(false)}
+function toggleErase(){if(!pen)togglePen();setErase(!erasing)}
+function revert(a){if(a.k=='ink'){(INK[a.ik]||[]).pop()}
+ else if(a.k=='clear'){INK[a.ik]=a.was}
+ else if(a.k=='erase'){const arr=INK[a.ik]||(INK[a.ik]=[]);for(let i=a.items.length-1;i>=0;i--)arr.splice(Math.min(a.items[i][0],arr.length),0,a.items[i][1])}}
+function undoInk(){for(let i=H.length-1;i>=0;i--){if(H[i].k!='step'&&H[i].k!='crowd'){const a=H.splice(i,1)[0];revert(a);paint();return}}}
+function clearInk(){const a=strokes();if(!a.length)return;H.push({k:'clear',si:si,st:st,ik:ikey(),was:a.slice()});INK[ikey()]=[];paint()}
+function undo(){const a=H.pop();if(!a)return;
+ if(a.k=='step'){si=a.si;st=a.st;render();return}
+ if(a.k=='crowd'){CROWD[a.id]=a.was;CHK[a.id]=a.chk||{};si=a.si;st=a.st;render();return}
+ revert(a);if(a.ik!=ikey()){si=a.si;st=a.st;render()}else paint()}
+$('pn').onclick=e=>{togglePen();e.target.blur()};$('un').onclick=e=>{undo();e.target.blur()};$('clr').onclick=e=>{clearInk();e.target.blur()};$('er').onclick=e=>{toggleErase();e.target.blur()};$('ui').onclick=e=>{undoInk();e.target.blur()};
+document.querySelectorAll('.dot').forEach(b=>b.onclick=e=>{col=b.dataset.c;setErase(false);document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('sel',x==b));b.blur()});
+window.addEventListener('resize',fit);
+$('left').addEventListener('click',e=>{const tb=e.target.closest('button[data-secs]');if(tb){cdStart(+tb.dataset.secs,tb.dataset.lab);tb.blur();const ci=$('cin');if(ci)ci.focus();return}
+ const b=e.target.closest('button[data-act]');if(!b)return;const box=b.closest('.crowd'),id=box.dataset.id,k=b.dataset.act;
+ if(k=='add')cadd(id,$('cin').value);else if(k=='opt')cadd(id,b.dataset.t);else if(k=='plus')cstep(id,+b.dataset.i,1);else if(k=='minus')cstep(id,+b.dataset.i,-1);else if(k=='clear')cclear(id);else if(k=='chk')cchk(id,roster()[+b.dataset.i]);else if(k=='roster')rosOpen()});
+$('cd').onclick=cdStop;$('rl').onclick=e=>{rosOpen()};$('rsv').onclick=()=>rosClose(true);$('rcl').onclick=()=>rosClose(false);
+$('rsel').onchange=()=>{$('rta').value=(ROS.lists[$('rsel').value]||[]).join('\n')};
+
+const CPOS='dream-teach-calc-pos-v1';
+const C={ent:[],hist:[],ans:0,last:null,sec:false,menu:false,keys:[],fresh:false};
+const CKEYS=[['2nd','2nd','sec'],['MATH','MATH','fn'],['DEL','DEL','fn'],['CLEAR','CLEAR','fn'],
+ ['x²','x²','fn','√x'],['^','^','fn','π'],['(','(','fn'],[')',')','fn'],
+ ['7','7'],['8','8'],['9','9'],['/','÷','op'],['4','4'],['5','5'],['6','6'],['*','×','op'],
+ ['1','1'],['2','2'],['3','3'],['−','−','op'],['0','0'],['.','.'],['(-)','(-)','','ANS'],['+','+','op'],['ENTER','ENTER','ent','ENTRY']];
+$('cpad').innerHTML=CKEYS.map(k=>'<button data-k="'+esc(k[0])+'" class="'+(k[2]||'')+'"'+(k[3]?' data-s="'+esc(k[3])+'"':'')+'>'+esc(k[1])+'</button>').join('');
+function cshow(a){return a.map(t=>t=='−'?'-':t).join('')}
+function cfmt(v){if(v===0)return '0';v=parseFloat(v.toPrecision(10));const a=Math.abs(v);
+ if(a>=1e10||a<1e-3){let p=v.toExponential(9).split('e');return p[0].replace(/\.?0+$/,'')+'E'+(+p[1])}
+ return v.toString().replace(/^(-?)0\./,'$1.')}
+function cfrac(v){const s=v<0?'-':'',x=Math.abs(v);if(x<1e-9)return null;if(Math.abs(x-Math.round(x))<1e-11)return s+Math.round(x);
+ let h0=0,h1=1,k0=1,k1=0,y=x;for(let n=0;n<30;n++){const a=Math.floor(y),h=a*h1+h0,k=a*k1+k0;if(k>9999)break;h0=h1;h1=h;k0=k1;k1=k;
+  if(Math.abs(x-h/k)<1e-10*Math.max(1,x))return s+h+'/'+k;const f=y-a;if(f<1e-13)break;y=1/f}
+ return null}
+function ceval(tok){tok=tok.slice();let conv=null;const z=tok[tok.length-1];if(z=='▸Frac'||z=='▸Dec'){conv=z;tok.pop()}
+ if(tok.includes('▸Frac')||tok.includes('▸Dec'))throw 'SYNTAX';
+ const T=[];let n='';const num=s=>{if(!/^(\d+\.?\d*|\.\d+)$/.test(s))throw 'SYNTAX';return {v:parseFloat(s)}};
+ for(const t of tok){if(/^[0-9.]$/.test(t))n+=t;else{if(n){T.push(num(n));n=''}T.push(t)}}if(n)T.push(num(n));
+ let i=0;const pk=()=>T[i],prim=t=>t!==undefined&&(typeof t=='object'||t=='('||t=='√('||t=='π'||t=='Ans');
+ const pw=(a,b)=>{if(a===0&&b<0)throw 'DIVIDE BY 0';if(a===0&&b===0)throw 'DOMAIN';if(a<0&&b!==Math.round(b)){const q=1/b,r=Math.round(q);if(Math.abs(q-r)<1e-9&&Math.abs(r)%2==1)return -Math.pow(-a,b)}const x=Math.pow(a,b);if(isNaN(x))throw 'NONREAL ANSWERS';return x};
+ function expr(){let v=term();while(pk()=='+'||pk()=='−'){const o=T[i++],r=term(),w=o=='+'?v+r:v-r;v=Math.abs(w)<1e-13*Math.max(Math.abs(v),Math.abs(r))?0:w}return v}
+ function term(){let v=unary();for(;;){const t=pk();if(t=='*'||t=='/'){i++;const r=unary();if(t=='/'){if(r===0)throw 'DIVIDE BY 0';v=v/r}else v=v*r}else if(prim(t)||t=='⁻'){v=v*unary()}else break}return v}
+ function unary(){if(pk()=='⁻'){i++;return -unary()}return power()}
+ function power(){let v=postfix();while(pk()=='^'){i++;let ng=false;if(pk()=='⁻'){i++;ng=true}let r=postfix();v=pw(v,ng?-r:r)}return v}
+ function postfix(){let v=primary();while(pk()=='²'){i++;v=v*v}return v}
+ function close(){if(pk()==')')i++;else if(pk()!==undefined)throw 'SYNTAX'}
+ function primary(){const t=T[i++];if(t===undefined)throw 'SYNTAX';if(typeof t=='object')return t.v;if(t=='π')return Math.PI;if(t=='Ans')return C.ans;
+  if(t=='('){const v=expr();close();return v}
+  if(t=='√('){const v=expr();close();if(v<0)throw 'NONREAL ANSWERS';return Math.sqrt(v)}
+  throw 'SYNTAX'}
+ let v=expr();if(i<T.length)throw 'SYNTAX';if(!isFinite(v)||Math.abs(v)>=1e100)throw 'OVERFLOW';if(Math.abs(v)<1e-99)v=0;else v=parseFloat(v.toPrecision(14));return {v:v,conv:conv}}
+function cins(t){if(!C.ent.length&&['+','−','*','/','^','²','▸Frac','▸Dec'].includes(t))C.ent.push('Ans');C.ent.push(t)}
+function cdraw(){let h='';C.hist.slice(-2).forEach(x=>{h+='<div class="ce">'+esc(x.e)+'</div><div class="cr">'+esc(x.r)+'</div>'});
+ h+='<div class="ce">'+esc(cshow(C.ent))+'<span class="cur"></span></div>';
+ if(C.menu)h+='<div class="cm"><b>MATH</b><br><b>1:</b>▸Frac<br>2:▸Dec</div>';
+ $('cscr').innerHTML=h;$('cstrip').innerHTML=C.keys.length?'<em>Keys:</em>'+C.keys.map(k=>'<i>'+esc(k)+'</i>').join(''):'<em>The keys you press show here.</em>';
+ document.querySelector('#cpad [data-k="2nd"]').classList.toggle('on',C.sec)}
+function cpress(k){if(C.fresh){C.keys=[];C.fresh=false}
+ const lab={'/':'÷','*':'×'}[k]||k;
+ if(C.menu){C.keys.push(lab);C.menu=false;if(k=='1'||k=='ENTER')cins('▸Frac');else if(k=='2')cins('▸Dec');cdraw();return}
+ if(k=='2nd'){C.sec=!C.sec;C.keys.push('2nd');cdraw();return}
+ let t=k;if(C.sec){C.sec=false;const m={'x²':'√(','^':'π','(-)':'Ans','ENTER':'ENTRY'};if(m[k])t=m[k]}
+ C.keys.push({'√(':'√','Ans':'ANS'}[t]||(t==k?lab:t));if(C.keys.length>9)C.keys.shift();
+ if(t=='MATH')C.menu=true;
+ else if(t=='CLEAR'){if(C.ent.length)C.ent=[];else C.hist=[]}
+ else if(t=='DEL')C.ent.pop();
+ else if(t=='ENTRY'){if(C.last)C.ent=C.last.slice()}
+ else if(t=='ENTER'){let e=C.ent.length?C.ent:C.last;if(e){e=e.slice();let r;
+   try{const o=ceval(e);C.ans=o.v;r=o.conv=='▸Frac'?(cfrac(o.v)||cfmt(o.v)):cfmt(o.v)}catch(x){r='ERROR: '+(typeof x=='string'?x:'SYNTAX')}
+   C.hist.push({e:cshow(e),r:r});if(C.hist.length>30)C.hist.shift();C.last=e;C.ent=[];C.fresh=true}}
+ else cins({'x²':'²','(-)':'⁻'}[t]||t);
+ cdraw()}
+function chit(k){const b=[...document.querySelectorAll('#cpad button')].find(x=>x.dataset.k==k);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140)}}
+function ckb(e){if($('calc').hidden||e.ctrlKey||e.metaKey||e.altKey)return false;
+ if($('help').style.display=='flex'||(e.target&&e.target.id=='cin'))return false;
+ if(e.key==' '&&e.target&&e.target.closest&&e.target.closest('#calc'))return true;
+ const m={'Enter':'ENTER','Backspace':'DEL','Delete':'DEL','/':'/','*':'*','-':'−','+':'+','^':'^','(':'(',')':')','.':'.'};
+ let k=null;if(/^[0-9]$/.test(e.key))k=e.key;else if(e.key in m)k=m[e.key];else if(e.key=='Escape'){e.preventDefault();ctoggle();return true}
+ if(k===null)return false;e.preventDefault();cpress(k);chit(k);return true}
+function cplace(x,y){const el=$('calc'),r=el.getBoundingClientRect();x=Math.max(4,Math.min(innerWidth-r.width-4,x));y=Math.max(4,Math.min(innerHeight-r.height-4,y));
+ el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto'}
+function csize(){const el=$('calc');el.style.fontSize=Math.max(11,Math.min(20,innerWidth*0.0135,(innerHeight-146)/32.7))+'px';if(el.style.left){const r=el.getBoundingClientRect();cplace(r.left,r.top)}}
+function cdock(){const el=$('calc'),m=$('main'),on=false;m.style.paddingRight=on?(el.getBoundingClientRect().width+36)+'px':'';document.body.classList.toggle('cdk',on);render()}
+function cundock(){const el=$('calc');el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';try{localStorage.removeItem(CPOS)}catch(_){}cdock()}
+function ctoggle(){const el=$('calc');el.hidden=!el.hidden;$('cb').classList.toggle('on',!el.hidden);$('cb2').classList.toggle('on',!el.hidden);$('cb2').textContent=el.hidden?'Calculator on':'Calculator off';
+ if(!el.hidden){csize();let p=null;try{p=JSON.parse(localStorage.getItem(CPOS)||'null')}catch(_){}if(p&&p.length==2)cplace(+p[0],+p[1]);cdraw()}cdock()}
+(function(){const el=$('calc'),bar=$('cbar');let d=null;
+ bar.addEventListener('pointerdown',e=>{if(e.target.id=='cx')return;const r=el.getBoundingClientRect();d=[e.clientX-r.left,e.clientY-r.top];try{bar.setPointerCapture(e.pointerId)}catch(_){}});
+ bar.addEventListener('pointermove',e=>{if(!d)return;const was=!el.style.left;cplace(e.clientX-d[0],e.clientY-d[1]);if(was)cdock()});
+ bar.addEventListener('dblclick',e=>{if(e.target.id!='cx')cundock()});
+ const up=()=>{if(!d)return;d=null;try{const r=el.getBoundingClientRect();localStorage.setItem(CPOS,JSON.stringify([Math.round(r.left),Math.round(r.top)]))}catch(_){}};
+ bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)})();
+$('cpad').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;cpress(b.dataset.k);b.blur()});
+$('cx').onclick=e=>{ctoggle();e.target.blur()};$('cb').onclick=e=>{ctoggle();e.target.blur()};$('cb2').onclick=e=>{ctoggle();e.target.blur()};
+window.addEventListener('resize',()=>{if(!$('calc').hidden){csize();cdock()}});
+
+const _r=render;render=function(){const o=$('cin'),ov=o?o.value:'',oid=o?o.closest('.crowd').dataset.id:null;_r();paint();const c=$('cin');if(c){if(ov&&c.closest('.crowd').dataset.id==oid)c.value=ov;try{c.focus({preventScroll:true})}catch(_){c.focus()}}else if(document.activeElement&&document.activeElement.tagName=='BUTTON'&&!document.body.contains(document.activeElement))document.body.focus()};
+fit();render();togglePen();
+</script></body></html>

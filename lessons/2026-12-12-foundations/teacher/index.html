@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach · Foundations · Integers, Dimensions, Fractions</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f8;color:#17304f;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#top{display:flex;align-items:center;gap:12px;background:#17304f;color:#fff;padding:7px 12px;font-size:clamp(13px,1.45vw,20px)}
+#top button{background:#ffd84d;color:#17304f;border:0;border-radius:10px;padding:6px 12px;font-weight:800}
+#where{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#where b{color:#ffd84d}
+#prog{font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap}
+#main{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;padding:12px}
+#main.full{grid-template-columns:1fr}#main.full #card{display:none}
+#main.wide{grid-template-columns:1fr;grid-template-rows:minmax(0,1.7fr) minmax(0,1fr)}#main.wide #card{border-left-width:12px}
+#stage,#card{background:#fff;border-radius:18px;box-shadow:0 6px 22px rgba(23,48,79,.10);min-height:0;min-width:0}
+#stage{display:flex;flex-direction:column;padding:8px 12px;overflow:hidden}
+#eq{font-size:clamp(24px,3.7vw,58px);font-weight:900;text-align:center;line-height:1.2;padding:2px 0}
+#eq:empty{display:none}
+#vis{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#vis svg{width:100%;height:100%}
+#card{padding:clamp(12px,1.8vw,26px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.4vh,16px);overflow:auto;border-left:12px solid #c9d4e3}
+#card.ask{border-color:#6b3fa0;background:#f7f2fd}#card.ans{border-color:#1a7f4b;background:#f0faf4}#card.rule{border-color:#e0b400;background:#fff9df}#card.do{border-color:#e2842b;background:#fff5ea}
+.eye{font-size:clamp(11px,1.05vw,15px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b7088}
+.badge{align-self:flex-start;font-size:clamp(13px,1.35vw,20px);font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 14px;color:#fff;background:#5b7088}
+.ask .badge{background:#6b3fa0}.ans .badge{background:#1a7f4b}.rule .badge{background:#b98f00}.do .badge{background:#e2842b}
+.txt{font-size:clamp(19px,2.35vw,38px);font-weight:700;line-height:1.3}.txt b{color:#c2571a}
+.card-in{animation:cin .35s ease-out}@keyframes cin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .14em;font-size:.82em;font-weight:900}
+.f span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .03em}.f span:last-child{padding:.03em .2em 0}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:#dfe6f1;padding:7px 10px;font-size:clamp(12px,1.25vw,18px)}
+#bar button{border:0;border-radius:11px;padding:8px 12px;font-weight:800;background:#fff;color:#17304f;box-shadow:0 1px 0 rgba(23,48,79,.18)}
+#bar #nx{background:#e2842b;color:#fff;padding:10px 26px;font-size:1.2em}#bar #bk{padding:10px 16px}
+#bar button.on{background:#17304f;color:#fff}#bar .sp{flex:1}
+#cols{display:none;gap:5px}#cols.on{display:flex}
+#cols button{width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff}#cols button.on{outline:3px solid #17304f}
+#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}#ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.ov{position:fixed;inset:0;background:rgba(23,48,79,.93);color:#fff;z-index:20;overflow:auto;padding:22px}
+.ov h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,32px)}.ov h3{margin:18px 0 8px;color:#ffd84d;font-size:clamp(16px,1.8vw,24px)}
+.ov .pl{display:flex;flex-wrap:wrap;gap:8px}.ov .pl button{background:#fff;color:#17304f;border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:clamp(14px,1.4vw,19px);text-align:left}
+.ov .pl button.cur{background:#ffd84d}.ov .x{position:fixed;top:14px;right:16px;background:#e2842b;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:900;font-size:18px}
+.ov p{font-size:clamp(15px,1.6vw,22px);line-height:1.5;margin:6px 0}.ov kbd{background:#fff;color:#17304f;border-radius:6px;padding:1px 8px;font-weight:800}
+/* svg */
+.ax{stroke:#17304f;stroke-width:4;stroke-linecap:round}.tk{stroke:#17304f;stroke-width:3}
+.nm{font-size:25px;font-weight:700;text-anchor:middle;fill:#17304f}.nm.z{font-weight:900;font-size:29px}
+.side{font-size:26px;font-weight:900;text-anchor:middle;letter-spacing:.08em}
+.mk{fill:#ffd84d}.st{fill:#fff;stroke:#17304f;stroke-width:4;stroke-dasharray:6 5}.stl{font-size:17px;font-weight:800;text-anchor:middle;fill:#5b7088}
+.dot{fill:#e2842b;stroke:#fff;stroke-width:3}
+.hop{fill:none;stroke-width:5;stroke-linecap:round}.hop.r{stroke:#1a7f4b}.hop.l{stroke:#c62828}
+.hc{font-size:22px;font-weight:900;text-anchor:middle;fill:#17304f}
+.dirl{font-size:34px;font-weight:900;text-anchor:middle}.dirp{stroke-width:8;stroke-linecap:round}
+.gr{stroke:#d5deea;stroke-width:1.5}.gn{font-size:15px;font-weight:600;text-anchor:middle;fill:#5b7088}.gn.e{text-anchor:end}
+.axn{font-size:19px;font-weight:800;fill:#17304f}
+.vl{stroke:#6b3fa0;stroke-width:4;stroke-dasharray:10 8}.gh{fill:#6b3fa0;opacity:.75}.gh2{fill:#6b3fa0;opacity:.3}
+.sg{stroke-width:7;stroke-linecap:round;fill:none}.sg.a{stroke:#1f6fd1}.sg.b{stroke:#1a7f4b}.sg.c{stroke:#e2842b}
+.sl{font-size:21px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.sl.a{fill:#1f6fd1}.sl.b{fill:#1a7f4b}.sl.c{fill:#c2571a}
+.pt{fill:#e2842b;stroke:#fff;stroke-width:3}.ptl{font-size:27px;font-weight:900;fill:#17304f;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.dr{stroke:#5b7088;stroke-width:2;stroke-dasharray:5 5}
+.pe{fill:#fff}.pa{fill:#f4a340}.pb{fill:#4a90d9}.px{fill:#f4a340;opacity:.22}
+.cl{stroke:#17304f;stroke-width:3}.cd2{stroke:#6b3fa0;stroke-width:4;stroke-dasharray:9 7}.ob{fill:none;stroke:#17304f;stroke-width:5}
+.xm{stroke:#c62828;stroke-width:7;stroke-linecap:round}
+.fl{font-size:38px;font-weight:900;text-anchor:middle;fill:#17304f}.flb{stroke:#17304f;stroke-width:4;stroke-linecap:round}
+.tg{font-size:19px;font-weight:800;fill:#5b7088}.gd2{stroke:#17304f;stroke-width:3.5;stroke-dasharray:4 7;stroke-linecap:round}
+.an{transform-box:fill-box;transform-origin:center}
+.an.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.an.fade{animation:fade .55s ease-out both}@keyframes fade{from{opacity:0}to{opacity:1}}
+.an.draw{stroke-dasharray:1;animation:draw .75s ease-in-out both}.hop.an.draw{animation-duration:.42s}@keyframes draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+body.gd .slide{animation:slide 2.2s ease-in-out infinite alternate}@keyframes slide{from{transform:translateY(-200px)}to{transform:translateY(200px)}}
+body.gd .mk{animation:pulse 1.3s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+body.nofx .an,body.nofx .card-in{animation:none!important}
+.lines{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);width:100%;padding:0 2%}
+.ln{font-size:clamp(20px,3vw,46px);font-weight:900;background:#f1f4f9;border-radius:14px;padding:.3em .6em;border-left:10px solid #c9d4e3}
+.ln.hl{background:#fff3c4;border-color:#e0b400}.ln.new{animation:cin .45s ease-out}
+.bigv{text-align:center}.bigv .bt{font-size:clamp(60px,13vw,190px);font-weight:900;color:#e2842b;line-height:1}.bigv .bs{font-size:clamp(22px,3.4vw,54px);font-weight:900;margin-top:.2em}
+/* countdown */
+.cdp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.2vh;width:100%}
+.cdp .ct{font-size:clamp(18px,2.4vw,32px);font-weight:800;color:#c2571a;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.cdp .cdate{font-size:clamp(22px,3vw,44px);font-weight:800}
+.cdp .cu{display:flex;gap:clamp(8px,1.6vw,24px);flex-wrap:wrap;justify-content:center}
+.cdp .cb{background:#17304f;color:#fff;border-radius:22px;padding:1.6vh 1.4vw 1.2vh;min-width:clamp(80px,14vw,220px)}
+.cdp .cb b{display:block;font-size:clamp(40px,9vw,140px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cdp .cb i{display:block;font-style:normal;font-size:clamp(11px,1.5vw,22px);font-weight:800;letter-spacing:.12em;color:#ffd84d;margin-top:.6vh}
+.cdp .cb.d{background:#e2842b}.cdp .cb.d i{color:#fff}
+.cdp .csub{font-size:clamp(15px,1.9vw,26px);color:#5b7088;font-weight:600}
+@media(max-height:480px){#main.wide{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:none}#top{padding:3px 8px;font-size:12px}#bar{padding:4px 6px;gap:4px;font-size:12px}#bar button{padding:5px 8px}#bar #nx{padding:6px 16px}#main{padding:6px;gap:6px}.txt{font-size:clamp(13px,2vw,19px)}#eq{font-size:21px}.eye{display:none}.badge{font-size:11px;padding:2px 10px}#card{padding:6px 12px;gap:5px}.ln{font-size:17px}.cdp{gap:1vh}.cdp .cb b{font-size:34px}.cdp .cb{padding:6px 10px}.cdp .cdate{font-size:18px}.cdp .ct,.cdp .csub{font-size:14px}.bigv .bt{font-size:70px}.bigv .bs{font-size:20px}}
+@media(max-width:760px){
+ #vis.nlw{overflow-x:auto;justify-content:flex-start}#vis.nlw svg{width:230%;height:auto;flex:none}
+ #main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.05fr) minmax(0,1fr);padding:7px;gap:7px}
+ #main.full{grid-template-rows:1fr}
+ #top{font-size:12px;gap:6px;padding:6px 8px}#prog{font-size:11px}
+ #bar{gap:5px;padding:6px}#bar button{padding:7px 9px}#bar #nx{padding:9px 18px}#bar .sp{display:none}
+ #card{border-left-width:8px}.txt{font-size:clamp(17px,4.6vw,24px)}#eq{font-size:clamp(22px,7vw,34px)}
+}
+</style></head><body class="gd">
+<div id="app">
+ <header id="top"><button id="mnb" title="Menu (M)">☰ Menu</button><div id="where"></div><div id="prog"></div></header>
+ <main id="main"><section id="stage"><div id="eq"></div><div id="vis"></div></section><section id="card"></section><canvas id="ink"></canvas></main>
+ <footer id="bar">
+  <button id="bk" title="Back (left arrow)">◀ Back</button><button id="nx" title="Next (right arrow or space)">Next ▶</button>
+  <button id="gdb" title="Guide animations (G)">Guide: ON</button><span class="sp"></span>
+  <button id="penb" title="Pen (P)">Pen</button><span id="cols"></span><button id="erab" title="Eraser (E)">Eraser</button><button id="unb" title="Undo ink (Z)">Undo ink</button><button id="clb" title="Clear ink (C)">Clear ink</button>
+  <button id="tmb" title="Timer (T)">Timer</button><button id="hpb" title="Help (H)">Help</button>
+ </footer>
+</div>
+<div id="menu" class="ov" hidden></div>
+<div id="help" class="ov" hidden><button class="x" onclick="$('help').hidden=true">Close</button><h2>Help</h2>
+ <p><kbd>→</kbd> or <kbd>Space</kbd> Next · <kbd>←</kbd> Back · <kbd>M</kbd> Menu, jump to any part</p>
+ <p><kbd>G</kbd> Guide ON shows the animations. Guide OFF shows the same steps as still pictures.</p>
+ <p><kbd>P</kbd> Pen · <kbd>E</kbd> Eraser · <kbd>Z</kbd> Undo ink · <kbd>C</kbd> Clear ink. Ink stays with its own click.</p>
+ <p><kbd>T</kbd> Timer: each press adds 30 seconds.</p>
+ <p>Purple card = Think first. Green card = Answer. The answer never shows on the same click as its question.</p>
+ <p>On the countdown page, tap the title to switch between the Semester 1 Final and the Regents.</p></div>
+<script>
+const $=id=>document.getElementById(id),M='−';
+const fm=n=>n<0?M+Math.abs(n):''+n, fp=n=>n<0?'('+fm(n)+')':''+n;
+const F=(a,b)=>'<span class="f"><span>'+a+'</span><span>'+b+'</span></span>';
+const b=(d,s,o)=>Object.assign({d:d,s:s},o||{});
+const cnt=n=>Array.from({length:n},(_,i)=>i+1).join(', ');
+
+/* ---------- lesson 1: adding integers ---------- */
+function intEx(a,bb,story,close,lvl){const c=a+bb,n=Math.abs(bb),R=bb>0,q=fm(a)+' + '+fp(bb)+' = ?',e=fm(a)+' + '+fp(bb)+' = '+fm(c),way=R?'RIGHT':'LEFT',S=[];
+ S.push({k:'say',t:story,eq:q,v:{type:'nl'}});
+ S.push({k:'say',t:'Start at the first number. Put the dot on <b>'+fm(a)+'</b>.',eq:q,v:{type:'nl',dot:a,an:'dot'}});
+ if(lvl==1){S.push({k:'ask',t:'The second number is <b>'+fm(bb)+'</b>. It is '+(R?'positive':'negative')+'. Which way do we move: right or left?',eq:q,v:{type:'nl',dot:a}});
+  S.push({k:'ans',t:(R?'Positive':'Negative')+' means move <b>'+way+'</b>.',eq:q,v:{type:'nl',dot:a,dir:R?1:-1,an:'dir'}});
+  S.push({k:'ask',t:'We move '+n+' steps to the '+way.toLowerCase()+'. Where will we land?',eq:q,v:{type:'nl',dot:a,dir:R?1:-1}})}
+ else S.push({k:'ask',t:'The second number is <b>'+fm(bb)+'</b>. Which way do we move? How many steps? Where will we land?',eq:q,v:{type:'nl',dot:a}});
+ S.push({k:'say',t:'Count the steps with me: '+cnt(n)+'.',eq:q,v:{type:'nl',start:a,hops:bb,dot:c,an:'hops'}});
+ S.push({k:'ans',t:'We landed on <b>'+fm(c)+'</b>. '+close,eq:e,v:{type:'nl',start:a,hops:bb,dot:c,mark:[c],an:'mark'}});return S}
+function intOwn(a,bb,hint){const c=a+bb,R=bb>0,q=fm(a)+' + '+fp(bb)+' = ?',e=fm(a)+' + '+fp(bb)+' = '+fm(c);
+ return [{k:'do',t:hint,eq:q,v:{type:'nl'}},{k:'ans',t:'Start at '+fm(a)+'. Move '+(R?'right':'left')+' '+Math.abs(bb)+'. We land on <b>'+fm(c)+'</b>.',eq:e,v:{type:'nl',start:a,hops:bb,dot:c,mark:[c],an:'hops'}}]}
+const SUMS=['3 + 4 = 7','−4 + (−3) = −7','5 + (−8) = −3','−2 + 6 = 4'];
+const L1='Adding integers',L2='Points: 1D, 2D, 3D',L3='Fractions';
+const PARTS=[{L:'Start',t:'Countdown',gd:1,steps:[{cd:1}]},
+{L:L1,t:'The number line',gd:1,steps:[
+ {k:'say',t:'This is a number line. Zero is in the middle.',v:{type:'nl',mark:[0],an:'mark'}},
+ {k:'say',t:'Numbers to the RIGHT of 0 are <b>positive</b>: 1, 2, 3 and up.',v:{type:'nl',hi:'pos',an:'hi'}},
+ {k:'say',t:'Numbers to the LEFT of 0 are <b>negative</b>. They have a − sign in front.',v:{type:'nl',hi:'both',an:'hi'}},
+ {k:'ask',t:'Which number is bigger: −5 or 2?',v:{type:'nl',mark:[-5,2],an:'mark'}},
+ {k:'ans',t:'<b>2</b> is bigger. A number farther to the right is always bigger.',v:{type:'nl',mark:[2]}},
+ {k:'rule',t:'Today we add. Adding a positive number moves us RIGHT. Adding a negative number moves us LEFT.',v:{type:'nl',hi:'both'}}]},
+{L:L1,t:'Example 1: positive + positive',gd:1,steps:intEx(3,4,'You have 3 dollars. You earn 4 more. How much do you have now?','So 3 + 4 = 7. You have 7 dollars.',1)},
+{L:L1,t:'Example 2: positive + negative',gd:1,steps:intEx(5,-8,'You have 5 dollars. You spend 8 dollars. Spending is negative, so we add −8.','So 5 + (−8) = −3. You owe 3 dollars.',1)},
+{L:L1,t:'Example 3: negative + positive',gd:1,steps:intEx(-2,6,'It is −2 degrees in the morning. It warms up 6 degrees. What is the temperature now?','So −2 + 6 = 4. It is 4 degrees.',2)},
+{L:L1,t:'Example 4: negative + negative',gd:1,steps:intEx(-4,-3,'You owe a friend 4 dollars. Then you borrow 3 more. Owing is negative.','So −4 + (−3) = −7. You owe 7 dollars.',2)},
+{L:L1,t:'What did we notice?',gd:1,steps:[
+ {k:'say',t:'Here are our four answers.',v:{type:'lines',L:SUMS}},
+ {k:'say',t:'One new word. The <b>size</b> of a number is how far it is from 0. The size of −8 is 8. The size of 5 is 5. (The math name is absolute value.)',v:{type:'lines',L:SUMS}},
+ {k:'ask',t:'Look at the first two. Both numbers have the SAME sign. How do we get 7 from 3 and 4? How do we get 7 from 4 and 3 in the second one?',v:{type:'lines',L:SUMS,hl:[0,1]}},
+ {k:'rule',t:'Same signs: add the two sizes. Keep the sign they share.',v:{type:'lines',L:SUMS,hl:[0,1]}},
+ {k:'ask',t:'Now the last two. The signs are DIFFERENT. How do we get 3 from 5 and 8? How do we get 4 from 2 and 6?',v:{type:'lines',L:SUMS,hl:[2,3]}},
+ {k:'rule',t:'Different signs: subtract the smaller size from the bigger size. Use the sign of the number that is farther from 0.',v:{type:'lines',L:SUMS,hl:[2,3]}},
+ {k:'ask',t:'What is 4 + (−4)? Picture the number line.',eq:'4 + (−4) = ?',v:{type:'nl',dot:4,an:'dot'}},
+ {k:'ans',t:'Right 4, then left 4. We are back at <b>0</b>. A number plus its opposite is 0.',eq:'4 + (−4) = 0',v:{type:'nl',start:4,hops:-4,dot:0,mark:[0],an:'hops'}}]},
+{L:L1,t:'Your turn',gd:0,steps:[].concat(
+ intOwn(-6,9,'Your turn. Where do you start? Which way do you move? How many steps?'),
+ intOwn(7,-10,'Your turn. Same three questions: start, which way, how many steps.'),
+ intOwn(-5,-5,'Your turn. No hints this time.'),
+ intOwn(-9,4,'Last one. No hints.'))},
+
+/* ---------- lesson 2: dimensions ---------- */
+{L:L2,t:'A point on a line: 1D',gd:1,steps:[
+ {k:'say',t:'This is a line. Picture one straight street, or the stops on the 6 train.',v:{type:'nl'}},
+ {k:'say',t:'Here is a dot on the line.',v:{type:'nl',dot:4,an:'dot'}},
+ {k:'ask',t:'How many numbers do you need to tell a friend exactly where the dot is?',v:{type:'nl',dot:4}},
+ {k:'ans',t:'Just <b>1 number</b>: 4.',v:{type:'nl',dot:4,mark:[4],an:'mark'}},
+ {k:'ask',t:'Where is this dot? How many numbers did you need?',v:{type:'nl',dot:-3,an:'dot'}},
+ {k:'ans',t:'It is at −3. Still just <b>1 number</b>.',v:{type:'nl',dot:-3,mark:[-3],an:'mark'}},
+ {k:'rule',t:'On a line you can only go one way: left or right. One direction, so 1 number. A line has <b>1 dimension</b>. We say 1D.',v:{type:'nl',dot:-3,mark:[-3]}}]},
+{L:L2,t:'A point on a plane: 2D',gd:1,steps:[
+ {k:'say',t:'Now a flat surface. It is called a <b>plane</b>. Picture a map of the Bronx, or your phone screen.',v:{type:'pl'}},
+ {k:'say',t:'Here is a dot on the plane.',v:{type:'pl',pts:[{x:3,y:2,nolab:1}],an:'pt'}},
+ {k:'ask',t:'I tell you one number: "It is at 3." Is that enough to find the dot?',v:{type:'pl',pts:[{x:3,y:2,nolab:1}]}},
+ {k:'ans',t:'No. "3 across" could be any spot on this dashed line.',v:{type:'pl',pts:[{x:3,y:2,nolab:1}],vline:3,an:'vline'}},
+ {k:'say',t:'We need a second number: how far up. Across 3, then up 2.',v:{type:'pl',path:{x:3,y:2},an:'path'}},
+ {k:'ans',t:'The dot is at <b>(3, 2)</b>. We needed 2 numbers.',v:{type:'pl',path:{x:3,y:2},pts:[{x:3,y:2}],an:'lab'}},
+ {k:'ask',t:'Where is the point (−4, 3)? Which way do we go first?',eq:'(−4, 3)',v:{type:'pl'}},
+ {k:'ans',t:'Across first: left 4. Then up 3.',eq:'(−4, 3)',v:{type:'pl',path:{x:-4,y:3},pts:[{x:-4,y:3}],an:'path'}},
+ {k:'ask',t:'Is (2, 5) the same point as (5, 2)?',v:{type:'pl'}},
+ {k:'ans',t:'No. They are in different places. The order matters: across first, then up or down.',v:{type:'pl',pts:[{x:2,y:5},{x:5,y:2}],an:'pt'}},
+ {k:'rule',t:'On a plane you can go two ways: across, and up or down. Two directions, so 2 numbers. A plane has <b>2 dimensions</b>: 2D. Like a street and an avenue: 149th Street and 3rd Avenue.',v:{type:'pl',pts:[{x:2,y:5},{x:5,y:2}]}}]},
+{L:L2,t:'A point in space: 3D',gd:1,steps:[
+ {k:'say',t:'Now the room you are sitting in. This is a corner of the floor.',v:{type:'sp'}},
+ {k:'say',t:'A fly is in the air.',v:{type:'sp',fly:1,an:'fly'}},
+ {k:'ask',t:'Are 2 numbers enough to say where the fly is?',v:{type:'sp',fly:1}},
+ {k:'ans',t:'No. 2 numbers only get us to a spot on the floor: across 3, forward 2.',v:{type:'sp',fly:1,show:2,ns:[0,1]}},
+ {k:'say',t:'We need a third number: how high. Up 4.',v:{type:'sp',fly:1,show:3,ns:[2]}},
+ {k:'ans',t:'The fly is at <b>(3, 2, 4)</b>. We needed 3 numbers.',v:{type:'sp',fly:1,show:3,lab:1,an:'lab'}},
+ {k:'rule',t:'In space you can go three ways: across, forward, and up. Three directions, so 3 numbers. Space has <b>3 dimensions</b>: 3D. Like finding an apartment: the street, the avenue, and the floor.',v:{type:'sp',fly:1,show:3,lab:1}}]},
+{L:L2,t:'Put it together',gd:1,steps:(()=>{const T=['A LINE is 1D. A point needs 1 number: 4','A PLANE is 2D. A point needs 2 numbers: (3, 2)','SPACE is 3D. A point needs 3 numbers: (3, 2, 4)'];return [
+ {k:'say',t:'A point on a line.',v:{type:'lines',L:T,n:1,hl:[0]}},{k:'say',t:'A point on a plane.',v:{type:'lines',L:T,n:2,hl:[1]}},{k:'say',t:'A point in space.',v:{type:'lines',L:T,n:3,hl:[2]}},
+ {k:'ask',t:'What is the pattern?',v:{type:'lines',L:T}},
+ {k:'rule',t:'The number of dimensions is the number of numbers you need to say where a point is.',v:{type:'lines',L:T}}]})()},
+{L:L2,t:'Check',gd:0,steps:[].concat(...[['A bead sliding on a string.','1','1 number. 1D.'],['A checker on a checkerboard.','2','2 numbers. 2D.'],['A basketball in the air at the park.','3','3 numbers. 3D.'],['An elevator in a building. It only goes up and down.','1','1 number: the floor. 1D.']].map(q=>[
+ {k:'do',t:'How many numbers do you need to say where it is?<br><b>'+q[0]+'</b>',v:{type:'big',bt:'?',bs:''}},{k:'ans',t:q[0]+' <b>'+q[2]+'</b>',v:{type:'big',bt:q[1],bs:q[2]}}]))},
+
+/* ---------- lesson 3: fractions ---------- */
+{L:L3,t:'What a fraction means',gd:1,steps:[
+ {k:'say',t:'This bar is 1 whole. Picture 1 whole pizza pie.',v:{type:'fr',bars:[b(1,0,{tag:'1 whole'})]}},
+ {k:'say',t:'Cut it into 4 equal pieces.',v:{type:'fr',bars:[b(4,0)],an:'cut'}},
+ {k:'ask',t:'You eat 1 piece. What fraction of the pie is that?',v:{type:'fr',bars:[b(4,1)],an:'shade'}},
+ {k:'ans',t:'1 out of 4 equal pieces. We write '+F(1,4)+' and say "one fourth".',v:{type:'fr',bars:[b(4,1,{lab:[1,4]})],an:'lab'}},
+ {k:'rule',t:'The bottom number tells how many equal pieces make 1 whole. The top number tells how many pieces we have.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]})]}},
+ {k:'ask',t:'This pie has 8 slices. 3 are shaded. What fraction is shaded?',v:{type:'fr',bars:[b(8,3)],an:'shade'}},
+ {k:'ans',t:F(3,8)+'. There are 8 equal slices in the whole, and we have 3 of them.',v:{type:'fr',bars:[b(8,3,{lab:[3,8]})],an:'lab'}}]},
+{L:L3,t:'Same amount, different name',gd:1,steps:[
+ {k:'say',t:'Here is '+F(1,4)+' again.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]})]}},
+ {k:'say',t:'Now cut every piece in half.',v:{type:'fr',bars:[b(4,1,{lab:[1,4],cut:2})],an:'cut2'}},
+ {k:'ask',t:'Count. How many pieces are in the whole now? How many are shaded?',v:{type:'fr',bars:[b(4,1,{lab:[1,4],cut:2})]}},
+ {k:'ans',t:'8 pieces, and 2 are shaded. That is '+F(2,8)+'.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]}),b(8,2,{lab:[2,8]})],an:'bar'}},
+ {k:'say',t:'Look at the shaded parts. They end at the same place. It is the same amount of pizza.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]}),b(8,2,{lab:[2,8]})],g:1/4,an:'guide'}},
+ {k:'rule',t:F(1,4)+' and '+F(2,8)+' are two names for the same number. We doubled the pieces, so the top and the bottom both doubled.',eq:F(1,4)+' = '+F('1 × 2','4 × 2')+' = '+F(2,8),v:{type:'fr',bars:[b(4,1,{lab:[1,4]}),b(8,2,{lab:[2,8]})],g:1/4}},
+ {k:'ask',t:'Is '+F(1,4)+' the same as '+F(4,8)+'? Look at the bars.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]}),b(8,4,{lab:[4,8]})],an:'bar'}},
+ {k:'ans',t:'No. '+F(4,8)+' is more. '+F(4,8)+' is the same as '+F(1,2)+', half of the bar.',v:{type:'fr',bars:[b(4,1,{lab:[1,4]}),b(8,4,{lab:[4,8]}),b(2,1,{lab:[1,2]})],g:1/2,an:'bar'}},
+ {k:'ask',t:'Here is '+F(2,3)+'. Cut every piece in half. What is the new name?',v:{type:'fr',bars:[b(3,2,{lab:[2,3],cut:2})],an:'cut2'}},
+ {k:'ans',t:F(4,6)+'. '+F(2,3)+' and '+F(4,6)+' are the same amount.',eq:F(2,3)+' = '+F('2 × 2','3 × 2')+' = '+F(4,6),v:{type:'fr',bars:[b(3,2,{lab:[2,3]}),b(6,4,{lab:[4,6]})],g:2/3,an:'bar'}},
+ {k:'rule',t:'To rename a fraction, multiply the top and the bottom by the same number. The amount does not change.',eq:F(2,3)+' = '+F('2 × 2','3 × 2')+' = '+F(4,6),v:{type:'fr',bars:[b(3,2,{lab:[2,3]}),b(6,4,{lab:[4,6]})],g:2/3}}]},
+{L:L3,t:'Add: same size pieces',gd:1,steps:(()=>{const q=F(1,8)+' + '+F(3,8)+' = ?',e=F(1,8)+' + '+F(3,8)+' = '+F(4,8),A=b(8,1,{lab:[1,8],tag:'you'}),B=b(8,3,{lab:[3,8],tag:'your friend',c:'b'});return [
+ {k:'say',t:'A pie with 8 slices. You eat 1 slice. Your friend eats 3 slices.',eq:q,v:{type:'fr',bars:[A,B],an:'shade2'}},
+ {k:'ask',t:'How much of the pie is gone? All the slices are the same size.',eq:q,v:{type:'fr',bars:[A,B]}},
+ {k:'say',t:'Adding means putting the slices together. 1 slice and 3 slices.',eq:q,v:{type:'fr',bars:[A,B,b(8,1,{s2:3,tag:'together'})],an:'shade'}},
+ {k:'ans',t:'4 slices. Each slice is an eighth. '+F(1,8)+' + '+F(3,8)+' = '+F(4,8)+'.',eq:e,v:{type:'fr',bars:[A,B,b(8,1,{s2:3,tag:'together',lab:[4,8]})],an:'lab'}},
+ {k:'ask',t:'The bottom number stayed 8. Why?',eq:e,v:{type:'fr',bars:[A,B,b(8,1,{s2:3,tag:'together',lab:[4,8]})]}},
+ {k:'ans',t:'The bottom number is the SIZE of the pieces. The size did not change. Only the count changed.',eq:e,v:{type:'fr',bars:[A,B,b(8,1,{s2:3,tag:'together',lab:[4,8]})]}},
+ {k:'rule',t:'Same bottom number: add the top numbers. Keep the bottom number.',eq:e,v:{type:'fr',bars:[A,B,b(8,1,{s2:3,tag:'together',lab:[4,8]})]}},
+ {k:'ask',t:'A student adds the bottoms too and gets '+F(4,16)+'. Is that right?',eq:q,v:{type:'fr',bars:[b(8,1,{s2:3,lab:[4,8]})]}},
+ {k:'ans',t:'No. Sixteenths are smaller pieces. '+F(4,16)+' is only a quarter of the pie. Half the pie is gone.',v:{type:'fr',bars:[b(8,1,{s2:3,lab:[4,8]}),b(16,4,{lab:[4,16]})],an:'bar'}},
+ {k:'ask',t:F(4,8)+' has a simpler name. What is it?',v:{type:'fr',bars:[b(8,4,{lab:[4,8]})]}},
+ {k:'ans',t:F(1,2)+'. 4 out of 8 is half.',v:{type:'fr',bars:[b(8,4,{lab:[4,8]}),b(2,1,{lab:[1,2]})],g:1/2,an:'bar'}}]})()},
+{L:L3,t:'Subtract: same size pieces',gd:1,steps:(()=>{const q=F(5,6)+' − '+F(2,6)+' = ?',e=F(5,6)+' − '+F(2,6)+' = '+F(3,6);return [
+ {k:'say',t:'This bar has 6 pieces. 5 are shaded. That is '+F(5,6)+'.',eq:q,v:{type:'fr',bars:[b(6,5,{lab:[5,6]})],an:'shade'}},
+ {k:'ask',t:'Subtracting means taking pieces away. Take away 2 pieces. How many are left?',eq:q,v:{type:'fr',bars:[b(6,5,{lab:[5,6]})]}},
+ {k:'say',t:'Cross out 2 pieces.',eq:q,v:{type:'fr',bars:[b(6,5,{x:2})],an:'x'}},
+ {k:'ans',t:'3 pieces are left. '+F(5,6)+' − '+F(2,6)+' = '+F(3,6)+'.',eq:e,v:{type:'fr',bars:[b(6,5,{x:2,lab:[3,6]})],an:'lab'}},
+ {k:'rule',t:'Same bottom number: subtract the top numbers. Keep the bottom number.',eq:e,v:{type:'fr',bars:[b(6,5,{x:2,lab:[3,6]})]}},
+ {k:'ask',t:F(3,6)+' has a simpler name. What is it?',v:{type:'fr',bars:[b(6,3,{lab:[3,6]})]}},
+ {k:'ans',t:F(1,2)+'. 3 out of 6 is half.',v:{type:'fr',bars:[b(6,3,{lab:[3,6]}),b(2,1,{lab:[1,2]})],g:1/2,an:'bar'}}]})()},
+{L:L3,t:'Add: different size pieces',gd:1,steps:(()=>{const q=F(1,2)+' + '+F(1,4)+' = ?',B=b(4,1,{lab:[1,4],c:'b'}),q2=F(1,2)+' + '+F(1,3)+' = ?',T=b(3,1,{lab:[1,3],c:'b'}),T2=b(3,1,{lab:[2,6],c:'b',cut:2});return [
+ {k:'say',t:'New problem. One half plus one fourth.',eq:q,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),B]}},
+ {k:'ask',t:'Can we just count the pieces? Look at their sizes.',eq:q,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),B]}},
+ {k:'ans',t:'Not yet. A half and a fourth are different sizes. First we need pieces of the same size.',eq:q,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),B]}},
+ {k:'say',t:'Cut the half into 2 pieces. Now '+F(1,2)+' is called '+F(2,4)+'.',eq:q,v:{type:'fr',bars:[b(2,1,{lab:[2,4],cut:2}),B],an:'cut2',ai:0}},
+ {k:'say',t:'Now every piece is a fourth. Put them together.',eq:F(2,4)+' + '+F(1,4)+' = ?',v:{type:'fr',bars:[b(2,1,{lab:[2,4],cut:2}),B,b(4,2,{s2:1,tag:'together'})],an:'shade'}},
+ {k:'ask',t:'How many fourths?',eq:F(2,4)+' + '+F(1,4)+' = ?',v:{type:'fr',bars:[b(2,1,{lab:[2,4],cut:2}),B,b(4,2,{s2:1,tag:'together'})]}},
+ {k:'ans',t:'3 fourths. '+F(1,2)+' + '+F(1,4)+' = '+F(2,4)+' + '+F(1,4)+' = '+F(3,4)+'.',eq:F(2,4)+' + '+F(1,4)+' = '+F(3,4),v:{type:'fr',bars:[b(2,1,{lab:[2,4],cut:2}),B,b(4,2,{s2:1,tag:'together',lab:[3,4]})],an:'lab'}},
+ {k:'say',t:'A harder one. One half plus one third.',eq:q2,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),T]}},
+ {k:'ask',t:'Halves and thirds. What size piece can BOTH be cut into?',eq:q2,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),T]}},
+ {k:'ans',t:'Sixths. 2 × 3 = 6.',eq:q2,v:{type:'fr',bars:[b(2,1,{lab:[1,2]}),T]}},
+ {k:'say',t:'Cut the half into 3 pieces. '+F(1,2)+' is '+F(3,6)+'.',eq:q2,v:{type:'fr',bars:[b(2,1,{lab:[3,6],cut:3}),T],an:'cut2',ai:0}},
+ {k:'say',t:'Cut the third into 2 pieces. '+F(1,3)+' is '+F(2,6)+'.',eq:q2,v:{type:'fr',bars:[b(2,1,{lab:[3,6],cut:3}),T2],an:'cut2',ai:1}},
+ {k:'say',t:'Now every piece is a sixth. Put them together.',eq:F(3,6)+' + '+F(2,6)+' = ?',v:{type:'fr',bars:[b(2,1,{lab:[3,6],cut:3}),T2,b(6,3,{s2:2,tag:'together'})],an:'shade'}},
+ {k:'ans',t:'5 sixths. '+F(1,2)+' + '+F(1,3)+' = '+F(3,6)+' + '+F(2,6)+' = '+F(5,6)+'.',eq:F(3,6)+' + '+F(2,6)+' = '+F(5,6),v:{type:'fr',bars:[b(2,1,{lab:[3,6],cut:3}),T2,b(6,3,{s2:2,tag:'together',lab:[5,6]})],an:'lab'}},
+ {k:'rule',t:'Different bottom numbers: first rename the fractions so the pieces are the same size. Then add the tops.',eq:F(3,6)+' + '+F(2,6)+' = '+F(5,6),v:{type:'fr',bars:[b(2,1,{lab:[3,6],cut:3}),T2,b(6,3,{s2:2,tag:'together',lab:[5,6]})]}}]})()},
+{L:L3,t:'Subtract: different size pieces',gd:1,steps:(()=>{const q=F(3,4)+' − '+F(1,2)+' = ?',H=b(2,1,{lab:[1,2],c:'b'}),H2=b(2,1,{lab:[2,4],c:'b',cut:2});return [
+ {k:'say',t:'Three fourths minus one half.',eq:q,v:{type:'fr',bars:[b(4,3,{lab:[3,4]}),H]}},
+ {k:'ask',t:'The pieces are different sizes. What do we do first?',eq:q,v:{type:'fr',bars:[b(4,3,{lab:[3,4]}),H]}},
+ {k:'ans',t:'Make the pieces the same size. Cut the half into 2 pieces. '+F(1,2)+' is '+F(2,4)+'.',eq:F(3,4)+' − '+F(2,4)+' = ?',v:{type:'fr',bars:[b(4,3,{lab:[3,4]}),H2],an:'cut2',ai:1}},
+ {k:'say',t:'Take 2 fourths away from 3 fourths.',eq:F(3,4)+' − '+F(2,4)+' = ?',v:{type:'fr',bars:[b(4,3,{x:2}),H2],an:'x',ai:0}},
+ {k:'ans',t:'1 fourth is left. '+F(3,4)+' − '+F(1,2)+' = '+F(3,4)+' − '+F(2,4)+' = '+F(1,4)+'.',eq:F(3,4)+' − '+F(2,4)+' = '+F(1,4),v:{type:'fr',bars:[b(4,3,{x:2,lab:[1,4]}),H2],an:'lab',ai:0}}]})()},
+{L:L3,t:'The steps',gd:1,steps:(()=>{const T=['1. Look at the bottom numbers.','2. Same? Add or subtract the tops. Keep the bottom.','3. Different? Rename first, so the pieces are the same size.','4. Check: is there a simpler name?'];
+ return T.map((x,i)=>({k:'rule',t:x.slice(3),v:{type:'lines',L:T,n:i+1,hl:[i]}}))})()},
+{L:L3,t:'Your turn',gd:0,steps:[
+ {k:'do',t:'Your turn. Are the pieces the same size? Then what do you do?',eq:F(2,5)+' + '+F(1,5)+' = ?',v:{type:'fr',bars:[b(5,2,{lab:[2,5]}),b(5,1,{lab:[1,5],c:'b'})]}},
+ {k:'ans',t:'Same size pieces. Add the tops: 2 + 1 = 3. The answer is '+F(3,5)+'.',eq:F(2,5)+' + '+F(1,5)+' = '+F(3,5),v:{type:'fr',bars:[b(5,2,{lab:[2,5]}),b(5,1,{lab:[1,5],c:'b'}),b(5,2,{s2:1,lab:[3,5]})],an:'shade'}},
+ {k:'do',t:'Your turn.',eq:F(7,8)+' − '+F(3,8)+' = ?',v:{type:'fr',bars:[b(8,7,{lab:[7,8]})]}},
+ {k:'ans',t:'7 − 3 = 4. The answer is '+F(4,8)+', which is the same as '+F(1,2)+'.',eq:F(7,8)+' − '+F(3,8)+' = '+F(4,8),v:{type:'fr',bars:[b(8,7,{x:3,lab:[4,8]})],an:'x'}},
+ {k:'do',t:'Your turn. The pieces are different sizes. Rename first.',eq:F(1,4)+' + '+F(3,8)+' = ?',v:{type:'big',bt:'?',bs:''}},
+ {k:'ans',t:F(1,4)+' is '+F(2,8)+'. Then '+F(2,8)+' + '+F(3,8)+' = '+F(5,8)+'.',eq:F(1,4)+' + '+F(3,8)+' = '+F(5,8),v:{type:'fr',bars:[b(4,1,{cut:2,lab:[2,8]}),b(8,3,{lab:[3,8],c:'b'}),b(8,2,{s2:3,lab:[5,8]})],an:'shade'}},
+ {k:'do',t:'Your turn. No hints.',eq:F(5,6)+' − '+F(1,3)+' = ?',v:{type:'big',bt:'?',bs:''}},
+ {k:'ans',t:F(1,3)+' is '+F(2,6)+'. Then '+F(5,6)+' − '+F(2,6)+' = '+F(3,6)+', which is the same as '+F(1,2)+'.',eq:F(5,6)+' − '+F(1,3)+' = '+F(3,6),v:{type:'fr',bars:[b(6,5,{x:2,lab:[3,6]}),b(3,1,{lab:[2,6],c:'b',cut:2})],an:'x',ai:0}},
+ {k:'do',t:'True or false: '+F(2,3)+' is the same as '+F(4,6)+'.',v:{type:'big',bt:'?',bs:'True or false'}},
+ {k:'ans',t:'<b>True.</b> Multiply the top and the bottom of '+F(2,3)+' by 2.',v:{type:'fr',bars:[b(3,2,{lab:[2,3]}),b(6,4,{lab:[4,6]})],g:2/3,an:'bar'}},
+ {k:'do',t:'True or false: '+F(1,3)+' is the same as '+F(3,6)+'.',v:{type:'big',bt:'?',bs:'True or false'}},
+ {k:'ans',t:'<b>False.</b> '+F(3,6)+' is the same as '+F(1,2)+'. '+F(1,3)+' is the same as '+F(2,6)+'.',v:{type:'fr',bars:[b(3,1,{lab:[1,3]}),b(6,3,{lab:[3,6]})],an:'bar'}}]}
+];
+
+/* ---------- drawing ---------- */
+const mk=(id,c)=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>';
+const A=(on,cls,i,step)=>on?' an '+cls+'" style="animation-delay:'+((i||0)*(step||.3)).toFixed(2)+'s':'';
+function nl(v,a){const X=n=>60+(n+10)*44;let g='<defs>'+mk('ahr','#1a7f4b')+mk('ahl','#c62828')+'</defs>';
+ if(v.hi){const an=a&&v.an=='hi';if(v.hi!='neg')g+='<g class="hs'+A(an&&v.hi=='pos','fade')+'"><rect x="'+(X(0)+5)+'" y="196" width="'+(961-X(0))+'" height="140" rx="14" fill="#1a7f4b" opacity=".13"/><text x="'+X(5)+'" y="182" class="side" fill="#1a7f4b">POSITIVE</text></g>';
+  if(v.hi!='pos')g+='<g class="hs'+A(an,'fade')+'"><rect x="34" y="196" width="'+(X(0)-39)+'" height="140" rx="14" fill="#c62828" opacity=".11"/><text x="'+X(-5)+'" y="182" class="side" fill="#c62828">NEGATIVE</text></g>'}
+ g+='<line x1="38" y1="250" x2="962" y2="250" class="ax"/><path d="M970 250l-16 -10v20z M30 250l16 -10v20z" fill="#17304f"/>';
+ (v.mark||[]).forEach(n=>g+='<circle cx="'+X(n)+'" cy="296" r="25" class="mk'+A(a&&(v.an=='mark'||v.an=='hops'),'pop',v.an=='hops'?Math.abs(v.hops):0,.45)+'"/>');
+ for(let n=-10;n<=10;n++)g+='<line x1="'+X(n)+'" y1="'+(n?240:232)+'" x2="'+X(n)+'" y2="'+(n?260:268)+'" class="tk"/><text x="'+X(n)+'" y="305" class="nm'+(n?'':' z')+'">'+fm(n)+'</text>';
+ if(v.hops){const d=v.hops>0?1:-1,n=Math.abs(v.hops),an=a&&v.an=='hops';g+='<circle cx="'+X(v.start)+'" cy="250" r="17" class="st"/><text x="'+X(v.start)+'" y="348" class="stl">start</text>';
+  for(let i=0;i<n;i++){const x1=X(v.start+i*d),x2=X(v.start+(i+1)*d),mx=(x1+x2)/2;
+   g+='<path d="M'+x1+' 230Q'+mx+' 150 '+(x2-d*3)+' 228" pathLength="1" class="hop '+(d>0?'r':'l')+A(an,'draw',i,.45)+'"/><g transform="translate('+(x2-d*3)+' 229) rotate('+(-13.7*d)+')"><path d="M-9 -13L0 3L9 -13z" class="hh'+A(an,'fade',i+.8,.45)+'" fill="'+(d>0?'#1a7f4b':'#c62828')+'"/></g><text x="'+mx+'" y="176" class="hc'+A(an,'fade',i+.4,.45)+'">'+(i+1)+'</text>'}}
+ if(v.dir){const x=X(v.dot),c=v.dir>0?'#1a7f4b':'#c62828';g+='<g class="dg'+A(a&&v.an=='dir','fade')+'"><text x="'+(x+v.dir*85)+'" y="130" class="dirl" fill="'+c+'">'+(v.dir>0?'RIGHT':'LEFT')+'</text><line x1="'+(x+v.dir*8)+'" y1="165" x2="'+(x+v.dir*150)+'" y2="165" class="dirp" stroke="'+c+'" marker-end="url(#ah'+(v.dir>0?'r':'l')+')"/></g>'}
+ if(v.dot!=null)g+='<circle id="dot" cx="'+X(v.dot)+'" cy="250" r="15" class="dot'+A(a&&v.an=='dot','pop')+'"/>';
+ return '<svg viewBox="0 90 1000 280" role="img" aria-label="Number line from −10 to 10">'+g+'</svg>'}
+function nlPost(v){const d=$('dot');if(!d||!d.animate)return;const n=Math.abs(v.hops),s=v.hops>0?1:-1,kf=[];
+ for(let i=0;i<=n;i++){const dx=(i-n)*s*44;kf.push({transform:'translate('+dx+'px,0px)',offset:i/n});if(i<n)kf.push({transform:'translate('+(dx+s*22)+'px,-40px)',offset:(i+.5)/n})}
+ d.animate(kf,{duration:n*450,easing:'linear'})}
+function pl(v,a){const U=44,ox=380,oy=300,X=x=>ox+x*U,Y=y=>oy-y*U;let g='';
+ for(let i=-6;i<=6;i++)g+='<line x1="'+X(i)+'" y1="'+Y(6)+'" x2="'+X(i)+'" y2="'+Y(-6)+'" class="gr"/><line x1="'+X(-6)+'" y1="'+Y(i)+'" x2="'+X(6)+'" y2="'+Y(i)+'" class="gr"/>';
+ g+='<line x1="'+(X(-6)-12)+'" y1="'+oy+'" x2="'+(X(6)+12)+'" y2="'+oy+'" class="ax"/><line x1="'+ox+'" y1="'+(Y(6)-12)+'" x2="'+ox+'" y2="'+(Y(-6)+12)+'" class="ax"/>';
+ for(let i=-6;i<=6;i++)if(i)g+='<text x="'+X(i)+'" y="'+(oy+19)+'" class="gn">'+fm(i)+'</text><text x="'+(ox-9)+'" y="'+(Y(i)+5)+'" class="gn e">'+fm(i)+'</text>';
+ g+='<text x="'+(X(6)+18)+'" y="'+(oy+6)+'" class="axn">across</text><text x="'+(ox+10)+'" y="'+(Y(6)-16)+'" class="axn">up</text>';
+ if(v.vline!=null){const x=X(v.vline);g+='<g class="'+(a&&v.an=='vline'?'an fade':'')+'"><line x1="'+x+'" y1="'+Y(6)+'" x2="'+x+'" y2="'+Y(-6)+'" class="vl"/><circle cx="'+x+'" cy="'+Y(5)+'" r="10" class="gh2"/><circle cx="'+x+'" cy="'+Y(-3)+'" r="10" class="gh2"/><circle cx="'+x+'" cy="'+oy+'" r="11" class="gh slide"/></g>'}
+ if(v.path){const p=v.path,an=a&&v.an=='path';g+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(p.x)+'" y2="'+oy+'" pathLength="1" class="sg a'+A(an,'draw',0)+'"/><line x1="'+X(p.x)+'" y1="'+oy+'" x2="'+X(p.x)+'" y2="'+Y(p.y)+'" pathLength="1" class="sg b'+A(an,'draw',1,.9)+'"/>';
+  g+='<text x="'+(ox+X(p.x))/2+'" y="'+(p.y>0?oy+46:oy-14)+'" text-anchor="middle" class="sl a'+A(an,'fade',.6,.9)+'">'+(p.x>0?'across ':'left ')+Math.abs(p.x)+'</text><text x="'+(X(p.x)+(p.x>0?14:-14))+'" y="'+((oy+Y(p.y))/2+7)+'" text-anchor="'+(p.x>0?'start':'end')+'" class="sl b'+A(an,'fade',1.6,.9)+'">'+(p.y>0?'up ':'down ')+Math.abs(p.y)+'</text>';
+  g+='<circle id="mv" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="12" class="pt"/>'}
+ (v.pts||[]).forEach((p,i)=>{const lf=p.x>3;g+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="12" class="pt'+A(a&&v.an=='pt','pop',i,.5)+'"/>';
+  if(!p.nolab)g+='<text x="'+(X(p.x)+(lf?-16:16))+'" y="'+(Y(p.y)-16)+'" text-anchor="'+(lf?'end':'start')+'" class="ptl'+A(a&&(v.an=='lab'||v.an=='pt'||v.an=='path'),'pop',v.an=='path'?2:i+.5,v.an=='path'?.95:.5)+'">('+fm(p.x)+', '+fm(p.y)+')</text>'});
+ return '<svg viewBox="96 0 664 592" role="img" aria-label="Coordinate plane">'+g+'</svg>'}
+function plPost(v){const m=$('mv');if(!m||!m.animate)return;const dx=-v.path.x*44,dy=v.path.y*44;
+ m.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0px,'+dy+'px)'},{transform:'translate(0px,0px)'}],{duration:1800,easing:'ease-in-out'})}
+function sp(v,a){const U=48,ox=380,oy=262,pr=(x,y,z)=>[+(ox+(x-y)*.866*U).toFixed(1),+(oy+(x+y)*.5*U-z*U).toFixed(1)],O=pr(0,0,0);
+ const ln=(p,q,c,ex)=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" '+(ex||'')+' class="'+c+'"/>',tx=(p,dx,dy,c,s,anc)=>'<text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" text-anchor="'+(anc||'middle')+'" class="'+c+'">'+s+'</text>';
+ let g='<polygon points="'+[O,pr(5,0,0),pr(5,5,0),pr(0,5,0)].map(p=>p.join(',')).join(' ')+'" fill="#f1f5fb"/>';
+ for(let i=0;i<=5;i++)g+=ln(pr(i,0,0),pr(i,5,0),'gr')+ln(pr(0,i,0),pr(5,i,0),'gr');
+ g+=ln(O,pr(5.7,0,0),'sg a" style="stroke-width:4')+ln(O,pr(0,5.7,0),'sg b" style="stroke-width:4')+ln(O,pr(0,0,5.15),'sg c" style="stroke-width:4');
+ for(let i=1;i<=5;i++)g+=tx(pr(i,-.42,0),0,5,'gn',i)+tx(pr(-.42,i,0),0,5,'gn',i)+tx(pr(0,0,i),-14,5,'gn',i);
+ g+=tx(pr(6.25,0,0),0,8,'sl a','across')+tx(pr(0,6.5,0),0,8,'sl b','forward')+tx(pr(0,0,5.15),16,6,'sl c','up','start');
+ const p=[3,2,4],P=pr(3,2,4),Fl=pr(3,2,0),X1=pr(3,0,0),k=v.show||0,ns=a?(v.ns||[]):[];
+ if(v.fly)g+='<ellipse cx="'+Fl[0]+'" cy="'+Fl[1]+'" rx="15" ry="7.5" fill="#17304f" opacity=".2"/>'+ln(Fl,P,'dr');
+ if(k>=1)g+=ln(O,X1,'sg a'+A(ns.includes(0),'draw',0),'pathLength="1"')+'<text x="'+((O[0]+X1[0])/2+16)+'" y="'+((O[1]+X1[1])/2-12)+'" class="sl a'+A(ns.includes(0),'fade',.6,.9)+'">across 3</text>';
+ if(k>=2)g+=ln(X1,Fl,'sg b'+A(ns.includes(1),'draw',1,.9),'pathLength="1"')+'<text x="'+((X1[0]+Fl[0])/2+14)+'" y="'+((X1[1]+Fl[1])/2+34)+'" class="sl b'+A(ns.includes(1),'fade',1.6,.9)+'">forward 2</text>';
+ if(k>=3)g+=ln(Fl,P,'sg c'+A(ns.includes(2),'draw',0),'pathLength="1"')+'<text x="'+(P[0]+18)+'" y="'+(P[1]+32)+'" class="sl c'+A(ns.includes(2),'fade',.6,.9)+'">up 4</text>';
+ if(v.fly)g+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="13" class="pt'+A(a&&v.an=='fly','pop')+'"/>';
+ if(v.lab)g+='<text x="'+(P[0]+18)+'" y="'+(P[1]-14)+'" class="ptl'+A(a&&v.an=='lab','pop')+'">(3, 2, 4)</text>';
+ return '<svg viewBox="70 0 620 545" role="img" aria-label="A point in space">'+g+'</svg>'}
+function fr(v,a){const B=v.bars,n=B.length,bh=84,gap=n>2?44:54,tot=n*bh+(n-1)*gap,y0=(470-tot)/2+8,bx=30,bw=560,ai=v.ai==null?n-1:v.ai;let g='';
+ B.forEach((q,j)=>{const y=y0+j*(bh+gap),w=bw/q.d,on=a&&j==ai,an=on?v.an:'',A1=q.c=='b'?'pb':'pa';let i,sh=0;
+  g+='<g class="'+(an=='bar'?'an fade':'')+'">';
+  for(i=0;i<q.d;i++){const isA=i<q.s,isB=!isA&&i<q.s+(q.s2||0),isX=q.x&&isA&&i>=q.s-q.x,cls=isX?'px':isA?A1:isB?'pb':'pe';
+   let ac='';if((isA||isB)&&(an=='shade'||an=='shade2'))ac=A(true,'pop',sh++,.3);if(isX&&an=='x')ac=A(true,'fade',i-(q.s-q.x),.4);
+   g+='<rect x="'+(bx+i*w).toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+bh+'" class="'+cls+ac+'"/>'}
+  for(i=1;i<q.d;i++)g+='<line x1="'+(bx+i*w).toFixed(1)+'" y1="'+y+'" x2="'+(bx+i*w).toFixed(1)+'" y2="'+(y+bh)+'" class="cl'+(an=='cut'?A(true,'fade',i-1,.3):'')+'"/>';
+  if(q.cut){let c=0;for(i=0;i<q.d;i++)for(let m=1;m<q.cut;m++){const x=(bx+(i+m/q.cut)*w).toFixed(1);g+='<line x1="'+x+'" y1="'+(y-8)+'" x2="'+x+'" y2="'+(y+bh+8)+'" class="cd2'+(an=='cut2'?A(true,'fade',c++,.3):'')+'"/>'}}
+  g+='<rect x="'+bx+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" class="ob"/>';
+  if(q.x)for(i=q.s-q.x;i<q.s;i++){const x=bx+i*w,pd=Math.min(w,bh)*.22,cx=x+w/2,cy=y+bh/2,r=Math.min(w,bh)/2-pd;
+   g+='<path d="M'+(cx-r)+' '+(cy-r)+'L'+(cx+r)+' '+(cy+r)+'M'+(cx+r)+' '+(cy-r)+'L'+(cx-r)+' '+(cy+r)+'" class="xm'+(an=='x'?A(true,'pop',i-(q.s-q.x),.4):'')+'"/>'}
+  if(q.tag)g+='<text x="'+bx+'" y="'+(y-11)+'" class="tg">'+q.tag+'</text>';
+  if(q.lab)g+='<g class="'+(on&&an=='lab'?'an pop':'')+'"><text x="672" y="'+(y+33)+'" class="fl">'+q.lab[0]+'</text><line x1="'+(q.lab[1]>9||q.lab[0]>9?644:650)+'" y1="'+(y+43)+'" x2="'+(q.lab[1]>9||q.lab[0]>9?700:694)+'" y2="'+(y+43)+'" class="flb"/><text x="672" y="'+(y+78)+'" class="fl">'+q.lab[1]+'</text></g>';
+  g+='</g>'});
+ if(v.g!=null){const x=(bx+v.g*bw).toFixed(1);g+='<line x1="'+x+'" y1="'+(y0-20)+'" x2="'+x+'" y2="'+(y0+tot+20)+'" pathLength="1" class="gd2'+(a&&(v.an=='guide'||v.an=='bar')?' an fade" style="animation-delay:'+(v.an=='bar'?.5:0)+'s':'')+'"/>'}
+ return '<svg viewBox="0 0 740 486" role="img" aria-label="Fraction bars">'+g+'</svg>'}
+function lines(v,a){const n=v.n||v.L.length,hl=v.hl||[];return '<div class="lines">'+v.L.slice(0,n).map((x,i)=>'<div class="ln'+(hl.includes(i)?' hl':'')+(a&&v.n&&i==n-1?' new':'')+'">'+x+'</div>').join('')+'</div>'}
+function big(v,a){return '<div class="bigv'+(a?' card-in':'')+'"><div class="bt">'+v.bt+'</div><div class="bs">'+v.bs+'</div></div>'}
+
+/* ---------- countdown ---------- */
+const CD=[{end:'2027-01-25',at:Date.parse('2027-01-25T08:39:00-05:00'),label:'Monday, January 25, 2027',title:'Countdown to the Semester 1 Final Exam'},{end:'2027-01-27',at:Date.parse('2027-01-27T13:15:00-05:00'),label:'Wednesday, January 27, 2027 · 1:15 PM',title:'Countdown to the Algebra 1 Regents'}];
+const CD_OFF=new Set(['2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-04','2027-01-18']),HMS=[['h',3600000,'HOURS'],['m',60000,'MINUTES'],['s',1000,'SECONDS']];let CDI=0;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function cdCount(){const d=new Date();d.setHours(0,0,0,0);const p=CD[CDI].end.split('-'),end=new Date(+p[0],p[1]-1,+p[2]);let n=0;while(d<end){const w=d.getDay();if(w>0&&w<6&&!CD_OFF.has(iso(d)))n++;d.setDate(d.getDate()+1)}return n}
+function cdPage(){const T=CD[CDI];return '<div class="cdp"><div class="ct" onclick="CDI=1-CDI;render()" title="Tap to switch">'+T.title+'</div><div class="cu"><div class="cb d"><b id="cd_n">0</b><i id="cd_l">SCHOOL DAYS</i></div>'+HMS.map(p=>'<div class="cb"><b id="cd_'+p[0]+'">00</b><i>'+p[2]+'</i></div>').join('')+'</div><div class="cdate">'+T.label+'</div><div class="csub">Every class until then counts. Today: integers, dimensions and fractions.</div></div>'}
+function cdTick(){if(!$('cd_n'))return;const set=(id,x)=>{const e=$(id);if(e&&e.textContent!==x)e.textContent=x},n=cdCount();set('cd_n',String(n));set('cd_l',n==1?'SCHOOL DAY':'SCHOOL DAYS');
+ let r=CD[CDI].at-Date.now();r=r>0?r%86400000:0;HMS.forEach(p=>{const x=Math.floor(r/p[1]);r-=x*p[1];set('cd_'+p[0],String(x).padStart(2,'0'))})}
+setInterval(cdTick,250);
+
+/* ---------- engine ---------- */
+let pi=0,si=0,GD=true,FWD=false,GPI=-1,NLC=null;
+function nlCenter(){if(NLC==null)return;const V=$('vis');V.scrollLeft=Math.max(0,(60+(NLC+10)*44)/1000*V.scrollWidth-V.clientWidth/2)}
+const BADGE={say:'Watch',ask:'Think first',ans:'Answer',rule:'Remember',do:'Your turn'};
+function gdSet(x){GD=!!x;document.body.classList.toggle('gd',GD);document.body.classList.toggle('nofx',!GD);const e=$('gdb');e.textContent='Guide: '+(GD?'ON':'OFF');e.classList.toggle('on',GD)}
+function render(){const P=PARTS[pi],s=P.steps[si];if(GPI!==pi){GPI=pi;gdSet(P.gd)}const a=GD&&FWD,v=s.v||{};
+ $('where').innerHTML='<b>'+P.L+'</b> · '+P.t;$('prog').textContent='Part '+(pi+1)+' of '+PARTS.length+' · Click '+(si+1)+' of '+P.steps.length;
+ $('main').classList.toggle('full',!!s.cd);$('main').classList.toggle('wide',!s.cd&&v.type=='nl');
+ if(s.cd){$('eq').innerHTML='';$('vis').classList.remove('nlw');$('vis').innerHTML=cdPage();cdTick()}
+ else{$('eq').innerHTML=s.eq||'';$('vis').innerHTML=v.type=='nl'?nl(v,a):v.type=='pl'?pl(v,a):v.type=='sp'?sp(v,a):v.type=='fr'?fr(v,a):v.type=='lines'?lines(v,a):v.type=='big'?big(v,a):'';
+  $('vis').classList.toggle('nlw',v.type=='nl');NLC=v.type=='nl'?(v.hops?(v.start+v.dot)/2:(v.dot!=null?v.dot:(v.mark&&v.mark.length?v.mark[0]:0))):null;nlCenter();
+  if(a&&v.type=='nl'&&v.an=='hops')nlPost(v);if(a&&v.type=='pl'&&v.an=='path')plPost(v);
+  const c=$('card');c.className=s.k;c.innerHTML='<div class="eye">'+P.t+'</div><div class="badge">'+BADGE[s.k]+'</div><div class="txt'+(FWD?' card-in':'')+'">'+s.t+'</div>'}
+ $('nx').textContent=si==P.steps.length-1?(pi==PARTS.length-1?'The end':'Next part ▶'):'Next ▶';tmStop();inkDraw();FWD=false}
+function next(){const P=PARTS[pi];if(si<P.steps.length-1)si++;else if(pi<PARTS.length-1){pi++;si=0}else return;FWD=true;render()}
+function back(){if(si>0)si--;else if(pi>0){pi--;si=PARTS[pi].steps.length-1}else return;FWD=false;render()}
+function go(p){pi=p;si=0;FWD=false;$('menu').hidden=true;render()}
+function menu(){const m=$('menu');let h='<button class="x" onclick="$(\'menu\').hidden=true">Close</button><h2>Jump to a part</h2>',L='';
+ PARTS.forEach((P,i)=>{if(P.L!==L){if(L)h+='</div>';L=P.L;h+='<h3>'+L+'</h3><div class="pl">'}h+='<button class="'+(i==pi?'cur':'')+'" onclick="go('+i+')">'+(i+1)+'. '+P.t+' <span style="opacity:.6">('+P.steps.length+')</span></button>'});
+ m.innerHTML=h+'</div>';m.hidden=false}
+
+/* ---------- ink ---------- */
+const ink=$('ink'),ix=ink.getContext('2d'),INK={},COLS=['#d1242f','#1f6fd1','#111111','#1a7f4b'];let PEN=false,ERA=false,COL=COLS[0],cur=null;
+const ik=()=>pi+'.'+si;
+function inkSize(){const r=$('main').getBoundingClientRect(),d=window.devicePixelRatio||1;ink.width=Math.max(1,r.width*d);ink.height=Math.max(1,r.height*d);inkDraw()}
+function inkDraw(){ix.clearRect(0,0,ink.width,ink.height);const d=window.devicePixelRatio||1;(INK[ik()]||[]).forEach(s=>{ix.globalCompositeOperation=s.e?'destination-out':'source-over';ix.strokeStyle=s.c;ix.lineWidth=(s.e?30:4.5)*d;ix.lineCap=ix.lineJoin='round';ix.beginPath();
+  s.p.forEach((q,i)=>{const x=q[0]*ink.width,y=q[1]*ink.height;if(i)ix.lineTo(x,y);else{ix.moveTo(x,y);ix.lineTo(x+.1,y)}});ix.stroke()});ix.globalCompositeOperation='source-over'}
+const ipt=e=>{const r=ink.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ink.addEventListener('pointerdown',e=>{if(!PEN)return;e.preventDefault();try{ink.setPointerCapture(e.pointerId)}catch(_){}cur={c:COL,e:ERA,p:[ipt(e)]};(INK[ik()]=INK[ik()]||[]).push(cur);inkDraw()});
+ink.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(ipt(e));inkDraw()});
+['pointerup','pointercancel'].forEach(t=>ink.addEventListener(t,()=>{cur=null}));
+function penSet(p,e){PEN=p;ERA=p&&e;ink.classList.toggle('on',PEN);$('penb').classList.toggle('on',PEN&&!ERA);$('erab').classList.toggle('on',ERA);$('cols').classList.toggle('on',PEN&&!ERA)}
+$('cols').innerHTML=COLS.map((c,i)=>'<button style="background:'+c+'" class="'+(i?'':'on')+'" aria-label="Pen color '+(i+1)+'" onclick="COL=\''+c+'\';[...this.parentNode.children].forEach(x=>x.classList.toggle(\'on\',x==this))"></button>').join('');
+
+/* ---------- timer ---------- */
+let TM=0,TI=null;
+function tmShow(){$('tmb').textContent=TM>0?'Timer '+Math.floor(TM/60)+':'+String(TM%60).padStart(2,'0'):'Timer';$('tmb').classList.toggle('on',TM>0)}
+function tmStop(){if(TI)clearInterval(TI);TI=null;TM=0;tmShow()}
+function timer(){TM+=30;if(!TI)TI=setInterval(()=>{TM--;if(TM<=0){tmStop();$('tmb').textContent='Time!'}else tmShow()},1000);tmShow()}
+
+$('nx').onclick=next;$('bk').onclick=back;$('mnb').onclick=menu;$('gdb').onclick=()=>{gdSet(!GD);FWD=true;render()};
+$('penb').onclick=()=>penSet(!(PEN&&!ERA),false);$('erab').onclick=()=>penSet(!ERA,true);
+$('unb').onclick=()=>{(INK[ik()]||[]).pop();inkDraw()};$('clb').onclick=()=>{INK[ik()]=[];inkDraw()};$('tmb').onclick=timer;$('hpb').onclick=()=>{$('help').hidden=false};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(k=='escape'){$('menu').hidden=true;$('help').hidden=true;return}
+ if(k=='arrowright'||k==' '||k=='enter'||k=='pagedown'){e.preventDefault();next()}else if(k=='arrowleft'||k=='pageup'){e.preventDefault();back()}
+ else if(k=='g')$('gdb').click();else if(k=='p')$('penb').click();else if(k=='e')$('erab').click();else if(k=='z')$('unb').click();else if(k=='c')$('clb').click();else if(k=='m')menu();else if(k=='t')timer();else if(k=='h')$('hpb').click()});
+document.querySelectorAll('#bar button').forEach(x=>x.addEventListener('click',()=>x.blur()));
+addEventListener('resize',()=>{inkSize();nlCenter();setTimeout(nlCenter,200)});
+inkSize();render();
+</script></body></html>

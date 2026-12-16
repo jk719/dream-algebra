@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polynomials · Lesson 4.5H · Student page</title>
+<style>
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:#f7f9fc;color:#17304f;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dbe4ef;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.brand{font-weight:800;color:#245f9f;font-size:1.05rem;margin-right:auto}
+.name{display:flex;align-items:center;gap:6px;font-weight:700}
+input,textarea,select{font:inherit;color:#17304f;background:#fff;border:2px solid #9fb2c8;border-radius:10px;padding:7px 10px}
+input:focus,textarea:focus,button:focus-visible,.fp:focus-visible{outline:3px solid #e2842b;outline-offset:2px}
+textarea{width:100%;resize:vertical;min-height:2.6em}
+.name input{width:11em}
+button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid #245f9f;background:#fff;color:#245f9f;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:hover{background:#eaf2fb}button:active{transform:scale(.97)}
+button.pri{background:#245f9f;color:#fff}button.pri:hover{background:#1c4f87}
+button.on{background:#e2842b;border-color:#e2842b;color:#fff}
+button[disabled]{opacity:.45;cursor:default}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:#eef3f9;border-bottom:1px solid #dbe4ef}
+nav button{white-space:nowrap;padding:6px 13px;font-size:.92rem;border-color:#9fb2c8;color:#17304f}
+nav button[aria-current=true]{background:#17304f;border-color:#17304f;color:#fff}
+main{max-width:1250px;margin:0 auto;padding:14px 16px 96px}
+.eb{font-size:.85rem;font-weight:800;color:#c2571a;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:1.7rem;margin:2px 0 10px;line-height:1.15}
+h2{font-size:1.05rem;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.cols.one{grid-template-columns:minmax(0,760px)}
+.fig{position:sticky;top:112px;max-height:calc(100vh - 176px);overflow:auto;background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:10px 12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.fig{position:static;max-height:none}}
+.q{background:#fff;border:1px solid #dbe4ef;border-left:6px solid #245f9f;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.q p{margin:0 0 8px;font-weight:700}
+.q .hint{font-weight:400;color:#4b6079;font-size:.92rem;margin:0 0 6px}
+.note{background:#e8f1fb;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{display:flex;align-items:center;gap:6px;font-weight:600}
+.num{width:7.5em}.unit{width:6.5em}.letter{width:3.6em;text-transform:uppercase}
+.lab{display:block;font-weight:600;margin:6px 0 3px}
+.yn{display:flex;gap:8px;margin-bottom:8px}
+.yn label{display:flex;align-items:center;gap:6px;border:2px solid #9fb2c8;border-radius:999px;padding:5px 16px;font-weight:700;cursor:pointer;background:#fff}
+.yn input{width:1.1em;height:1.1em;margin:0}
+.yn label:has(input:checked){background:#17304f;border-color:#17304f;color:#fff}
+svg.plot{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+svg.plot.tap{cursor:crosshair}
+.tk{font-size:13.5px;fill:#3d5471;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.at{font-size:16px;font-weight:700;fill:#17304f}
+.pl{font-size:15px;font-weight:800;fill:#1456c8;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.fp{cursor:pointer}
+.under{margin-top:8px;font-size:.95rem}
+.pts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.pt{display:inline-flex;align-items:center;border:2px solid #1456c8;border-radius:999px;overflow:hidden;font-weight:700;background:#eef4ff}
+.pt span{padding:2px 10px}.pt button{border:0;border-left:2px solid #1456c8;border-radius:0;padding:2px 10px;background:transparent;color:#1456c8}
+.addpt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px dashed #c7d4e3}
+.addpt input{width:6.2em;padding:5px 8px}.nb{padding:4px 13px;font-size:1rem;min-width:44px}.addpt button,.modes button{padding:5px 13px;font-size:.92rem}
+.modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-weight:700}
+table.dt{border-collapse:separate;border-spacing:2px;width:100%;font-variant-numeric:tabular-nums}
+.dts{display:flex;gap:10px;margin-top:10px}
+.dt th,.dt td{padding:2px 5px;text-align:center;border-radius:6px;font-size:.88rem}
+.dt th{background:#dfe9f5}.dt td{background:#fff;border:1px solid #d5e0ee;font-weight:600}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #dbe4ef;padding:8px 16px;display:flex;align-items:center;gap:10px}
+footer .sp{flex:1;text-align:center;color:#4b6079;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#17304f;color:#fff;padding:7px 16px;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+#calc{position:fixed;right:14px;bottom:66px;z-index:30;width:290px;max-width:calc(100vw - 20px);background:#17304f;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(23,48,79,.35)}
+#calc[hidden]{display:none}
+.chead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin-bottom:8px}
+.chead button{padding:2px 12px;border-color:#fff;background:transparent;color:#fff}
+#cdisp{background:#fff;border-radius:10px;padding:6px 10px;text-align:right;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end;outline-offset:2px}
+#chist{font-size:.85rem;color:#4b6079;min-height:1.2em;word-break:break-all}
+#cmain{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.15}
+#cmain.err{font-size:1.05rem;color:#b00020}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ckeys button{border:0;border-radius:10px;padding:11px 0;font-size:1.15rem;background:#e8f1fb;color:#17304f}
+.ckeys button.op{background:#ffd9ad}.ckeys button.eq{background:#e2842b;color:#fff;grid-column:span 2}.ckeys button.fn{background:#c9d8ea}
+.sum{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:14px 18px}
+.sum h2{margin-top:14px;color:#245f9f;border-bottom:1px solid #dbe4ef;padding-bottom:3px}
+.sum dl{margin:0}.sum dt{font-weight:700;margin-top:8px}.sum dd{margin:2px 0 0 0;padding:4px 10px;background:#f1f5fa;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sum dd.none{background:#fff3e2;color:#8a4a0c}.ddb{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.ddb button{padding:2px 12px;font-size:.88rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.small{font-size:.9rem;color:#4b6079}
+@media print{header,nav,footer,#calc,#toast,.bar,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.part{display:none!important}.part.printme{display:block!important}.sum{border:0;padding:0}}
+
+.cols.one{grid-template-columns:minmax(0,940px)}
+.mk{display:flex;align-items:center;gap:5px;font-weight:700;font-size:.9rem}
+.mk button{padding:4px 11px;font-size:.95rem;border-color:#7a3db8;color:#5a2a94;background:#f6effd}
+.mw{display:inline-flex;flex-direction:column;vertical-align:top;gap:2px}
+.pv{min-height:1.25em;font-size:1.05rem;font-weight:700;color:#1f6a3f;padding-left:4px;font-variant-numeric:tabular-nums}
+sup{font-size:.68em;line-height:0}
+.er{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding:7px 0;border-top:1px dashed #d5e0ee}.er:first-of-type{border-top:0}
+.er>b{color:#245f9f;min-width:1.4em;padding-top:7px}.er .ex{font-weight:700;font-size:1.08rem;padding-top:6px;min-width:11em;font-variant-numeric:tabular-nums}.er .eq{padding-top:7px;font-weight:700}
+.er label{display:flex;align-items:flex-start;gap:6px;font-weight:600}.er label>span.lt{padding-top:8px}
+.nlr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:6px 0;border-top:1px dashed #d5e0ee}.nlr>b{color:#245f9f}
+.nl{width:min(430px,100%);height:auto}.nt{font-size:17px;fill:#17304f;font-weight:600}
+.sn{line-height:2.9;font-weight:600}.sn input{vertical-align:middle}
+.bx{display:grid;gap:5px;max-width:620px;margin:8px 0 10px}
+.bx input{width:100%;text-align:center;padding:9px 4px;font-weight:700}
+.bx .bh{border-style:dashed;background:#f1f5fa}.bx .bc{border-color:#17304f}
+.big{font-size:1.12rem;font-variant-numeric:tabular-nums}
+</style></head><body>
+<header>
+ <span class="brand">Lesson 4.5H · Polynomials</span>
+ <span class="mk" role="group" aria-label="Math keys">Math keys <button data-ins="^2" aria-label="Exponent 2">x²</button><button data-ins="^3" aria-label="Exponent 3">x³</button><button data-ins="^" aria-label="Exponent">xⁿ</button><button data-ins="∞" aria-label="Infinity">∞</button><button data-ins="−" aria-label="Minus sign">−</button></span>
+ <label class="name">Name <input id="nm" type="text" maxlength="40" autocomplete="off" placeholder="Your name"></label>
+ <button id="cbtn" aria-expanded="false" aria-controls="calc">Calculator</button>
+</header>
+<nav id="nav" aria-label="Parts of the lesson"></nav>
+<main id="main"></main>
+<footer><button id="bk">Back</button><span class="sp" id="pg" aria-live="polite"></span><button class="pri" id="nx">Next</button></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<aside id="calc" hidden aria-label="Calculator">
+ <div class="chead"><span>Calculator</span><button id="cx" aria-label="Close calculator">Close</button></div>
+ <div id="cdisp" tabindex="0" aria-label="Calculator display. You can type numbers here."><div id="chist"></div><div id="cmain" aria-live="polite">0</div></div>
+ <div class="ckeys" id="ckeys"></div>
+</aside>
+<script>
+const KEY='dream-l45h-student-v1';
+const FORM_LINK='';
+function formCfg(){try{const u=new URL(FORM_LINK),ids=[...u.searchParams.keys()].filter(k=>/^entry\.\d+$/.test(k));if(!/docs\.google\.com$/.test(u.hostname)||ids.length<2)return null;return {base:u.origin+u.pathname,name:ids[0],ans:ids[1]}}catch(_){return null}}
+let A={name:'',part:0,ans:{},idk:{}};
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&typeof o=='object'){A=Object.assign(A,o);A.ans=A.ans||{};A.idk=A.idk||{}}}}catch(_){}
+let saveT=null,saveOK=true;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(A));saveOK=true}catch(_){if(saveOK)toast('Your work is not being saved. Keep this tab open.');saveOK=false}},250)}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function fx(t){return esc(t).replace(/\^(-?\d+)/g,'<sup>$1</sup>')}
+let toastT=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ---------- pieces ---------- */
+function m(k,w,lab,cls){return '<span class="mw"><input data-k="'+k+'" class="m '+(cls||'')+'" type="text" style="width:'+(w||14)+'em" aria-label="'+esc(lab||'Answer')+'" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="pv" data-pv="'+k+'" aria-hidden="true"></span></span>'}
+function t1(k,w,lab){return '<input data-k="'+k+'" type="text" style="width:'+(w||10)+'em" aria-label="'+esc(lab||'Answer')+'" autocomplete="off" spellcheck="false">'}
+function ta(k,ph,rows){return '<textarea data-k="'+k+'" rows="'+(rows||2)+'" placeholder="'+esc(ph||'Type your answer')+'" aria-label="'+esc(ph||'Your answer')+'"></textarea>'}
+function Q(h){return '<div class="q">'+h+'</div>'}
+function nlarr(x,y,d,c){return '<polygon points="'+(x+d*3)+','+y+' '+(x-d*11)+','+(y-7)+' '+(x-d*11)+','+(y+7)+'" fill="'+(c||'#17304f')+'"/>'}
+function nldot(x,y,cl){return '<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="'+(cl?'#c2571a':'#fff')+'" stroke="#c2571a" stroke-width="3.5"/>'}
+function nl(f){const W=440,X=v=>30+(v+8)/16*380,ya=62,yi=24;let h='<svg viewBox="0 0 '+W+' 96" class="nl" role="img" aria-label="'+esc(f.alt)+'">';
+ h+='<line x1="12" y1="'+ya+'" x2="'+(W-12)+'" y2="'+ya+'" stroke="#17304f" stroke-width="2.5"/>'+nlarr(10,ya,-1)+nlarr(W-10,ya,1);
+ for(let v=-8;v<=8;v++){h+='<line x1="'+X(v)+'" y1="'+(ya-(v==0?13:6))+'" x2="'+X(v)+'" y2="'+(ya+(v==0?13:6))+'" stroke="'+(v==0?'#17304f':'#7c8da3')+'" stroke-width="'+(v==0?3:2)+'"/>';
+  if(v%2==0)h+='<text x="'+X(v)+'" y="'+(ya+29)+'" text-anchor="middle" class="nt">'+(v<0?'−'+(-v):v)+'</text>'}
+ const x1=f.a==null?X(f.la):X(f.a),x2=f.b==null?X(f.lb):X(f.b);
+ h+='<line x1="'+x1+'" y1="'+yi+'" x2="'+x2+'" y2="'+yi+'" stroke="#c2571a" stroke-width="4.5"/>';
+ h+=f.a==null?nlarr(x1,yi,-1,'#c2571a'):nldot(x1,yi,f.ac);h+=f.b==null?nlarr(x2,yi,1,'#c2571a'):nldot(x2,yi,f.bc);return h+'</svg>'}
+function boxKeys(id,r,c){const k=[];for(let j=1;j<=c;j++)k.push(['top '+j+':',id+'_t'+j]);for(let i=1;i<=r;i++)k.push(['side '+i+':',id+'_s'+i]);for(let i=1;i<=r;i++)for(let j=1;j<=c;j++)k.push(['box '+i+','+j+':',id+'_c'+i+j]);return k}
+function box(id,r,c){let h='<div class="bx" style="grid-template-columns:.8fr repeat('+c+',1fr)" role="group" aria-label="Box method grid">';
+ for(let i=0;i<=r;i++)for(let j=0;j<=c;j++){if(i==0&&j==0){h+='<span></span>';continue}
+  const k=i==0?id+'_t'+j:(j==0?id+'_s'+i:id+'_c'+i+j),lab=i==0?'Top, term '+j:(j==0?'Side, term '+i:'Box row '+i+', column '+j);
+  h+='<input data-k="'+k+'" class="m '+(i==0||j==0?'bh':'bc')+'" type="text" aria-label="'+lab+'" autocomplete="off" autocapitalize="off" spellcheck="false">'}
+ return h+'</div>'}
+
+/* ---------- lesson data (Elijah's Lesson 4.5H handout) ---------- */
+const NLS=[{l:'a',a:-5,ac:0,b:3,bc:1,alt:'Number line. Open circle at negative 5, line to a closed dot at 3.'},{l:'b',a:4,ac:1,b:null,lb:7.5,alt:'Number line. Closed dot at 4, arrow going right.'},
+ {l:'c',a:null,la:-7,b:-1,bc:0,alt:'Number line. Arrow going left, ending at an open circle at negative 1.'},{l:'d',a:null,la:-6,b:null,lb:6,alt:'Number line. A line with arrows going both left and right.'}];
+const DN2=[['a','2x + 5x'],['b','9 + 7'],['c','5 + 8x − 2'],['d','−5x + 3 − 10x'],['e','9x − 4 − 4x + 11'],['f','(3 + 7x) + (2 + 5x)']];
+const G4=[['a','3x^2 + 5x^7 − 9x^4'],['b','x − 4x^3 + x^2'],['c','4 + 5x'],['d','7 − x^3 + x^2'],['e','5x^2 + 8'],['f','8 + 3^2']];
+const A1=[['a','(9x^2 + 3x + 2) + (4x^2 + 5x + 9)'],['b','(4x^3 + 8x − 11) + (2x^2 − 6x)'],['c','(4x^3 + 10) − (x^3 + 2)'],['d','(−2x^4 + 7x^3 − 6x + 17) − (2x^4 − 6)'],['e','(9 + 5x^3) − (−3x + x^2 + 9)'],['f','(5x^2 + 4x) − 2(2x^2 − 3x + 4)']];
+const A2=[['a','(2x + 7)(6x − 4)',2,2],['b','(4x^2 + 3)(−5x + 8)',2,2],['c','(3x^2 + 5x − 2)(2x − 6)',2,3]];
+const A3=['Simplify (5x^2 − 2x + 4) − (3x^2 + 3x − 1).','Create a fourth-degree trinomial with a leading coefficient of 2 and a constant value of 5.','Simplify (x − 5)(2x + 7) − (x + 5).',
+ 'What is the result when 6x^3 − 2x + 8 is subtracted from 5x^3 + 3x − 4?','What is the sum of (x + 7)^2 and (x − 3)^2?','What is the constant term of the polynomial 2x^3 − x + 5 + 4x^2?',
+ 'Write a polynomial with a degree of 3, a leading coefficient of 2, and a constant term of −6.','Simplify (x − 8)(x + 8).','Simplify (2x^2 + 3)(2x^2 − 3).','If x = 4a^2 − a + 3 and y = a − 5, then write the product of x and y.'];
+const TYPE='<div class="note"><b>How to type math:</b> for an exponent, type ^ and then the number, or tap the x² key at the top. Example: type <b>3x^2</b> to get 3x<sup>2</sup>. Green text under the box shows how your answer looks.</div>';
+const PARTS=[
+{nav:'Do Now',eb:'Do Now · silent, on your own',t:'Do Now',body:
+ Q('<p>1. Describe the intervals shown using interval notation.</p><p class="hint">Use ( ) and [ ]. For infinity, tap the ∞ key at the top, or type inf.</p>'+NLS.map(f=>'<div class="nlr"><b>'+f.l+'.</b>'+nl(f)+m('dn1'+f.l,9,'Interval '+f.l,'iv')+'</div>').join(''))+
+ TYPE+
+ Q('<p>2. Simplify each expression below.</p>'+DN2.map(x=>'<div class="er"><b>'+x[0]+'.</b><span class="ex">'+fx(x[1])+'</span><span class="eq">=</span>'+m('dn2'+x[0],11,'Simplified '+x[0])+'</div>').join(''))+
+ Q('<p>3. What does 4<sup>2</sup> mean? What does 2<sup>3</sup> mean?</p><div class="er"><span class="ex" style="min-width:5.5em">4<sup>2</sup> means</span>'+t1('dn3a',22,'What 4 squared means')+'</div><div class="er"><span class="ex" style="min-width:5.5em">2<sup>3</sup> means</span>'+t1('dn3b',22,'What 2 cubed means')+'</div>')},
+{nav:'Guided Example',eb:'Guided Example · notes',t:'What is a polynomial?',body:
+ Q('<p class="sn">When we write an expression like 9x − 4 − 4x + 11, it is made up of 4 '+t1('g1a',9,'Blank: made up of 4 what')+' that are added or subtracted, but it can be simplified to '+t1('g1b',9,'Blank: simplified to')+'.</p>')+
+ Q('<p class="sn">A simplified expression with 1 term is called a '+t1('g2a',11,'Name for 1 term')+'.<br>A simplified expression with 2 terms is called a '+t1('g2b',11,'Name for 2 terms')+'.<br>A simplified expression with 3 terms is called a '+t1('g2c',11,'Name for 3 terms')+'.<br>An expression with <b>any</b> number of terms is called a '+t1('g2d',11,'Name for any number of terms')+'.</p>')+
+ Q('<p>Examples of polynomials:</p>'+ta('g3','Type two or three examples'))+
+ '<div class="note">A polynomial is in <b>standard form</b> if it is written so that the exponents are in decreasing order, with the highest exponent first. The <b>degree</b> of a polynomial is the highest exponent in the polynomial.</div>'+TYPE+
+ Q('<p>Write the following polynomials in standard form. Then give the degree.</p>'+G4.map(x=>'<div class="er"><b>'+x[0]+'.</b><span class="ex">'+fx(x[1])+'</span><label><span class="lt">Standard form</span>'+m('g4'+x[0],13,'Standard form for '+x[0])+'</label><label><span class="lt">Degree</span>'+t1('g4'+x[0]+'d',3.5,'Degree for '+x[0])+'</label></div>').join(''))+
+ Q('<p class="sn">The <b>leading term</b> is the '+t1('g6',9,'Blank: which term is the leading term')+' term of a polynomial that is in standard form, and the <b>leading coefficient</b> is the coefficient on the leading term.</p>')},
+{nav:'Activity 1',eb:'Activity 1',t:'Adding and subtracting polynomials',body:
+ '<div class="note">We have been working with polynomials for a long time (usually monomials and binomials), so we already know how to add and subtract polynomials. Simplify each expression. Then, identify the leading term and the leading coefficient.</div>'+TYPE+
+ A1.map(x=>Q('<p class="big">'+x[0]+'.&nbsp; '+fx(x[1])+'</p><div class="er"><label><span class="lt">Simplified</span>'+m('a1'+x[0],17,'Simplified '+x[0])+'</label><label><span class="lt">Leading term</span>'+m('a1'+x[0]+'t',7,'Leading term '+x[0])+'</label><label><span class="lt">Leading coefficient</span>'+t1('a1'+x[0]+'c',4.5,'Leading coefficient '+x[0])+'</label></div>')).join('')+
+ '<div class="note">The <b>constant</b> term of a polynomial is the term that has no variables.</div>'},
+{nav:'Activity 2',eb:'Activity 2',t:'Multiplying polynomials',body:
+ '<div class="note">We can use the <u>box method</u> to multiply two polynomials. Put one polynomial across the top and the other down the side. Multiply to fill in each box. Then combine like terms and write the answer in standard form.</div>'+TYPE+
+ A2.map(x=>Q('<p class="big">'+x[0]+'.&nbsp; '+fx(x[1])+'</p>'+box('a2'+x[0],x[2],x[3])+'<div class="er"><label><span class="lt">Answer in standard form</span>'+m('a2'+x[0],19,'Answer '+x[0])+'</label></div>')).join('')},
+{nav:'Activity 3',eb:'Activity 3',t:'Mixed practice',body:
+ '<div class="note">Write all answers in standard form.</div>'+TYPE+
+ A3.map((x,i)=>Q('<p>'+(i+1)+'. '+fx(x)+'</p>'+m('a3_'+(i+1),19,'Answer '+(i+1)))).join('')},
+{nav:'My answers',eb:'Check your work',t:'My answers',body:'<div id="summary"></div>'}
+];
+const QL=[['Do Now']].concat(
+ NLS.map(f=>['1'+f.l+'. Interval notation','dn1'+f.l,'1'+f.l]),
+ DN2.map(x=>['2'+x[0]+'. '+x[1],'dn2'+x[0],'2'+x[0]]),
+ [['3. What 4^2 and 2^3 mean',{jl:[['4^2 means','dn3a'],['2^3 means','dn3b']]},'3']],
+ [['Guided Example'],['Made up of 4 ____, simplified to ____',{jl:[['4','g1a'],['simplified to','g1b']]},'G1'],
+  ['Names for 1, 2, 3 and any number of terms',{jl:[['1:','g2a'],['2:','g2b'],['3:','g2c'],['any:','g2d']]},'G2'],['Examples of polynomials','g3','G3']],
+ G4.map(x=>[x[0]+'. '+x[1]+' in standard form',{jl:[['','g4'+x[0]],['degree','g4'+x[0]+'d']]},'G4'+x[0]]),
+ [['The leading term is the ____ term','g6','G6'],['Activity 1']],
+ A1.map(x=>[x[0]+'. '+x[1],{jl:[['','a1'+x[0]],['leading term','a1'+x[0]+'t'],['leading coefficient','a1'+x[0]+'c']]},'A1'+x[0]]),
+ [['Activity 2']],
+ A2.flatMap(x=>[[x[0]+'. '+x[1],'a2'+x[0],'A2'+x[0]],[x[0]+'. My box',{jl:boxKeys('a2'+x[0],x[2],x[3])},'A2'+x[0]+' box','opt']]),
+ [['Activity 3']],
+ A3.map((x,i)=>[(i+1)+'. '+x,'a3_'+(i+1),'A3.'+(i+1)]));
+
+/* ---------- build ---------- */
+$('main').innerHTML=PARTS.map((p,i)=>'<section class="part" id="p'+i+'" hidden aria-labelledby="h'+i+'"><div class="eb">'+esc(p.eb)+'</div><h1 id="h'+i+'" tabindex="-1">'+esc(p.t)+'</h1><div class="cols one"><div>'+p.body+'</div></div></section>').join('');
+$('nav').innerHTML=PARTS.map((p,i)=>'<button data-go="'+i+'">'+esc(p.nav)+'</button>').join('');
+function pv(k){const v=A.ans[k]||'';document.querySelectorAll('[data-pv="'+k+'"]').forEach(e=>{e.innerHTML=/\^/.test(v)?fx(v):''})}
+function fill(){document.querySelectorAll('[data-k]').forEach(e=>{const v=A.ans[e.dataset.k];e.value=v==null?'':v;pv(e.dataset.k)});$('nm').value=A.name||''}
+function show(i,focus){i=Math.max(0,Math.min(PARTS.length-1,i));A.part=i;save();
+ PARTS.forEach((p,j)=>{$('p'+j).hidden=j!=i});document.querySelectorAll('#nav button').forEach((b,j)=>b.setAttribute('aria-current',j==i?'true':'false'));
+ $('bk').disabled=i==0;$('nx').disabled=i==PARTS.length-1;$('pg').textContent='Part '+(i+1)+' of '+PARTS.length+' · '+PARTS[i].nav;
+ if(i==PARTS.length-1)summary();window.scrollTo(0,0);const nb=document.querySelector('#nav button[aria-current=true]');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(focus)$('h'+i).focus({preventScroll:true})}
+function val(k){const v=A.ans[k];return v==null?'':String(v).trim()}
+function answer(it){if(typeof it=='string')return val(it);
+ if(it.jl)return it.jl.map(x=>val(x[1])?(x[0]?x[0]+' ':'')+val(x[1]):'').filter(Boolean).join('   |   ');return ''}
+const IDK="I don't know";
+function ansOf(r,qi){return answer(r[1])||(A.idk[qi]?IDK:'')}
+function answersText(){let t='Lesson 4.5H Polynomials\n';QL.forEach((r,qi)=>{if(r.length==1){t+='== '+r[0]+' ==\n';return}const a=ansOf(r,qi);if(r[3]=='opt'&&!a)return;t+=r[2]+': '+(a||'(no answer)')+'\n'});return t.trim()}
+function missing(){return QL.some((r,qi)=>r.length>1&&r[3]!='opt'&&!ansOf(r,qi))}
+function sendForm(){const f=formCfg();if(!f)return;if(missing()){summary();return}if(!A.name.trim()){toast('Type your name at the top first.');$('nm').focus();return}let t=answersText();if(t.length>3800)t=t.slice(0,3800)+'\n(cut off: too long)';
+ const url=f.base+'?usp=pp_url&'+f.name+'='+encodeURIComponent(A.name.trim())+'&'+f.ans+'='+encodeURIComponent(t);const w=window.open(url,'_blank','noopener');if(!w)location.href=url}
+function summary(){let done=0,tot=0,part=-1,open=false,h='<div class="sum"><div><b>Name:</b> '+(A.name?esc(A.name):'<span style="color:#b00020">No name yet. Type your name at the top.</span>')+'</div><div class="small">Lesson 4.5H · Polynomials · '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div>';
+ QL.forEach((r,qi)=>{if(r.length==1){if(open)h+='</dl>';part++;h+='<h2>'+esc(r[0])+'</h2><dl>';open=true;return}
+  const real=answer(r[1]),a=real||(A.idk[qi]?IDK:'');if(r[3]=='opt'){if(real)h+='<dt>'+fx(r[0])+'</dt><dd>'+fx(real)+'</dd>';return}tot++;if(a)done++;
+  h+='<dt>'+fx(r[0])+'</dt><dd class="'+(a?'':'none')+'">'+(a?fx(a):'No answer yet')+(real?'':' <span class="noprint ddb"><button data-go="'+part+'">Go to this part</button>'+(a?'<button data-idk="'+qi+'">Take back "I don\'t know"</button>':'<button data-idk="'+qi+'">I don\'t know</button>')+'</span>')+'</dd>'});
+ if(open)h+='</dl>';h+='</div>';const left=tot-done,f=formCfg(),ready=left==0&&A.name.trim();
+ let top='<div class="bar"><b>You answered '+done+' of '+tot+'.</b>'+(f&&ready?'<button class="pri" id="sf">Send to my teacher</button>':'')+'<button'+(f?'':' class="pri"')+' id="pr">Print or save as PDF</button><button id="rs">Start over</button></div>';
+ if(f)top+='<p class="noprint '+(ready?'small':'note')+'">'+(ready?'Click Send to my teacher. A form opens with your answers in it. Then click Submit on the form.':'<b>You can send your work when every question has an answer.</b> '+(left?left+' question'+(left==1?' is':'s are')+' left. ':'')+(A.name.trim()?'':'Type your name at the top. ')+(left?'If you tried and do not know one, click "I don\'t know" next to it.':''))+'</p>';
+ else top+='<p class="small noprint">Your work is saved on this device only. Your teacher cannot see it from another computer, so show this screen to your teacher.</p>';
+ $('summary').innerHTML=top+'<div id="rsbox" class="note" hidden><b>Erase all of your answers?</b> <button id="rsy">Yes, erase</button> <button id="rsn" class="pri">No, keep them</button></div>'+h}
+
+/* ---------- events ---------- */
+let lastM=null;
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.k&&(t.tagName=='INPUT'||t.tagName=='TEXTAREA'))lastM=t});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='nm'){A.name=t.value;save();if(A.part==PARTS.length-1){clearTimeout(window._nt);window._nt=setTimeout(summary,400)}return}const k=t.dataset&&t.dataset.k;if(!k)return;
+ if(t.classList.contains('iv')&&/inf/i.test(t.value)){const p=t.value.replace(/inf(inity)?/gi,'∞');t.value=p}
+ A.ans[k]=t.value;save();pv(k)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button[data-ins]');if(!b)return;e.preventDefault();
+ if(!lastM||!document.body.contains(lastM)||lastM.closest('[hidden]')){toast('Click in an answer box first.');return}
+ const t=lastM,s=t.selectionStart==null?t.value.length:t.selectionStart,en=t.selectionEnd==null?s:t.selectionEnd,ins=b.dataset.ins;
+ t.value=t.value.slice(0,s)+ins+t.value.slice(en);t.focus();try{t.setSelectionRange(s+ins.length,s+ins.length)}catch(_){}t.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ins!=null)return;
+ if(d.go!=null)show(+d.go,true);
+ else if(d.idk!=null){if(A.idk[d.idk])delete A.idk[d.idk];else A.idk[d.idk]=true;save();summary()}
+ else if(b.id=='bk')show(A.part-1,true);else if(b.id=='nx')show(A.part+1,true);
+ else if(b.id=='pr'){document.querySelectorAll('.part').forEach(p=>p.classList.remove('printme'));$('p'+(PARTS.length-1)).classList.add('printme');window.print()}
+ else if(b.id=='sf')sendForm();
+ else if(b.id=='rs'){$('rsbox').hidden=false;$('rsn').focus()}
+ else if(b.id=='rsn'){$('rsbox').hidden=true}
+ else if(b.id=='rsy'){const n=A.name;A={name:n,part:PARTS.length-1,ans:{},idk:{}};save();fill();summary();toast('Your answers were erased.')}
+ else if(b.id=='cbtn')calcToggle();else if(b.id=='cx')calcToggle(false);
+ else if(d.ck!=null)cpress(d.ck)});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(t.closest&&t.closest('#calc')){if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k=='Escape'){calcToggle(false);return}
+  if(k=='Tab')return;if(t.tagName=='BUTTON'&&(k=='Enter'||k==' '))return;
+  const map={'*':'×','x':'×','X':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'⌫','Delete':'C','c':'C','C':'C'};
+  const c=map[k]||(/^[0-9.+()%]$/.test(k)?k:null);if(c){e.preventDefault();cpress(c)}}});
+
+/* ---------- calculator ---------- */
+let cx='',cres=null,cjust=false;
+const CK=[['C','fn','Clear'],['⌫','fn','Backspace'],['(','fn','Open parenthesis'],[')','fn','Close parenthesis'],['7'],['8'],['9'],['÷','op','Divide'],['4'],['5'],['6'],['×','op','Times'],['1'],['2'],['3'],['−','op','Minus'],['0'],['.',null,'Decimal point'],['%','fn','Percent'],['+','op','Plus'],['Ans','fn','Last answer'],['±','fn','Make negative'],['=','eq','Equals']];
+$('ckeys').innerHTML=CK.map(k=>'<button data-ck="'+k[0]+'" class="'+(k[1]||'')+'"'+(k[2]?' aria-label="'+k[2]+'"':'')+'>'+k[0]+'</button>').join('');
+function calcEval(s){let i=0;s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s+/g,'');if(!s)throw 0;
+ function post(v){while(s[i]=='%'){i++;v=v/100}return v}
+ function prim(){if(s[i]=='('){i++;const v=expr();if(s[i]!=')')throw 0;i++;return post(v)}if(s[i]=='-'){i++;return -prim()}if(s[i]=='+'){i++;return prim()}
+  const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return post(parseFloat(m[0]))}
+ function term(){let v=prim();for(;;){if(s[i]=='('){v*=prim();continue}if(s[i]=='*'||s[i]=='/'){const o=s[i++],r=prim();if(o=='/'){if(r===0)throw 'div0';v/=r}else v*=r;continue}break}return v}
+ function expr(){let v=term();while(s[i]=='+'||s[i]=='-'){const o=s[i++],r=term();v=o=='+'?v+r:v-r}return v}
+ const v=expr();if(i<s.length)throw 0;if(!isFinite(v))throw 0;return v}
+function cfmt(v){let r=Number(v.toPrecision(12));if(Object.is(r,-0))r=0;let t=String(r);if(/e/.test(t))return t;return t.replace('-','−')}
+function cshow(err){const m=$('cmain');m.classList.toggle('err',!!err);m.textContent=err||(cjust?cfmt(cres):(cx||'0'))}
+function cpress(k){const ops='+−×÷';
+ if(k=='C'){cx='';cjust=false;$('chist').textContent='';cshow();return}
+ if(k=='⌫'){if(cjust){cx='';cjust=false;$('chist').textContent=''}else cx=cx.slice(0,-1);cshow();return}
+ if(k=='='){if(cjust||!cx)return;let open=(cx.match(/\(/g)||[]).length-(cx.match(/\)/g)||[]).length,ex=cx;while(open-->0)ex+=')';
+  try{const v=calcEval(ex);cres=v;$('chist').textContent=ex+' =';cx='';cjust=true;cshow()}catch(er){cshow(er=='div0'?'You cannot divide by 0.':'Check what you typed.')}return}
+ if(k=='Ans'){if(cres==null)return;if(cjust){cx='';cjust=false}if(/[0-9.)%]$/.test(cx))cx+='×';cx+=cfmt(cres);cshow();return}
+ if(k=='±'){if(cjust){cx='−('+cfmt(cres)+')';cjust=false}else if(cx.startsWith('−(')&&cx.endsWith(')')){cx=cx.slice(2,-1)}else cx=cx?'−('+cx+')':'−';cshow();return}
+ if(cx.length>=40&&!cjust){toast('That is too long for the calculator.');return}
+ if(ops.includes(k)){if(cjust){cx=cfmt(cres);cjust=false}if(!cx&&k!='−')return;if(cx&&ops.includes(cx.slice(-1))&&!(k=='−'&&'×÷'.includes(cx.slice(-1))))cx=cx.slice(0,-1);if(!cx&&k!='−')return;cx+=k;cshow();return}
+ if(k=='%'){if(cjust){cx=cfmt(cres);cjust=false}if(!/[0-9.)%]$/.test(cx))return;cx+=k;cshow();return}
+ if(cjust){cx='';cjust=false;$('chist').textContent=''}
+ if(k=='.'){const m=/(\d*\.?\d*)$/.exec(cx)[1];if(m.includes('.'))return;if(!m)cx+='0'}
+ cx+=k;cshow()}
+function calcToggle(v){const c=$('calc'),open=v==null?c.hidden:v;c.hidden=!open;$('cbtn').setAttribute('aria-expanded',open?'true':'false');$('cbtn').classList.toggle('on',open);if(open)$('cdisp').focus();else $('cbtn').focus()}
+
+
+fill();show(A.part||0);
+</script></body></html>

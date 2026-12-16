@@ -415,6 +415,12 @@ button,input,a,summary{touch-action:manipulation}
 /* v3: simple calculator turned off (code kept, CALC_OFF in the script), arrows and pointer lines off */
 #cb,#cb2,#calc{display:none!important}
 #arw,.kline{display:none!important}
+/* v4: no blur anywhere; lighter fades so everything stays readable */
+table.tt.focus.blur td,table.tt.focus.blur th,body.fxon .line,body.fxon .more,body.fxon .step.old,body.fxon .eb,body.fxon h1,body.calcidle .tic,.hov img{filter:none!important}
+body.fxon:not(.nofx) .line,body.fxon:not(.nofx) .more,body.fxon:not(.nofx) .step.old,body.fxon:not(.nofx) .eb,body.fxon:not(.nofx) h1,body.calcidle:not(.nofx) .tic,table.tt.focus.blur td:not(.p):not(.t):not(.nw):not(.rw):not(.cl):not(.bad),table.tt.focus.blur th:not(.hh):not(.ah){opacity:.75!important}
+body.dimm #right,body.dimm .step:not(.new),body.dimm .q,body.dimm h1,body.dimm .eb,body.dimm .line,body.dimm .qlab,body.dimm .more,body.dimm .tmrow{opacity:.7!important}
+/* v4: handout picture only in the top bar pop up */
+#wh:has(.wt){cursor:pointer}#wh:has(.wt):hover{filter:brightness(1.12)}
 @media(max-width:700px),(max-height:480px){
  @supports(height:100dvh){html,body{height:100dvh}}
  header{padding:6px 10px 4px}#cb2{display:none!important}
@@ -1033,7 +1039,10 @@ $('ftools').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 addEventListener('resize',()=>{if(!PH())mset(false)});
 {const _cs=csize;csize=function(){if(!PH())return _cs();const el=$('calc');el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.fontSize=Math.max(12,Math.min(21,(innerWidth-20)/17.6,(innerHeight-40)/34.5)).toFixed(1)+'px'};
  const _cp=cplace;cplace=function(x,y){if(PH())return;_cp(x,y)}}
-$('wh').addEventListener('click',e=>{if(PH()&&!e.target.closest('.wt')&&$('wh').querySelector('.wt'))whBig()});
+$('wh').addEventListener('click',e=>{if(!e.target.closest('.wt')&&$('wh').querySelector('.wt'))whBig()});
+/* v4: no handout picture on the main page; it opens from the top bar */
+hoKey=function(){return null};
+{const _wd=whDraw;whDraw=function(){_wd();const f=document.querySelector('#wh .wf');if(f)f.textContent='Tap here to see your handout';const p=document.querySelector('#wh .wp');if(p)p.title='Tap to see your handout'}}
 /* TI-84 side panel */
 function tiFit(){const a=$('tip84');if(a.hidden)return;const ph=PH(),hd=a.querySelector('.tihd').offsetHeight,pw=a.querySelector('.tipw').offsetHeight;
  const H=(ph?innerHeight:$('wrap').clientHeight)-hd-pw-28,W=ph?innerWidth-20:Math.min(470,innerWidth*0.36);

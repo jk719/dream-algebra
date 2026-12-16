@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rounding Check</title>
+<style>
+/* layout: one question per screen, one column, big number in the middle, two buttons under it */
+:root{--bg:#f6f4fb;--ink:#1d1a2b;--soft:#6b6585;--brand:#2e1f6b;--go:#5b3fd1;--line:#d6cdf5;--card:#fff;--ok:#22a35a;--hot:#c25e00;--hotbg:#fff3e0;color-scheme:light;
+ --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;--sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45}
+button{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--brand);font-weight:700;padding:14px 18px;min-height:54px;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:4px solid #ffb84d;outline-offset:2px}
+button.pri{background:var(--go);border-color:var(--go);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;flex:1}
+header span{font-size:13px;opacity:.85}
+main{max-width:620px;margin:0 auto;padding:18px 16px 120px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:18px;padding:22px 18px;box-shadow:0 2px 12px #2e1f6b18;display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--go)}
+h2{font-size:28px;margin:0;line-height:1.15}
+p{margin:0}
+.dots{display:flex;gap:9px;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--ok)}
+.dots i.c{background:var(--go);box-shadow:0 0 0 4px #5b3fd133}
+.prompt{font-size:clamp(20px,5.2vw,27px);font-weight:700;line-height:1.3}
+.prompt b{color:var(--hot);background:var(--hotbg);padding:1px 8px;border-radius:8px;white-space:nowrap}
+.big{font:700 clamp(46px,14vw,88px)/1.1 var(--mono);text-align:center;padding:8px 0;letter-spacing:.02em;overflow-wrap:anywhere}
+label{font-size:15px;font-weight:700;color:var(--soft)}
+input{font:inherit;width:100%;border:3px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink)}
+input.ans{font:700 30px/1.2 var(--mono);text-align:center}
+input:disabled{background:#eeeaf8;color:var(--soft)}
+button.idk{font-weight:600;color:var(--soft);min-height:48px;padding:10px 14px}
+button.idk.on{background:#efe9ff;border-color:var(--go);color:var(--brand)}
+.row{display:flex;gap:12px}
+.row button{flex:1}
+.row button.pri{flex:2}
+ul.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul.rules li{background:var(--bg);border-radius:12px;padding:12px;font-weight:600;text-align:center}
+ul.rules b{display:block;font-size:22px;color:var(--brand)}
+.goal{font-size:16px;color:var(--soft)}
+.rw{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rw:first-of-type{border-top:0}
+.rw .t{flex:1;min-width:0}
+.rw .rq{display:block;font-size:15px;color:var(--soft)}
+.rw .ra{display:block;font:700 24px/1.2 var(--mono);overflow-wrap:anywhere}
+.rw .ra.none{font-family:var(--sans);font-size:18px;color:var(--soft)}
+.rw button{min-height:44px;padding:8px 14px;font-size:16px}
+.note{font-size:15px;color:var(--soft)}
+.show{background:var(--hotbg);border:3px dashed #ff8a00;color:#8a4500;border-radius:14px;padding:14px;font-weight:700;text-align:center}
+.tick{width:68px;height:68px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.center{text-align:center}
+.stepbig{font-size:22px;font-weight:800;color:var(--brand)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body>
+<header><h1>Rounding Check</h1><span>Lesson 3.5 · AI-N.Q.3</span></header>
+<main id="app"></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='dream-rounding-check-v1';
+const FORM_LINK='';/*FORM*/
+const NEAR=['whole number','tenth','hundredth','thousandth'];
+// n: the number. d: how many digits after the point the answer has. a: the answer. w: mistakes we can name.
+const Q=[
+ {n:'2.3471',d:1,a:'2.3',skill:'round once, not twice',w:{}},
+ {n:'0.0683',d:1,a:'0.1',skill:'0 in the tenths place goes up to 1',w:{'0':'wrote 0, the tenths digit did not go up to 1','0.0':'wrote 0.0, the tenths digit did not go up to 1'}},
+ {n:'6.25',d:1,a:'6.3',skill:'the neighbor is exactly 5',w:{'6.2':'did not round the 5 up'}},
+ {n:'45.8136',d:1,a:'45.8',skill:'neighbor is 4 or less, digit stays',w:{'45.9':'rounded up when the neighbor was 1'}},
+ {n:'7.0349',d:3,a:'7.035',skill:'find the thousandths place',w:{}},
+ {n:'0.8964',d:2,a:'0.90',skill:'9 goes up to 10',w:{'0.810':'wrote the 10 inside the number','0.8910':'wrote the 10 inside the number','0.80':'changed the 9 to 0 and forgot to add 1 to the 8','0.8':'changed the 9 to 0 and forgot to add 1 to the 8'}}
+];
+let A={scr:'start',q:0,ans:Q.map(()=>''),idk:Q.map(()=>0),name:'',t0:0,t1:0,sent:0};
+if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem(KEY)}catch(_){}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.ans)&&s.ans.length==Q.length&&Array.isArray(s.idk))A=Object.assign(A,s)}catch(_){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(_){}}
+function formCfg(){try{const u=new URL(FORM_LINK),ids=[...u.searchParams.keys()].filter(k=>/^entry\.\d+$/.test(k));if(!/(^|\.)docs\.google\.com$/.test(u.hostname)||ids.length<2)return null;return {base:u.origin+u.pathname,name:ids[0],ans:ids[1]}}catch(_){return null}}
+
+// ---- marking ----
+function rnd(s,d){const [a,b='']=s.split('.');const f=(b+'0000').slice(0,4);let n=BigInt(a+f);const p=10n**BigInt(4-d);let q=n/p;if(n%p*2n>=p)q+=1n;
+ if(d==0)return q.toString();const t=q.toString().padStart(d+1,'0');return t.slice(0,t.length-d)+'.'+t.slice(t.length-d)}
+function trunc(s,d){const [a,b='']=s.split('.');return d?a+'.'+b.slice(0,d):a}
+function twice(s,d){let c=s;for(let k=s.split('.')[1].length-1;k>=d;k--)c=rnd(c,k);return c}
+function norm(x){x=String(x).trim().replace(/\s+/g,'');if(/^\.\d/.test(x))x='0'+x;x=x.replace(/^0+(?=\d)/,'');return x}
+function answered(i){return !!A.idk[i]||A.ans[i].trim()!==''}
+function mark(i){const q=Q[i];if(A.idk[i])return {st:'idk',note:''};const x=norm(A.ans[i]);
+ if(!/^\d+(\.\d+)?$/.test(x))return {st:'wrong',note:'not a number'};
+ if(x===q.a)return {st:'right',note:''};
+ const v=Number(x);
+ if(v===Number(q.a))return {st:'right',note:x.length>q.a.length?'right value, extra zero at the end':'right value, left off the last zero'};
+ if(q.w[x])return {st:'wrong',note:q.w[x]};
+ if(v===Number(q.n))return {st:'wrong',note:'copied the number, did not round'};
+ if(v===Number(twice(q.n,q.d)))return {st:'wrong',note:'rounded twice'};
+ if(v===Number(trunc(q.n,q.d)))return {st:'wrong',note:'cut the number off, did not round up'};
+ const xd=(x.split('.')[1]||'').length;for(const d of [xd,0,1,2,3])if(d<4&&d!=q.d&&v===Number(rnd(q.n,d)))return {st:'wrong',note:'rounded to the nearest '+NEAR[d]+', not the '+NEAR[q.d]};
+ return {st:'wrong',note:'other mistake'}}
+function dur(){if(!A.t0)return 'not timed';const s=Math.max(0,Math.round(((A.t1||Date.now())-A.t0)/1000));return Math.floor(s/60)+' min '+(s%60)+' s'}
+function shown(i){return A.idk[i]?"I don't know":A.ans[i].trim()}
+function answersText(){const m=Q.map((q,i)=>mark(i)),right=m.filter(x=>x.st=='right').length,W={right:'RIGHT',wrong:'WRONG',idk:'IDK'};
+ let t='ROUNDING CHECK (Lesson 3.5)\nSCORE: '+right+' of '+Q.length+'\nTIME: '+dur()+'\n'+m.map((x,i)=>'Q'+(i+1)+' '+W[x.st]).join(' | ')+'\n';
+ Q.forEach((q,i)=>{const x=m[i];t+='\nQ'+(i+1)+'. '+q.n+' to the nearest '+NEAR[q.d]+'\n   typed: '+shown(i)+'\n   '+(x.st=='idk'?'NO ANSWER':W[x.st])+(x.note?' ('+x.note+')':'')+'\n   skill: '+q.skill+'\n'});
+ return t.trim()}
+function formUrl(){const f=formCfg();if(!f)return '';return f.base+'?usp=pp_url&'+f.name+'='+encodeURIComponent(A.name.trim())+'&'+f.ans+'='+encodeURIComponent(answersText())}
+
+// ---- screens ----
+function go(scr,q){A.scr=scr;if(q!==undefined)A.q=q;save();draw();window.scrollTo(0,0)}
+function dots(cur){return '<div class="dots" aria-hidden="true">'+Q.map((q,i)=>'<i class="'+(i==cur?'c':answered(i)?'d':'')+'"></i>').join('')+'</div>'}
+function rows(edit){return Q.map((q,i)=>'<div class="rw"><div class="t"><span class="rq">'+(i+1)+'. Round '+q.n+' to the nearest '+NEAR[q.d]+'</span><span class="ra'+(A.idk[i]?' none':'')+'">'+esc(shown(i))+'</span></div>'+(edit?'<button data-e="'+i+'">Change</button>':'')+'</div>').join('')}
+function draw(){const app=$('app');let h='';
+ if(A.sent&&A.scr!='sent')A.scr='sent';
+ if(A.scr=='start'){
+  h='<div class="card"><div class="eyebrow">Lesson 3.5 · Rounding</div><h2>Rounding Check</h2>'+
+   '<ul class="rules"><li><b>6</b>questions</li><li><b>4 min</b>about</li><li><b>Alone</b>no helping</li><li><b>No</b>calculator</li></ul>'+
+   '<p class="goal">Goal: I can round a decimal to the nearest tenth, hundredth or thousandth.</p>'+
+   '<button class="pri" id="go">Start</button></div>'}
+ else if(A.scr=='q'){const i=A.q,q=Q[i],last=i==Q.length-1;
+  h=dots(i)+'<div class="card"><div class="eyebrow">Question '+(i+1)+' of '+Q.length+'</div>'+
+   '<div class="prompt">Round this number to the nearest <b>'+NEAR[q.d]+'</b>.</div><div class="big">'+q.n+'</div>'+
+   '<label for="in">Type your answer</label><input id="in" class="ans" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" value="'+esc(A.idk[i]?'':A.ans[i])+'"'+(A.idk[i]?' disabled placeholder="I don\'t know"':'')+'>'+
+   '<button class="idk'+(A.idk[i]?' on':'')+'" id="idk" aria-pressed="'+(A.idk[i]?'true':'false')+'">'+(A.idk[i]?'I don\'t know (tap to type an answer)':'I don\'t know')+'</button></div>'+
+   '<div class="row"><button id="bk">Back</button><button class="pri" id="nx"'+(answered(i)?'':' disabled')+'>'+(last?'See my answers':'Next')+'</button></div>'}
+ else if(A.scr=='review'){const all=Q.every((q,i)=>answered(i)),f=formCfg();
+  h='<div class="card"><div class="eyebrow">Last step</div><h2>My answers</h2><div>'+rows(true)+'</div>'+
+   (all?'':'<p class="show">Answer every question first.</p>')+
+   (f?'<label for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="off" value="'+esc(A.name)+'"><button class="pri" id="sf">Send to my teacher</button><p class="note">A form opens with your answers in it. Then click <b>Submit</b> on the form. After you send, you cannot change your answers.</p>'
+     :'<p class="show">Show this screen to your teacher.</p>')+'</div>'}
+ else{h='<div class="card center"><div class="tick">✓</div><h2>One more click</h2><p>A form opened in a new tab. Your answers are in it.</p><p class="stepbig">Click Submit on the form.</p><button class="pri" id="again">Open the form again</button></div>'+
+   '<div class="card"><div class="eyebrow">What you sent</div><div>'+rows(false)+'</div></div>'}
+ app.innerHTML=h;bind()}
+function bind(){
+ if($('go'))$('go').onclick=()=>{if(!A.t0)A.t0=Date.now();go('q',0)};
+ if(A.scr=='q'){const i=A.q,inp=$('in'),nx=$('nx');
+  inp.oninput=()=>{A.ans[i]=inp.value;save();nx.disabled=!answered(i)};
+  inp.onkeydown=e=>{if(e.key=='Enter'&&answered(i)){e.preventDefault();nx.click()}};
+  $('idk').onclick=()=>{A.idk[i]=A.idk[i]?0:1;if(A.idk[i])A.ans[i]='';save();draw();if(!A.idk[i])$('in').focus()};
+  $('bk').onclick=()=>{i==0?go('start'):go('q',i-1)};
+  nx.onclick=()=>{i==Q.length-1?go('review'):go('q',i+1)};
+  if(!A.idk[i]&&matchMedia('(pointer:fine)').matches)inp.focus()}
+ if(A.scr=='review'){document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>go('q',+b.dataset.e));
+  const nm=$('nm'),sf=$('sf');if(nm){const ok=()=>{sf.disabled=!(nm.value.trim()&&Q.every((q,i)=>answered(i)))};ok();
+   nm.oninput=()=>{A.name=nm.value;save();ok()};
+   sf.onclick=()=>{A.t1=Date.now();A.sent=1;A.scr='sent';save();openForm();draw();window.scrollTo(0,0)}}}
+ if($('again'))$('again').onclick=openForm}
+function openForm(){const u=formUrl();if(!u)return;const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(_){}}else{/* popup blocked: go there in this tab */location.href=u}}
+draw();
+</script></body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TI-84: Regression Line and r, Step by Step</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#eef2f7;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#17304f}
+#stage{position:relative;width:1280px;height:720px;background:#f7f9fc;overflow:hidden;transform-origin:0 0}
+#top{position:absolute;left:0;top:0;right:0;height:60px;background:#17304f;color:#fff;display:flex;align-items:center;padding:0 28px;gap:16px}
+#top .tag{background:#ffd84d;color:#17304f;font-weight:900;border-radius:999px;padding:4px 14px;font-size:20px}
+#top .tt{font-weight:800;font-size:23px}
+#left{position:absolute;left:40px;top:84px;width:760px}
+#stepn{font-weight:900;color:#c2571a;font-size:21px;letter-spacing:.05em;text-transform:uppercase}
+#title{font-size:44px;font-weight:900;line-height:1.08;margin:4px 0 18px}
+#say{font-size:33px;line-height:1.28;font-weight:700;min-height:130px}
+#say .n{display:inline-block;background:#17304f;color:#fff;border-radius:999px;padding:0 14px;font-size:24px;margin-left:8px;vertical-align:middle}
+#bigkey{margin-top:14px;display:flex;align-items:center;gap:18px;min-height:96px}
+#bigkey .lbl{font-size:24px;font-weight:800;color:#5b7088}
+#bigkey .cap{display:inline-flex;align-items:center;justify-content:center;min-width:110px;height:78px;padding:0 22px;border-radius:16px;background:#3a4047;color:#fff;font-weight:900;font-size:36px;box-shadow:0 7px 0 #0c0e10}
+#bigkey .cap.w{background:#e9ecef;color:#111;box-shadow:0 7px 0 #8c949c}#bigkey .cap.bl{background:#4aa3df}
+#note{font-size:24px;font-weight:600;color:#4b6079;margin-top:14px;line-height:1.35}
+#ans{position:absolute;left:40px;top:440px;width:760px;display:flex;flex-direction:column;gap:14px}
+.ab{display:inline-block;align-self:flex-start;border-radius:14px;padding:8px 22px;font-size:36px;font-weight:900;background:#fff;border:4px solid #1f8a4c;color:#1f8a4c;box-shadow:0 8px 22px rgba(31,138,76,.25);transform-origin:left center}
+.ab.o{border-color:#17304f;color:#17304f;box-shadow:none}
+#bottom{position:absolute;left:40px;width:766px;bottom:22px}
+#prog{height:10px;background:#d6deea;border-radius:6px;overflow:hidden}#prog i{display:block;height:100%;background:#e2842b}
+#data{position:absolute;left:820px;top:120px}
+.dt{border-collapse:collapse;font-size:30px;background:#fff;box-shadow:0 8px 20px rgba(23,48,79,.15)}.dt th,.dt td{border:2px solid #c9d4e2;padding:6px 26px;text-align:center;white-space:nowrap}.dt th{background:#17304f;color:#fff}
+#calc{position:absolute;left:846px;top:74px;width:400px;height:640px;background:linear-gradient(#2a2f36,#15181c);border-radius:30px 30px 46px 46px;box-shadow:0 18px 40px rgba(23,48,79,.45),inset 0 2px 0 #444}#brand{position:absolute;left:0;right:0;top:8px;text-align:center;color:#c9cfd6;font:700 12px Arial;letter-spacing:.12em}#scrbox{position:absolute;left:24px;top:28px;width:352px;height:250px;background:#0b0d10;border-radius:10px;padding:8px}#kp{position:absolute;left:18px;top:292px;width:364px;height:336px}.k{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 13px Arial;color:#fff}.k b{display:flex;align-items:center;justify-content:center;width:100%;height:24px;border-radius:9px;background:#3a4047;color:#fff;font:700 13px Arial;box-shadow:0 3px 0 #0c0e10;letter-spacing:.01em}.k.w b{background:#e9ecef;color:#111;box-shadow:0 3px 0 #8c949c}.k.bl b{background:#4aa3df}.k.gr b{background:#5fbf4b}.k.en b{background:#e9ecef;color:#111;box-shadow:0 3px 0 #8c949c}.k.top b{height:18px;border-radius:5px;background:#5b6470;font-size:11px}.k i{font-style:normal;font-size:9px;color:#8fd0ff;height:11px;line-height:11px;white-space:nowrap}.k.prs b{background:#e2842b!important;color:#fff!important;box-shadow:0 0 0 4px #ffd84d,0 0 18px 6px #e2842b99}.ap{position:absolute;width:30px;height:30px;border-radius:50%;background:#3a4047;color:#fff;display:flex;align-items:center;justify-content:center;font:900 14px Arial;box-shadow:0 3px 0 #0c0e10}.ap.prs{background:#e2842b;box-shadow:0 0 0 4px #ffd84d,0 0 18px 6px #e2842b99}#ptr{position:absolute;width:62px;height:62px;pointer-events:none;z-index:5;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#lcd{width:100%;height:100%;background:#fbfcf7;border-radius:6px;overflow:hidden;font-family:"Courier New",monospace;color:#111;position:relative}
+#lcd .bar{background:#3c4a5a;color:#d8e2ee;font:700 10px "Courier New",monospace;padding:3px 6px}
+#scr{padding:4px 8px;font-size:19px;font-weight:700;line-height:23.5px;white-space:pre}
+.iv{background:#1f3fa8;color:#fff}
+.cur{outline:3px solid #e2842b;outline-offset:1px;border-radius:2px}
+.lt{width:100%;border-collapse:collapse;font-size:18.5px}.lt th{border-bottom:2px solid #333;height:22px}.lt td,.lt th{text-align:center;height:24px;border-right:2px solid #bbb;padding:0}.lt td:last-child,.lt th:last-child{border-right:none}
+.entry{position:absolute;left:0;right:0;bottom:0;border-top:2px solid #333;padding:2px 8px;font-size:19px;font-weight:700;background:#fbfcf7}
+.rd{display:inline-block;margin-left:6px;background:#1f8a4c;color:#fff;border-radius:5px;padding:0 5px;font-family:Arial,sans-serif;font-size:17px}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:8px;background:#ffffffee;border-top:1px solid #ccd6e2;font-size:16px}
+#ui button{font-size:17px;font-weight:800;padding:8px 18px;border-radius:999px;border:2px solid #17304f;background:#fff;color:#17304f;cursor:pointer}
+#ui button.pri{background:#17304f;color:#fff}
+body.film #ui{display:none}
+</style></head><body>
+<div id="stage">
+ <div id="top"><span class="tag">TI-84</span><span class="tt">The regression line and r, step by step</span></div>
+ <div id="left"><div id="stepn"></div><div id="title"></div><div id="say"></div><div id="bigkey"></div><div id="note"></div></div>
+ <div id="ans"></div><div id="data"></div>
+ <div id="calc"><div id="brand">TI-84 Plus CE</div><div id="scrbox"><div id="lcd"><div class="bar">NORMAL FLOAT AUTO REAL RADIAN MP</div><div id="scr"></div><div id="ent"></div></div></div><div id="kp"></div></div>
+ <svg id="ptr" viewBox="0 0 74 74"><path d="M4 29 H42 V15 L70 37 L42 59 V45 H4 Z" fill="#e2842b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+ <div id="bottom"><div id="prog"><i></i></div></div>
+</div>
+<div id="ui"><button id="bk">Back</button><button id="pp" class="pri">Pause</button><button id="nx">Next step</button><button id="rs">Restart</button><span id="tm"></span></div>
+<script>
+// TI-84 Plus CE keypad: [id, label, col, row, class, small text above]
+const KEYS=[['y=','y=',0,0,'top'],['window','window',1,0,'top'],['zoom','zoom',2,0,'top'],['trace','trace',3,0,'top'],['graph','graph',4,0,'top'],
+ ['2nd','2nd',0,1,'bl'],['mode','mode',1,1,'','quit'],['del','del',2,1,'','ins'],
+ ['alpha','alpha',0,2,'gr','A-lock'],['xt','X,T,θ,n',1,2,'','link'],['stat','stat',2,2,'','list'],
+ ['math','math',0,3,'','test'],['apps','apps',1,3,'','angle'],['prgm','prgm',2,3,'','draw'],['vars','vars',3,3,'','distr'],['clear','clear',4,3,''],
+ ['inv','x⁻¹',0,4,'','matrix'],['sin','sin',1,4,'','sin⁻¹'],['cos','cos',2,4,'','cos⁻¹'],['tan','tan',3,4,'','tan⁻¹'],['pow','^',4,4,'','π'],
+ ['sq','x²',0,5,'','√'],[',',',',1,5,'','EE'],['(','(',2,5,'','{'],[')',')',3,5,'','}'],['div','÷',4,5,'','e'],
+ ['log','log',0,6,'','10ˣ'],['7','7',1,6,'w','u'],['8','8',2,6,'w','v'],['9','9',3,6,'w','w'],['mul','×',4,6,'','['],
+ ['ln','ln',0,7,'','eˣ'],['4','4',1,7,'w','L4'],['5','5',2,7,'w','L5'],['6','6',3,7,'w','L6'],['sub','−',4,7,'',']'],
+ ['sto','sto→',0,8,'','rcl'],['1','1',1,8,'w','L1'],['2','2',2,8,'w','L2'],['3','3',3,8,'w','L3'],['add','+',4,8,'','mem'],
+ ['on','on',0,9,'','off'],['0','0',1,9,'w','catalog'],['.','.',2,9,'w','i'],['neg','(−)',3,9,'w','ans'],['enter','enter',4,9,'en','entry']];
+const KMAP={'MODE':'mode','STAT':'stat','ENTER':'enter','CLEAR':'clear','▼':'down','▲':'up','◀':'left','▶':'right'};
+const KW=364/5, RH=[24,34,34,34,34,34,34,34,34,34];
+function rowY(r){let y=0;for(let i=0;i<r;i++)y+=RH[i];return y}
+function buildKP(){let h='';for(const [id,lab,c,r,cls,sm] of KEYS){const top=r===0;h+='<div class="k '+cls+'" id="k_'+id+'" style="left:'+(c*KW+4)+'px;top:'+rowY(r)+'px;width:'+(KW-8)+'px;height:'+(RH[r]-3)+'px">'+(top?'':'<i>'+(sm||'')+'</i>')+'<b>'+lab+'</b></div>'}
+  // arrow pad: right side of rows 1 and 2
+  const cx=3.5*KW, cy=rowY(1)+RH[1]-2;[['up','▲',0,-24],['down','▼',0,24],['left','◀',-30,0],['right','▶',30,0]].forEach(([id,l,dx,dy])=>{h+='<div class="ap" id="k_'+id+'" style="left:'+(cx+dx-15)+'px;top:'+(cy+dy-15)+'px">'+l+'</div>'});
+  document.getElementById('kp').innerHTML=h}
+function keyId(k){return KMAP[k]||k}
+const X=['8','9.5','10','6','7','4'], Y=['120','138','147','88','108','62'];
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const $=id=>document.getElementById(id);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+// ---------- the calculator (a small state machine) ----------
+const MODE_LINES=[['MATHPRINT','CLASSIC'],['NORMAL','SCI','ENG'],['FLOAT','0','1','2','3','4','5'],['RADIAN','DEGREE'],['FUNCTION','PARAMETRIC','POLAR'],['THICK','DOT-THICK','THIN'],['SEQUENTIAL','SIMUL'],['REAL','a+bi','re^θi'],['FULL','HORIZONTAL','GRAPH-TABLE'],['FRACTION TYPE:','n/d','Un/d'],['ANSWERS:','AUTO','DEC','FRAC'],['GO TO 2ND FORMAT:','NO','YES'],['STAT DIAGNOSTICS:','OFF','ON'],['STAT WIZARDS:','ON','OFF'],['SET CLOCK']];
+const DIAG=12;
+const EDIT_ITEMS=['1:Edit...','2:SortA(','3:SortD(','4:ClrList','5:SetUpEditor'];
+const CALC_ITEMS=['1:1-Var Stats','2:2-Var Stats','3:Med-Med','4:LinReg(ax+b)','5:QuadReg','6:CubicReg','7:QuartReg','8:LinReg(a+bx)'];
+const WIZ=['Xlist:L1','Ylist:L2','FreqList:','Store RegEQ:','Calculate'];
+function S0(){return {scr:'home',mrow:0,mcol:0,diag:false,second:false,tab:0,row:0,L:[['5','3','11','2'],['40','22','61','15'],[]],col:0,lr:0,entry:'',clr:false,wr:0}}
+function press(s,k){const sec=s.second;s.second=false;
+ if(k==='2ND'){s.second=true;return}
+ if(k==='MODE'){if(sec){s.scr='home'}else{s.scr='mode';s.mrow=0;s.mcol=0}return}
+ if(k==='STAT'){s.scr='menu';s.tab=0;s.row=0;return}
+ if(s.scr==='mode'){if(k==='▼')s.mrow=Math.min(MODE_LINES.length-1,s.mrow+1),s.mcol=0;if(k==='▶')s.mcol=1;if(k==='ENTER'&&s.mrow===DIAG)s.diag=s.mcol===1;return}
+ if(s.scr==='menu'){if(k==='▶'){s.tab=1;s.row=0}if(k==='▼')s.row++;if(k==='ENTER'){if(s.tab===0){s.scr='list';s.col=0;s.lr=0;s.entry=''}else if(s.row===3){s.scr='wiz';s.wr=0}}return}
+ if(s.scr==='list'){const L=s.L[s.col];
+   if(k==='▲'){if(s.lr>=0)s.lr--;return}
+   if(k==='▼'){s.lr=Math.min(L.length,s.lr+1);return}
+   if(k==='▶'||k==='◀'){s.col=Math.max(0,Math.min(2,s.col+(k==='▶'?1:-1)));s.lr=Math.min(Math.max(s.lr,0),s.L[s.col].length);s.clr=false;s.entry='';return}
+   if(k==='CLEAR'){if(s.lr===-1)s.clr=true;else s.entry='';return}
+   if(k==='ENTER'){if(s.lr===-1&&s.clr){s.L[s.col]=[];s.clr=false;s.lr=0}else if(s.lr>=0&&s.entry){L[s.lr]=s.entry;s.entry='';s.lr++}return}
+   if(/^[0-9.]$/.test(k)){if(s.lr>=0)s.entry+=k;return}return}
+ if(s.scr==='wiz'){if(k==='▼')s.wr=Math.min(4,s.wr+1);if(k==='ENTER'&&s.wr===4)s.scr='res';return}
+}
+function draw(s,t){const pul=(Math.sin(t*9)+1)/2>0.35; // blink for the cursor
+ let h='',ent='';
+ if(s.scr==='home'){h=pul?'▮':' '}
+ else if(s.scr==='mode'){const top=Math.max(0,s.mrow-8);for(let i=top;i<Math.min(MODE_LINES.length,top+9);i++){const ln=MODE_LINES[i];let sel=ln.length===1?-1:(ln[0].endsWith(':')?1:0);if(i===DIAG)sel=s.diag?2:1;const cj=i===DIAG?1+s.mcol:(sel<0?0:sel);
+   let row=ln.map((w,j)=>{let c=j===sel?'iv':'';if(i===s.mrow&&j===cj)c='iv cur';return '<span class="'+c+'">'+E(w)+'</span>'}).join(' ');h+=row+'\n'}}
+ else if(s.scr==='menu'){h='<span class="'+(s.tab===0?'iv':'')+'">EDIT</span> <span class="'+(s.tab===1?'iv':'')+'">CALC</span> TESTS\n';const it=s.tab===0?EDIT_ITEMS:CALC_ITEMS;it.forEach((x,i)=>{h+=(i===s.row?'<span class="iv cur">'+E(x.slice(0,2))+'</span>':E(x.slice(0,2)))+E(x.slice(2))+'\n'})}
+ else if(s.scr==='list'){h='<table class="lt"><tr>'+['L1','L2','L3'].map((n,c)=>'<th><span class="'+(s.col===c&&s.lr===-1?'iv cur':'')+'">'+n+'</span></th>').join('')+'</tr>';
+   for(let r=0;r<6;r++){h+='<tr>'+[0,1,2].map(c=>'<td><span class="'+(s.col===c&&s.lr===r?'iv cur':'')+'">'+(s.L[c][r]||(s.col===c&&s.lr===r?'&nbsp;&nbsp;&nbsp;':''))+'</span></td>').join('')+'</tr>'}h+='</table>';
+   const nm='L'+(s.col+1);ent=s.lr===-1?(s.clr?nm+'=':nm+'={'+s.L[s.col].join(',')+'}'):nm+'('+(s.lr+1)+')='+s.entry+(pul?'▮':'');}
+ else if(s.scr==='wiz'){h='LinReg(ax+b)\n'+WIZ.map((x,i)=>i===s.wr?(i===4?'<span class="iv cur">'+x+'</span>':x.split(':')[0]+':<span class="cur">'+(x.split(':')[1]||'&nbsp;')+'</span>'):x).join('\n')}
+ else if(s.scr==='res'){h=resH(0)}
+ $('scr').innerHTML=h;$('ent').innerHTML=ent?'<div class="entry">'+ent+'</div>':'';}
+let RES=0;function resH(k){const R=(v,r)=>E(v)+(k&&r?'<span class="rd">≈ '+r+'</span>':'');
+ return 'LinReg\ny=ax+b\n'+R('a=14.11239669',k>=1?'14.1':'')+'\n'+R('b=5.833057851',k>=1?'5.8':'')+'\nr²=.9954367253\n'+R('r=.9977157538',k>=2?'0.998':'')}
+// ---------- the lesson: steps made of key presses ----------
+const SAYK={'▼':'▼','▲':'▲','◀':'◀','▶':'▶'};
+function typeActs(vals){const a=[];vals.forEach(v=>{a.push([v.split(''),.42,'Type '+v+'.']);a.push([['ENTER'],.9,'Type '+v+'. Then press ENTER.'])});return a}
+const STEPS=[
+ {title:'Find the regression line and r',say:'Carbohydrates (x) and Calories (y) for 6 foods.\n\nQuestion: what is the regression line y = ax + b, and what is r?',note:'',hold:7,data:1},
+ {title:'Turn on Stat Diagnostics',note:'Do this one time. Without it, r does not show.',acts:[[['MODE'],1.3,'Press MODE.'],[Array(12).fill('▼'),.42,'Press ▼ until you reach STAT DIAGNOSTICS.'],[['▶'],1.1,'Press ▶ to move onto ON.'],[['ENTER'],1.2,'Press ENTER to choose ON.'],[['2ND'],1,'Press 2ND, then MODE. That quits to the home screen.'],[['MODE'],1.2,'Press 2ND, then MODE. That quits to the home screen.']]},
+ {title:'Open the lists',acts:[[['STAT'],1.3,'Press STAT.'],[['ENTER'],1.3,'Press ENTER to choose 1: Edit.']],note:'Old numbers from last time may still be there.'},
+ {title:'Clear the old numbers',acts:[[['▲'],1.2,'Press ▲ to go up onto the name L1.'],[['CLEAR'],1.2,'Press CLEAR.'],[['ENTER'],1.3,'Press ENTER. L1 is empty now.'],[['▶'],1.2,'Press ▶ to move to L2.'],[['▲'],1.2,'Press ▲ onto the name L2.'],[['CLEAR'],1.2,'Press CLEAR.'],[['ENTER'],1.3,'Press ENTER. L2 is empty now.']],note:'Never press DEL on a list name. That deletes the list.'},
+ {title:'Type x in L1',acts:[[['◀'],1.2,'Press ◀ to go back to L1.']].concat(typeActs(X)),note:'x is carbohydrates: 8, 9.5, 10, 6, 7, 4'},
+ {title:'Type y in L2',acts:[[['▶'],1.2,'Press ▶ to move to L2.']].concat(typeActs(Y)),note:'y is Calories: 120, 138, 147, 88, 108, 62'},
+ {title:'Open LinReg(ax+b)',acts:[[['STAT'],1.2,'Press STAT.'],[['▶'],1.2,'Press ▶ to move to CALC.'],[['▼','▼','▼'],.7,'Press ▼ down to 4: LinReg(ax+b).'],[['ENTER'],1.2,'Press ENTER.']],note:'Shortcut: you can also just press 4.'},
+ {title:'Calculate',acts:[[['▼','▼','▼','▼'],.65,'Press ▼ down to Calculate.'],[['ENTER'],1.4,'Press ENTER.']],note:'Xlist is L1 and Ylist is L2. Leave them.'},
+ {title:'Read the screen',say:'a is the slope. b is the y intercept.',note:'r is the correlation coefficient. It is at the bottom.',hold:6,res:0},
+ {title:'Write the regression line',say:'Round a and b to the nearest tenth.',note:'Put them into y = ax + b.',hold:8,res:1,ans:[['y = 14.1x + 5.8',.35,1]]},
+ {title:'Read r',say:'r ≈ 0.998. That is very close to 1.',note:'Close to 1: strong positive. Close to −1: strong negative. Close to 0: weak.',hold:10,res:2,ans:[['y = 14.1x + 5.8',0,0],['r ≈ 0.998: strong positive',.3,1]]},
+ {title:'The steps',say:'1. MODE: Stat Diagnostics ON (one time).\n2. STAT, ENTER: clear L1 and L2, type x and y.\n3. STAT, ▶ CALC, 4: LinReg(ax+b), Calculate.\n4. Round a and b. Write y = ax + b. Read r.',hold:10,res:2}
+];
+// expand into a timeline of key presses
+const INTRO=1.6, OUTRO=1.3;let T0=0;const EV=[];
+STEPS.forEach((st,i)=>{st.t0=T0;let t=T0+INTRO;
+ if(st.acts){st.acts.forEach(a=>{const [keys,dt,say]=a;keys.forEach((k,j)=>{t+=dt;EV.push({t,k,step:i,say,j:j+1,n:keys.length})})});t+=OUTRO}else t=T0+st.hold;
+ st.t1=t;T0=t});
+const TOTAL=T0;
+function stateAt(t){const s=S0();for(const e of EV){if(e.t>t)break;press(s,e.k)}return s}
+function stepAt(t){let i=STEPS.length-1;while(STEPS[i].t0>t)i--;return i}
+const KCLS={'MODE':'','STAT':'','ENTER':'w','CLEAR':'','2ND':'bl'};
+let lastI=-1;
+function R(t){t=Math.max(0,Math.min(TOTAL-0.001,t));const i=stepAt(t),st=STEPS[i],lt=t-st.t0;
+ if(i!==lastI){lastI=i;$('stepn').textContent=i===0?'Watch':'Step '+i+' of '+(STEPS.length-1);$('title').textContent=st.title}
+ // which key press is next or happening now
+ let next=null,prev=null;for(const e of EV){if(e.step!==i)continue;if(e.t<=t)prev=e;else{next=e;break}}
+ const showE=(prev&&t-prev.t<0.35)?prev:(next||prev);
+ let say=st.say||'';if(st.acts&&showE){say=showE.say;}
+ const cnt=(showE&&showE.n>1&&/^[▲▼◀▶]$/.test(showE.k))?'<span class="n">'+(prev&&prev.say===showE.say&&prev.step===i?Math.min(showE.n,(prev===showE?showE.j:showE.j-1)):0)+' of '+showE.n+'</span>':'';
+ $('say').innerHTML=E(say).replace(/\n/g,'<br>')+cnt;
+ $('note').textContent=st.note||'';$('note').style.opacity=ease((lt-0.6)/0.5);
+ // big key cap, pulsing near each press
+ if(st.acts&&showE){const pk=Math.max(0,1-Math.abs(t-showE.t)/0.3);$('bigkey').innerHTML='<span class="lbl">Press</span><span class="cap '+(KCLS[showE.k]!==undefined?KCLS[showE.k]:(/[0-9.]/.test(showE.k)?'w':''))+'" style="transform:scale('+(1+0.12*pk)+');box-shadow:0 '+(7-4*pk)+'px 0 #0c0e10'+(pk>0?',0 0 0 '+(6*pk)+'px #ffd84d':'')+'">'+E(showE.k==='2ND'?'2nd':showE.k.toLowerCase().length>1?showE.k.toLowerCase():showE.k)+'</span>'}else $('bigkey').innerHTML='';
+ // calculator screen
+ const s=stateAt(t);$('calc').style.display=st.data?'none':'block';
+ if(st.res!==undefined){s.scr='res'}
+ draw(s,t);if(st.res!==undefined){$('scr').innerHTML=resH(st.res);$('ent').innerHTML=''}
+ // keys on the calculator: pulse the key and point the arrow at it
+ document.querySelectorAll('#kp .prs').forEach(e=>{e.classList.remove('prs');e.style.transform=''});
+ const ptr=$('ptr');
+ if(st.acts&&showE&&!st.data){const el=$('k_'+keyId(showE.k==='2ND'?'2nd':showE.k.length===1&&/[0-9.]/.test(showE.k)?showE.k:showE.k));
+   if(el){const d=t-showE.t;if(d>-0.28&&d<0.35){el.classList.add('prs');const q=Math.max(0,1-Math.abs(d)/0.3);el.style.transform='scale('+(1+0.18*q)+')'}
+     const kr=el.getBoundingClientRect(),sr=$('stage').getBoundingClientRect(),sc=sr.width/1280,kl=(kr.left-sr.left)/sc,kt=(kr.top-sr.top)/sc,kh=kr.height/sc;
+     const bob=Math.abs(6*Math.sin(t*6));ptr.style.display='block';ptr.style.left=(kl-60-bob)+'px';ptr.style.top=(kt+kh/2-31)+'px'}}
+ else ptr.style.display='none';
+ // green answers
+ $('ans').innerHTML=(st.ans||[]).map(a=>{const q=a[2]?ease((lt-a[1]*(st.t1-st.t0))/0.5):1;return lt>=a[1]*(st.t1-st.t0)||!a[2]?'<span class="ab'+(a[2]?'':' o')+'" style="opacity:'+q+';transform:scale('+(0.6+0.4*q)+')">'+E(a[0])+'</span>':''}).join('');
+ $('data').innerHTML=st.data?'<table class="dt"><tr><th>Carbs (x)</th><th>Calories (y)</th></tr>'+X.map((x,j)=>'<tr style="opacity:'+ease((lt-1-j*.35)/.4)+'"><td>'+x+'</td><td>'+Y[j]+'</td></tr>').join('')+'</table>':'';
+ $('prog').firstChild.style.width=(100*t/TOTAL)+'%';$('tm').textContent=Math.floor(t)+' s of '+Math.round(TOTAL)+' s';
+}
+buildKP();window.R=R;window.TOTAL=TOTAL;
+let T=0,play=true,last=null;
+function fit(){if(document.body.classList.contains('film'))return;const k=Math.min(innerWidth/1280,(innerHeight-58)/720);$('stage').style.transform='scale('+k+')';document.body.style.height=(720*k+58)+'px'}
+function loop(ts){if(last!==null&&play){T+=(ts-last)/1000;if(T>=TOTAL){T=TOTAL-0.001;play=false;$('pp').textContent='Play'}}last=ts;R(T);requestAnimationFrame(loop)}
+if(/film/.test(location.search)){document.body.classList.add('film');R(0)}else{
+ $('pp').onclick=()=>{if(T>=TOTAL-0.01)T=0;play=!play;$('pp').textContent=play?'Pause':'Play'};
+ $('nx').onclick=()=>{const i=stepAt(T);if(i+1<STEPS.length)T=STEPS[i+1].t0};
+ $('bk').onclick=()=>{const i=stepAt(T);T=STEPS[Math.max(0,T-STEPS[i].t0>1.5?i:i-1)].t0};
+ $('rs').onclick=()=>{T=0;play=true;$('pp').textContent='Pause'};
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('nx').click();else if(e.key==='ArrowLeft')$('bk').click();else if(e.key===' '){e.preventDefault();$('pp').click()}});
+ addEventListener('resize',fit);fit();requestAnimationFrame(loop)}
+</script></body></html>

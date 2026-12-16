@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TI-84 Shortcuts: Zoom, Max and Min, Table, Plug In</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef2f7;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#17304f;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+#hd{position:sticky;top:0;z-index:20;background:#17304f;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:50px}
+#hd .tag{background:#ffd84d;color:#17304f;font-weight:900;border-radius:999px;padding:2px 11px;font-size:15px;flex:none}
+#hd .tt{font-weight:800;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mode{display:flex;background:#0e2036;border-radius:999px;padding:3px;flex:none}
+#mode button{border:0;background:none;color:#cfe0f2;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+#mode button.on{background:#ffd84d;color:#17304f}
+#tabs{position:sticky;top:50px;z-index:19;background:#eef2f7;display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#tabs button{flex:none;font-weight:800;font-size:15px;padding:7px 13px;border-radius:999px;border:2px solid #17304f;background:#fff;color:#17304f;cursor:pointer;min-height:38px}
+#tabs button.on{background:#17304f;color:#fff}
+#tabs button .ck{color:#1f8a4c;margin-left:4px}
+#tabs button.on .ck{color:#8fe3ad}
+#main{display:grid;gap:12px;padding:4px 14px 90px;grid-template-columns:1fr;grid-template-areas:"c1" "cw" "c2"}
+#c1{grid-area:c1}#cw{grid-area:cw}#c2{grid-area:c2}
+.card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(23,48,79,.08)}
+#fn{font-size:14px;font-weight:700;color:#5b7088}
+#stepn{font-weight:900;color:#c2571a;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+#title{font-size:clamp(22px,2.6vw,34px);font-weight:900;line-height:1.1;margin:2px 0 8px}
+#say{font-size:clamp(18px,2vw,26px);line-height:1.38;font-weight:600}
+#say b{font-weight:900}
+k{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:32px;padding:0 9px;border-radius:8px;background:#3a4047;color:#fff;font:900 17px Arial;box-shadow:0 3px 0 #0c0e10;vertical-align:2px;margin:1px 2px}
+k.w{background:#e9ecef;color:#111;box-shadow:0 3px 0 #8c949c}k.bl{background:#4aa3df}
+#big{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#big:empty{display:none}
+#big span{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:44px;padding:0 10px;border-radius:10px;background:#3a4047;color:#fff;font:900 19px Arial;box-shadow:0 4px 0 #0c0e10}
+#big span.w{background:#e9ecef;color:#111;box-shadow:0 4px 0 #8c949c}
+#big span em{position:absolute;top:-9px;right:-7px;background:#e2842c;color:#fff;font:900 12px Arial;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-style:normal;border:2px solid #fff}
+#big span.done{opacity:.35}#big span.now{outline:3px solid #e2842c;outline-offset:2px}
+#where{margin-top:10px;font-size:16px;font-weight:700;color:#1f3fa8;background:#eef4ff;border-radius:10px;padding:7px 11px;display:flex;gap:8px;align-items:flex-start}
+#where:empty{display:none}
+#fb{margin-top:10px;font-size:18px;font-weight:800;border-radius:10px;padding:8px 12px}
+#fb:empty{display:none}
+#fb.ok{background:#e7f6ec;color:#1f7a44}#fb.no{background:#fff1e6;color:#a4400b}#fb.go{background:#fff8d6;color:#6b5400}
+#hint{margin-top:10px;font-weight:800;font-size:16px;border:2px solid #1f3fa8;color:#1f3fa8;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px;display:none}
+#ans{margin-top:10px;display:inline-block;border-radius:12px;padding:7px 16px;font-size:clamp(18px,1.9vw,24px);font-weight:900;background:#fff;border:4px solid #1f8a4c;color:#1f8a4c}
+#ans:empty{display:none}
+#note{font-size:17px;font-weight:600;color:#4b6079;line-height:1.4;border-left:5px solid #ffd84d;padding-left:10px}
+#note:empty{display:none}
+details{margin-top:10px;background:#f6f8fb;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}
+details summary{font-weight:900;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px;color:#a4400b;border:2px solid #a4400b;border-radius:999px;padding:4px 14px;list-style:none;background:#fff}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:'▼';font-size:12px}details[open] summary:after{content:'▲'}
+details li{margin:6px 0}
+#c2:has(#note:empty):has(details[hidden]){display:none}
+#cw{display:flex;flex-direction:column;align-items:center}
+#see{font-size:14px;font-weight:800;color:#5b7088;margin-bottom:6px;text-align:center;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+#see button{font-weight:800;font-size:13px;border:2px solid #a4400b;color:#a4400b;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px}
+k.q{background:#fff;color:#1f3fa8;border:2px dashed #1f3fa8;box-shadow:none}
+#mini.ok{color:#1f7a44}#mini.no{color:#c0392b}
+@media (max-width:879px){#tabs{flex-wrap:wrap;overflow:visible}#tabs button{font-size:14px;padding:6px 10px;min-height:36px}}
+#cbox{position:relative;overflow:hidden}
+#calc{transform-origin:0 0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffffffee;backdrop-filter:blur(6px);border-top:1px solid #ccd6e2;display:flex;align-items:center;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+#nav button{font-weight:800;font-size:17px;padding:9px 18px;border-radius:999px;border:2px solid #17304f;background:#fff;color:#17304f;cursor:pointer;min-height:44px}
+#nav button.pri{background:#17304f;color:#fff}#nav button:disabled{opacity:.3;cursor:default}
+#dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+#mini{display:none;flex:1;min-width:0;align-items:center;justify-content:center;font-weight:800;font-size:14px;text-align:center;line-height:1.2}
+#mini>div{max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+#mini k{font-size:15px;height:28px;min-width:32px}
+#mini .sn{font-size:12px;color:#5b7088;display:block}
+@media (max-width:879px){#dots{display:none}#mini{display:flex}#nav button{padding:9px 13px;font-size:16px}#tabs{position:static}#cw{scroll-margin-top:60px}}
+#dots i{width:11px;height:11px;border-radius:50%;background:#cdd7e4;cursor:pointer}#dots i.on{background:#e2842c;transform:scale(1.25)}#dots i.dn{background:#17304f}
+#cheat{display:none}
+#cheat table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}
+#cheat td{border:2px solid #d3dce8;padding:7px 10px;vertical-align:top;line-height:1.35}
+#cheat td:first-child{font-weight:900;width:34%;background:#f1f5fa}
+#cheat .pb{margin-top:10px;font-weight:800;font-size:16px;border:2px solid #17304f;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+@media (min-width:880px){
+ #main{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c1 cw" "c2 cw";align-items:start;padding-bottom:84px}
+ #cw{position:sticky;top:62px}
+ #tabs{position:fixed;top:0;left:200px;right:220px;height:50px;background:transparent;padding:6px 0;flex-wrap:nowrap;overflow-x:auto;z-index:21;align-items:center}
+ #tabs button{background:#24406a;color:#fff;border-color:#4d6a92;min-height:36px;font-size:14px;padding:5px 11px}
+ #tabs button.on{background:#fff;color:#17304f;border-color:#fff}
+ #hd .tt{flex:0 1 130px}
+ #mode{margin-left:auto}
+ #main{padding-top:10px}
+}
+#calc{position:absolute;left:852px;top:66px;width:400px;height:646px;background:linear-gradient(#2a2f36,#15181c);border-radius:30px 30px 46px 46px;box-shadow:0 18px 40px rgba(23,48,79,.45),inset 0 2px 0 #444}#brand{position:absolute;left:0;right:0;top:8px;text-align:center;color:#c9cfd6;font:700 12px Arial;letter-spacing:.12em}#scrbox{position:absolute;left:24px;top:28px;width:352px;height:250px;background:#0b0d10;border-radius:10px;padding:8px}#kp{position:absolute;left:18px;top:290px;width:364px;height:346px}.k{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 13px Arial;color:#fff}.k b{display:flex;align-items:center;justify-content:center;width:100%;height:24px;border-radius:9px;background:#3a4047;color:#fff;font:700 13px Arial;box-shadow:0 3px 0 #0c0e10;letter-spacing:.01em}.k.w b{background:#e9ecef;color:#111;box-shadow:0 3px 0 #8c949c}.k.bl b{background:#4aa3df}.k.gr b{background:#5fbf4b}.k.en b{background:#e9ecef;color:#111;box-shadow:0 3px 0 #8c949c}.k.top b{height:18px;border-radius:5px;background:#5b6470;font-size:11px}.k i{font-style:normal;font-size:9px;color:#8fd0ff;height:11px;line-height:11px;white-space:nowrap}.k.prs b{background:#e2842b!important;color:#fff!important;box-shadow:0 0 0 4px #ffd84d,0 0 18px 6px #e2842b99}.ap{position:absolute;width:30px;height:30px;border-radius:50%;background:#3a4047;color:#fff;display:flex;align-items:center;justify-content:center;font:900 14px Arial;box-shadow:0 3px 0 #0c0e10}.ap.prs{background:#e2842b;box-shadow:0 0 0 4px #ffd84d,0 0 18px 6px #e2842b99}#ptr{position:absolute;width:62px;height:62px;pointer-events:none;z-index:5;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.k i{font-size:11px!important;color:#a8dcff!important;height:12px!important;line-height:12px!important}
+.k.prs i{color:#ffd84d!important}
+#calc{position:absolute!important;left:0!important;top:0!important}
+#lcd{width:100%;height:100%;background:#fbfcf7;border-radius:6px;overflow:hidden;font-family:"Courier New",monospace;color:#111;position:relative}
+#lcd .bar{background:#3c4a5a;color:#d8e2ee;font:700 10px "Courier New",monospace;padding:3px 6px;height:16px}
+#scr{position:absolute;left:0;right:0;top:16px;bottom:0;font-size:19px;font-weight:700;line-height:23px;white-space:pre}
+#scr .ln{padding:0 8px;height:23px;display:flex;justify-content:space-between}
+.iv{background:#1f3fa8;color:#fff}
+.cur{display:inline-block;width:11px;height:19px;background:#111;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+.cur.s2{background:#4aa3df}
+@keyframes bl{50%{opacity:0}}
+.mt{display:flex;gap:14px;padding:0 8px}.mt span{padding:0 3px}
+.lt{width:100%;border-collapse:collapse;font-size:18px}.lt th{border-bottom:2px solid #333;height:24px}.lt td,.lt th{text-align:center;height:22px;border-right:2px solid #bbb;padding:0}.lt td:last-child,.lt th:last-child{border-right:none}
+.entry{position:absolute;left:0;right:0;bottom:0;border-top:2px solid #333;padding:1px 8px;font-size:19px;font-weight:700;background:#fbfcf7;height:25px}
+.ind{position:absolute;right:6px;top:2px;background:#4aa3df;color:#fff;font:900 12px Arial;border-radius:4px;padding:1px 5px}
+.k,.ap{cursor:default}
+body.try .k,body.try .ap{cursor:pointer}
+.k.prs b,.ap.prs{animation:pz 1s ease-in-out infinite}
+@keyframes pz{50%{box-shadow:0 0 0 6px #ffd84d,0 0 24px 10px #e2842ccc}}
+.k .bd{position:absolute;top:-8px;right:-6px;z-index:3;background:#e2842c;color:#fff;font:900 11px Arial;border-radius:999px;min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.k.bad b,.ap.bad{background:#d23b2b!important;animation:sh .35s}
+.k.good b,.ap.good{background:#1f8a4c!important;color:#fff!important}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#ptrw{position:absolute;width:56px;height:56px;pointer-events:none;z-index:6;display:none}
+#ptrw svg{width:56px;height:56px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));animation:bob .8s ease-in-out infinite}
+#ptrw.fl svg{transform:scaleX(-1);animation:bobl .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-8px)}}@keyframes bobl{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateX(-8px)}}
+@media print{#hd,#tabs,#main,#nav{display:none!important}#pc{display:block!important}}
+#pc{display:none;font-family:Arial;padding:16px}#pc table{border-collapse:collapse;width:100%;font-size:14px}#pc td{border:1px solid #999;padding:6px 8px;vertical-align:top}#pc td:first-child{font-weight:700;width:30%}
+</style></head><body>
+<div id="hd"><span class="tag">TI-84</span><span class="tt">Calculator shortcuts</span>
+ <div id="mode"><button data-m="show" class="on">Show me</button><button data-m="try">Try it</button></div></div>
+<div id="tabs"></div>
+<div id="main">
+ <section id="c1" class="card">
+  <div id="fn"></div><div id="stepn"></div><div id="title"></div><div id="say"></div><div id="big"></div>
+  <div id="where"></div><div id="fb"></div><button id="hint">Hint: show me the key</button><div id="ans"></div>
+  <div id="cheat"></div>
+ </section>
+ <section id="cw"><div id="see"><span>Your calculator should look like this.</span><button id="nomatch">Mine looks different</button></div><div id="cbox">
+  <div id="calc"><div id="brand">TI-84 Plus CE</div><div id="scrbox"><div id="lcd"><div class="bar">NORMAL FLOAT AUTO REAL RADIAN MP</div><div id="scr"></div></div></div><div id="kp"></div>
+   <div id="ptrw"><svg viewBox="0 0 74 74"><path d="M4 29 H42 V15 L70 37 L42 59 V45 H4 Z" fill="#e2842c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+ </div></section>
+ <section id="c2" class="card"><div id="note"></div><details id="help"><summary>My screen looks different</summary><ul id="helpl"></ul></details></section>
+</div>
+<div id="nav"><button id="bk">◀ Back</button><div id="dots"></div><div id="mini"></div><button id="nx" class="pri">Next ▶</button></div>
+<div id="pc"></div>
+<script>
+// TI-84 Plus CE keypad: [id, label, col, row, class, small text above]
+const KEYS=[['y=','y=',0,0,'top','stat plot'],['window','window',1,0,'top','tblset'],['zoom','zoom',2,0,'top','format'],['trace','trace',3,0,'top','calc'],['graph','graph',4,0,'top','table'],
+ ['2nd','2nd',0,1,'bl'],['mode','mode',1,1,'','quit'],['del','del',2,1,'','ins'],
+ ['alpha','alpha',0,2,'gr','A-lock'],['xt','X,T,θ,n',1,2,'','link'],['stat','stat',2,2,'','list'],
+ ['math','math',0,3,'','test'],['apps','apps',1,3,'','angle'],['prgm','prgm',2,3,'','draw'],['vars','vars',3,3,'','distr'],['clear','clear',4,3,''],
+ ['inv','x⁻¹',0,4,'','matrix'],['sin','sin',1,4,'','sin⁻¹'],['cos','cos',2,4,'','cos⁻¹'],['tan','tan',3,4,'','tan⁻¹'],['pow','^',4,4,'','π'],
+ ['sq','x²',0,5,'','√'],[',',',',1,5,'','EE'],['(','(',2,5,'','{'],[')',')',3,5,'','}'],['div','÷',4,5,'','e'],
+ ['log','log',0,6,'','10ˣ'],['7','7',1,6,'w','u'],['8','8',2,6,'w','v'],['9','9',3,6,'w','w'],['mul','×',4,6,'','['],
+ ['ln','ln',0,7,'','eˣ'],['4','4',1,7,'w','L4'],['5','5',2,7,'w','L5'],['6','6',3,7,'w','L6'],['sub','−',4,7,'',']'],
+ ['sto','sto→',0,8,'','rcl'],['1','1',1,8,'w','L1'],['2','2',2,8,'w','L2'],['3','3',3,8,'w','L3'],['add','+',4,8,'','mem'],
+ ['on','on',0,9,'','off'],['0','0',1,9,'w','catalog'],['.','.',2,9,'w','i'],['neg','(−)',3,9,'w','ans'],['enter','enter',4,9,'en','entry']];
+const KMAP={'MODE':'mode','STAT':'stat','ENTER':'enter','CLEAR':'clear','▼':'down','▲':'up','◀':'left','▶':'right'};
+const KW=364/5, RH=[32,34,34,34,34,34,34,34,34,34];
+function rowY(r){let y=0;for(let i=0;i<r;i++)y+=RH[i];return y}
+function buildKP(){let h='';for(const [id,lab,c,r,cls,sm] of KEYS){const top=r===0;h+='<div class="k '+cls+'" id="k_'+id+'" style="left:'+(c*KW+4)+'px;top:'+rowY(r)+'px;width:'+(KW-8)+'px;height:'+(RH[r]-3)+'px">'+'<i>'+(sm||'')+'</i>'+'<b>'+lab+'</b></div>'}
+  // arrow pad: right side of rows 1 and 2
+  const cx=3.5*KW, cy=rowY(1)+RH[1]-2;[['up','▲',0,-24],['down','▼',0,24],['left','◀',-30,0],['right','▶',30,0]].forEach(([id,l,dx,dy])=>{h+='<div class="ap" id="k_'+id+'" style="left:'+(cx+dx-15)+'px;top:'+(cy+dy-15)+'px">'+l+'</div>'});
+  document.getElementById('kp').innerHTML=h}
+function keyId(k){return KMAP[k]||k}
+const D={"sk": [{"id": "zoom", "help": ["<b>ERR:SYNTAX</b>: you used the minus key at the front. Press 2 (Goto), delete it, and use the (−) key.", "<b>Blank screen or only lines</b>: the curve is off the screen. Press ZOOM 0.", "<b>Extra dots, or ERR:INVALID DIM</b>: a stat plot is on. Press Y=, press ▲ to Plot1, press ENTER to turn it off.", "<b>A second curve</b>: Y2 has something in it. Go to Y2 and press CLEAR."], "tab": "Zoom 6 or Zoom 0", "fn": "Rocket: h(t) = −16t² + 80t (Do Now)", "steps": [{"key": null, "title": "Get ready", "say": "We will graph the rocket from the Do Now. On the calculator, t is X and h(t) is Y1. Have your own calculator next to you.", "scr": {"t": "home", "lines": []}, "note": "Press Next. Do each step on your real calculator too.", "ans": "", "big": null}, {"key": "y=", "title": "Open the function list", "say": "Press <k>Y=</k>. This is where you type the function.", "scr": {"t": "yeq", "y": ""}, "note": "If Y1 already has something in it, press CLEAR first.", "ans": "", "big": null}, {"key": ["neg", "1", "6"], "title": "Type −16", "say": "Type <b>−16</b>. Use the <k>(−)</k> key for the negative, not the minus key.", "scr": {"t": "yeq", "y": "-16"}, "note": "The (−) key is next to ENTER. The minus key is in the right column.", "ans": "", "big": ["(−)", "1", "6"], "partial": [{"t": "yeq", "y": "-"}, {"t": "yeq", "y": "-1"}]}, {"key": ["xt", "sq"], "title": "Type X²", "say": "Type <b>X²</b>. X is the <k>X,T,θ,n</k> key. Then press <k>x²</k>.", "scr": {"t": "yeq", "y": "-16X²"}, "note": "", "ans": "", "big": ["X,T,θ,n", "x²"], "partial": [{"t": "yeq", "y": "-16X"}]}, {"key": ["add", "8", "0", "xt"], "title": "Type + 80X", "say": "Type <b>+ 80X</b>. Here use the plus key.", "scr": {"t": "yeq", "y": "-16X²+80X"}, "note": "Now Y1 says −16X²+80X.", "ans": "", "big": ["+", "8", "0", "X,T,θ,n"], "partial": [{"t": "yeq", "y": "-16X²+"}, {"t": "yeq", "y": "-16X²+8"}, {"t": "yeq", "y": "-16X²+80"}]}, {"key": "zoom", "title": "Open the ZOOM menu", "say": "Press <k>ZOOM</k>.", "scr": {"t": "menu", "tabs": ["ZOOM", "MEMORY"], "items": ["ZBox", "Zoom In", "Zoom Out", "ZDecimal", "ZSquare", "ZStandard", "ZTrig", "ZInteger", "ZoomStat"], "more": true, "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "6", "title": "ZStandard", "say": "Press <k>6</k> for ZStandard. It shows x and y from −10 to 10.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -10, "y1": 10}}, "note": "Problem: the rocket goes up to 100 feet, so the top of the curve is off the screen. You only see two short lines.", "ans": "", "big": null}, {"key": "zoom", "title": "Try again", "say": "Press <k>ZOOM</k> again.", "scr": {"t": "menu", "tabs": ["ZOOM", "MEMORY"], "items": ["ZBox", "Zoom In", "Zoom Out", "ZDecimal", "ZSquare", "ZStandard", "ZTrig", "ZInteger", "ZoomStat"], "more": true, "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "0", "title": "ZoomFit", "say": "Press <k>0</k> for ZoomFit. You cannot see 0 in the list. It is just below 9, so press 0 anyway.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}}, "note": "ZoomFit stretches the y values to fit. The top of the curve touches the top edge of the screen and the curve looks thin. That is OK.", "ans": "", "big": null}, {"key": null, "title": "The rule", "say": "Try <k>ZOOM</k> <k>6</k> first. If the curve runs off the screen, press <k>ZOOM</k> <k>0</k>.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}}, "note": "", "ans": "ZOOM 6 = standard.  ZOOM 0 = fit the curve.", "big": null}]}, {"id": "max", "help": ["<b>ERR:BOUND</b>: your left number is bigger than your right number. Start again with 2nd TRACE 4.", "<b>The answer is X=1 or X=4</b>: both numbers were on the same side of the top. Pick one number left of the top and one right of it.", "<b>X=2.4999998</b>: that means 2.5. Round it.", "<b>No graph</b>: do tab 1 first so the rocket is graphed."], "tab": "Maximum", "fn": "Rocket: h(t) = −16t² + 80t (Do Now part b)", "steps": [{"key": null, "title": "Start with the graph", "say": "Start with the rocket graph on the screen (ZOOM 0 from the last tab).", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}}, "note": "", "ans": "", "big": null}, {"key": "2nd", "title": "Press 2nd", "say": "Press <k class=\"bl\">2nd</k>. The next key will do the blue word written above it.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "second": true}, "note": "", "ans": "", "big": null}, {"key": "trace", "title": "Open CALC", "say": "Press <k>TRACE</k>. Above TRACE it says calc. The CALC menu opens.", "scr": {"t": "menu", "tabs": ["CALCULATE"], "items": ["value", "zero", "minimum", "maximum", "intersect", "dy/dx", "∫f(x)dx"], "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "4", "title": "Choose maximum", "say": "Press <k>4</k> for maximum. It asks <b>Left Bound?</b>", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 0, "prompt": "Left Bound?"}, "note": "", "ans": "", "big": null}, {"key": "1", "title": "Shortcut: type a number", "say": "Type a number <b>left</b> of the top point, like <k class=\"w\">1</k>. You do not need the arrow keys.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 0, "prompt": "Left Bound?", "typed": "1"}, "note": "The top is between x = 0 and x = 5. Any number on the left side works.", "ans": "", "big": null}, {"key": "enter", "title": "Lock the left side", "say": "Press <k class=\"w\">ENTER</k>. Now it asks <b>Right Bound?</b>", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 1, "prompt": "Right Bound?", "mk": [1]}, "note": "", "ans": "", "big": null}, {"key": "4", "title": "Type the right side", "say": "Type a number <b>right</b> of the top point, like <k class=\"w\">4</k>.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 1, "prompt": "Right Bound?", "typed": "4", "mk": [1]}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Lock the right side", "say": "Press <k class=\"w\">ENTER</k>. Now it asks <b>Guess?</b>", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 4, "prompt": "Guess?", "mk": [1, 4]}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Get the answer", "say": "Press <k class=\"w\">ENTER</k> one more time. The answer shows at the bottom.", "scr": {"t": "graph", "w": {"f": "r", "x0": -10, "x1": 10, "y0": -2400, "y1": 100}, "eq": "-16X²+80X", "cx": 2.5, "res": ["Maximum", "2.4999998", "100"]}, "note": "X=2.4999998 means 2.5. Your last digits may be a little different. Round it.", "ans": "Maximum: (2.5, 100). The rocket is highest, 100 feet, at 2.5 seconds.", "big": null}]}, {"id": "min", "help": ["<b>ERR:BOUND</b>: your left number is bigger than your right number. Start again with 2nd TRACE 3.", "<b>The answer is X=0 or X=4</b>: both numbers were on the same side of the bottom. Pick one left and one right of the lowest point.", "<b>You chose 4 instead of 3</b>: 4 is maximum, 3 is minimum. Start again."], "tab": "Minimum", "fn": "f(x) = x² − 4x (question 5)", "steps": [{"key": null, "title": "Type the function", "say": "In <k>Y=</k>, type <b>X² − 4X</b> in Y1.", "scr": {"t": "yeq", "y": "X²-4X"}, "note": "Here minus is the minus key, because it is between two terms.", "ans": "", "big": null}, {"key": "zoom", "title": "Graph it", "say": "Press <k>ZOOM</k>.", "scr": {"t": "menu", "tabs": ["ZOOM", "MEMORY"], "items": ["ZBox", "Zoom In", "Zoom Out", "ZDecimal", "ZSquare", "ZStandard", "ZTrig", "ZInteger", "ZoomStat"], "more": true, "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "6", "title": "ZStandard", "say": "Press <k>6</k>. This curve fits, so ZStandard is fine.", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}}, "note": "", "ans": "", "big": null}, {"key": "2nd", "title": "Press 2nd", "say": "Press <k class=\"bl\">2nd</k>.", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "second": true}, "note": "", "ans": "", "big": null}, {"key": "trace", "title": "Open CALC", "say": "Press <k>TRACE</k> to open CALC.", "scr": {"t": "menu", "tabs": ["CALCULATE"], "items": ["value", "zero", "minimum", "maximum", "intersect", "dy/dx", "∫f(x)dx"], "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "3", "title": "Choose minimum", "say": "Press <k>3</k> for minimum. It asks <b>Left Bound?</b>", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 0, "prompt": "Left Bound?"}, "note": "", "ans": "", "big": null}, {"key": "0", "title": "Left of the bottom", "say": "Type a number <b>left</b> of the lowest point, like <k class=\"w\">0</k>.", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 0, "prompt": "Left Bound?", "typed": "0"}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Lock it", "say": "Press <k class=\"w\">ENTER</k>. Now it asks <b>Right Bound?</b>", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 0, "prompt": "Right Bound?", "mk": [0]}, "note": "", "ans": "", "big": null}, {"key": "4", "title": "Right of the bottom", "say": "Type a number <b>right</b> of the lowest point, like <k class=\"w\">4</k>.", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 0, "prompt": "Right Bound?", "typed": "4", "mk": [0]}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Lock it", "say": "Press <k class=\"w\">ENTER</k>. Now it asks <b>Guess?</b>", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 4, "prompt": "Guess?", "mk": [0, 4]}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Get the answer", "say": "Press <k class=\"w\">ENTER</k>.", "scr": {"t": "graph", "w": {"f": "m", "x0": -10, "x1": 10, "y0": -10, "y1": 10}, "eq": "X²-4X", "cx": 2, "res": ["Minimum", "2.0000001", "-4"]}, "note": "X=2.0000001 means 2. Your last digits may be a little different.", "ans": "Minimum: (2, −4).", "big": null}]}, {"id": "table", "help": ["<b>The table is already full of numbers</b>: Indpnt is still on Auto. Go back to 2nd WINDOW and choose Ask.", "<b>Nothing happens when you type</b>: move the cursor into the X column with ◀.", "<b>The Y1 column is empty or says ERROR</b>: check Y1 in Y=. The function has to be typed there first."], "tab": "Table with no values", "fn": "Rocket: h(t) = −16t² + 80t", "steps": [{"key": null, "title": "Why", "say": "The normal table only shows 0, 1, 2, 3… To plug in any x you want, like 2.5, set the table to <b>Ask</b>.", "scr": {"t": "home", "lines": []}, "note": "", "ans": "", "big": null}, {"key": "2nd", "title": "Press 2nd", "say": "Press <k class=\"bl\">2nd</k>.", "scr": {"t": "home", "lines": [], "second": true}, "note": "", "ans": "", "big": null}, {"key": "window", "title": "Open TBLSET", "say": "Press <k>WINDOW</k>. Above WINDOW it says tblset.", "scr": {"t": "tblset", "row": 0, "ask": false}, "note": "", "ans": "", "big": null}, {"key": "down", "title": "Move down", "say": "Press <k>▼</k>.", "scr": {"t": "tblset", "row": 1, "ask": false}, "note": "", "ans": "", "big": null}, {"key": "down", "title": "Move down again", "say": "Press <k>▼</k> to get to Indpnt.", "scr": {"t": "tblset", "row": 2, "ask": false}, "note": "", "ans": "", "big": null}, {"key": "right", "title": "Move to Ask", "say": "Press <k>▶</k> so the cursor is on Ask.", "scr": {"t": "tblset", "row": 2, "ask": false, "onask": true}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Choose Ask", "say": "Press <k class=\"w\">ENTER</k>. Ask is now highlighted.", "scr": {"t": "tblset", "row": 2, "ask": true}, "note": "", "ans": "", "big": null}, {"key": "2nd", "title": "Press 2nd", "say": "Press <k class=\"bl\">2nd</k>.", "scr": {"t": "tblset", "row": 2, "ask": true, "second": true}, "note": "", "ans": "", "big": null}, {"key": "graph", "title": "Open TABLE", "say": "Press <k>GRAPH</k>. Above GRAPH it says table. The table is empty. That is what Ask does.", "scr": {"t": "table", "rows": [], "entry": ""}, "note": "", "ans": "", "big": null}, {"key": ["2", ".", "5"], "title": "Type an x value", "say": "Type <b>2.5</b>.", "scr": {"t": "table", "rows": [], "entry": "2.5"}, "note": "", "ans": "", "big": ["2", ".", "5"], "partial": [{"t": "table", "rows": [], "entry": "2"}, {"t": "table", "rows": [], "entry": "2."}]}, {"key": "enter", "title": "Get y", "say": "Press <k class=\"w\">ENTER</k>. Y1 fills in.", "scr": {"t": "table", "rows": [["2.5", "100"]], "entry": ""}, "note": "", "ans": "h(2.5) = 100", "big": null}, {"key": "5", "title": "Another one", "say": "Type <k class=\"w\">5</k>.", "scr": {"t": "table", "rows": [["2.5", "100"]], "entry": "5"}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Get y", "say": "Press <k class=\"w\">ENTER</k>.", "scr": {"t": "table", "rows": [["2.5", "100"], ["5", "0"]], "entry": ""}, "note": "To get the normal table back: 2nd WINDOW, ▼ ▼, ◀ to Auto, ENTER.", "ans": "h(5) = 0, the rocket is back on the ground.", "big": null}]}, {"id": "plug", "help": ["<b>Wrong answer, no error</b>: you typed Y and 1 with ALPHA. That is not Y1. Get Y1 from VARS.", "<b>ERR:UNDEFINED</b>: Y1 is empty. Type the function in Y= first.", "<b>ERR:SYNTAX</b>: check that the 3 is inside ( ).", "<b>You see a graph, not the home screen</b>: press 2nd then MODE (quit)."], "tab": "Plug in a value", "fn": "Rocket: find h(3)", "steps": [{"key": null, "title": "The goal", "say": "Find <b>h(3)</b>, the height at 3 seconds. Y1 already has −16X² + 80X from tab 1.", "scr": {"t": "home", "lines": []}, "note": "Start on the home screen. To get there, press 2nd then MODE (quit).", "ans": "", "big": null}, {"key": "vars", "title": "Open VARS", "say": "Press <k>VARS</k>.", "scr": {"t": "menu", "tabs": ["VARS", "Y-VARS"], "items": ["Window…", "Zoom…", "GDB…", "Picture & Background…", "Statistics…", "Table…", "String…"], "sel": 0, "tab": 0}, "note": "", "ans": "", "big": null}, {"key": "right", "title": "Go to Y-VARS", "say": "Press <k>▶</k> to move to Y-VARS.", "scr": {"t": "menu", "tabs": ["VARS", "Y-VARS"], "items": ["Function…", "Parametric…", "Polar…", "On/Off…"], "sel": 0, "tab": 1}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Choose Function", "say": "Press <k class=\"w\">ENTER</k> for Function.", "scr": {"t": "menu", "tabs": ["FUNCTION"], "items": ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "Y8", "Y9"], "sel": 0}, "note": "", "ans": "", "big": null}, {"key": "enter", "title": "Choose Y1", "say": "Press <k class=\"w\">ENTER</k> for Y1. Y1 is pasted on the home screen.", "scr": {"t": "home", "lines": [], "entry": "Y1"}, "note": "", "ans": "", "big": null}, {"key": ["(", "3", ")"], "title": "Put the x in parentheses", "say": "Type <b>( 3 )</b>.", "scr": {"t": "home", "lines": [], "entry": "Y1(3)"}, "note": "", "ans": "", "big": ["(", "3", ")"], "partial": [{"t": "home", "lines": [], "entry": "Y1("}, {"t": "home", "lines": [], "entry": "Y1(3"}]}, {"key": "enter", "title": "Get the answer", "say": "Press <k class=\"w\">ENTER</k>.", "scr": {"t": "home", "lines": [["Y1(3)", "96"]], "entry": ""}, "note": "Two faster ways are on the All shortcuts tab.", "ans": "h(3) = 96 feet", "big": null}]}], "cheat": [["Graph so you can see it", "ZOOM 6 (ZStandard). If the curve runs off the screen: ZOOM 0 (ZoomFit)."], ["Maximum", "2nd TRACE 4, type a number left of the top, ENTER, type a number right of the top, ENTER, ENTER."], ["Minimum", "2nd TRACE 3, type a number left of the bottom, ENTER, type a number right, ENTER, ENTER."], ["Zeros (x intercepts)", "2nd TRACE 2, left number, ENTER, right number, ENTER, ENTER. Do it once for each zero."], ["Where two graphs cross", "Put one in Y1 and one in Y2. 2nd TRACE 5, ENTER, ENTER. Arrow near the crossing you want, ENTER."], ["Table that plugs in any x", "2nd WINDOW, ▼ ▼ to Indpnt, ▶ to Ask, ENTER. Then 2nd GRAPH, type x, ENTER."], ["Normal table", "If you used Ask: 2nd WINDOW, ▼ ▼, ◀ to Auto, ENTER. Then 2nd GRAPH. To start at a different x, change TblStart."], ["Plug a value into Y1", "VARS ▶ ENTER ENTER, then ( 3 ) ENTER."], ["Faster way to get Y1", "On a TI-84 Plus CE: ALPHA then TRACE (f4), then ENTER."], ["Value on the graph", "2nd TRACE 1, type the x, ENTER."], ["Back to the home screen", "2nd MODE (quit)."]]};
+const $=id=>document.getElementById(id);
+const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+buildKP();
+let si=0,st=0,mode='show',kpos=0,wrong=0,hintOn=false,seen={};
+try{const s=JSON.parse(localStorage.getItem('ti84sc')||'{}');if(s.si!=null){si=s.si;st=s.st||0;mode=s.mode||'show';seen=s.seen||{}}}catch(e){}
+function save(){try{localStorage.setItem('ti84sc',JSON.stringify({si,st,mode,seen}))}catch(e){}}
+const FN={r:x=>-16*x*x+80*x,m:x=>x*x-4*x};
+function graph(g){const W=336,H=218,w=g.w,f=FN[w.f];const X=x=>(x-w.x0)/(w.x1-w.x0)*W,Y=y=>H-(y-w.y0)/(w.y1-w.y0)*H;
+ let p='';for(let i=0;i<=400;i++){const x=w.x0+(w.x1-w.x0)*i/400,y=f(x);const yy=Math.max(-4000,Math.min(4000,Y(y)));p+=(i?'L':'M')+X(x).toFixed(1)+' '+yy.toFixed(1)}
+ let s='<svg width="336" height="218" viewBox="0 0 336 218" style="position:absolute;left:0;top:0">';
+ if(w.y0<0&&w.y1>0)s+='<line x1="0" x2="336" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#333" stroke-width="1.5"/>';
+ if(w.x0<0&&w.x1>0)s+='<line y1="0" y2="218" x1="'+X(0)+'" x2="'+X(0)+'" stroke="#333" stroke-width="1.5"/>';
+ if(w.y1-w.y0<=40)for(let x=Math.ceil(w.x0);x<=w.x1;x++)s+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+(Y(0)-3)+'" y2="'+(Y(0)+3)+'" stroke="#333"/>';
+ s+='<path d="'+p+'" fill="none" stroke="#1f3fa8" stroke-width="2.6"/>';
+ (g.mk||[]).forEach(x=>{s+='<text x="'+(X(x)+(x===g.mk[0]?-8:-2))+'" y="'+(Y(f(x))-8)+'" font-size="16" font-weight="900" fill="#111">'+(x===g.mk[0]?'▸':'◂')+'</text>'});
+ if(g.cx!==undefined){const cx=X(g.cx),cy=Y(f(g.cx));s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="none" stroke="#e2842c" stroke-width="3"/><path d="M'+(cx-7)+' '+cy+'H'+(cx+7)+'M'+cx+' '+(cy-7)+'V'+(cy+7)+'" stroke="#111" stroke-width="2.4"/>'}
+ s+='</svg>';
+ if(g.eq)s+='<div style="position:absolute;left:6px;top:2px;font-size:17px;background:#fbfcf7cc">Y1='+E(g.eq)+'</div>';
+ const fx=v=>{const r=Math.round(v*1e6)/1e6;return String(r)};
+ if(g.res)s+='<div style="position:absolute;left:6px;bottom:28px;font-size:18px">'+g.res[0]+'</div><div style="position:absolute;left:6px;right:6px;bottom:3px;font-size:18px;display:flex;gap:28px"><span style="background:#e7f6ec">X='+g.res[1]+'</span><span style="background:#e7f6ec">Y='+g.res[2]+'</span></div>';
+ else if(g.prompt){s+='<div style="position:absolute;left:6px;bottom:28px;font-size:18px;background:#fbfcf7cc">'+g.prompt+'</div>';
+  s+='<div style="position:absolute;left:6px;bottom:3px;font-size:18px;display:flex;gap:28px">'+(g.typed!==undefined?'<span>X='+g.typed+'<span class="cur"></span></span>':'<span>X='+fx(g.cx)+'</span><span>Y='+fx(f(g.cx))+'</span>')+'</div>'}
+ return s}
+function menu(m){let h='<div style="font-size:18px;line-height:21px"><div class="mt">'+m.tabs.map((t,i)=>'<span class="'+(i===(m.tab||0)?'iv':'')+'">'+t+'</span>').join('')+'</div>';
+ m.items.slice(0,m.more?8:9).forEach((it,i)=>{const n=i+1;h+='<div class="ln" style="height:21px"><span><span class="'+(i===m.sel?'iv':'')+'">'+n+':</span>'+E(it)+'</span></div>'});
+ h+='</div>';if(m.more)h+='<div style="position:absolute;left:8px;bottom:2px;font-size:15px;color:#1f3fa8">↓ more below: 9:ZoomStat, 0:ZoomFit</div>';return h}
+function screen(c){const T=c.t;let h='';
+ if(T==='home'){(c.lines||[]).forEach(l=>{h+='<div class="ln"><span>'+E(l[0])+'</span></div><div class="ln"><span></span><span>'+E(l[1])+'</span></div>'});
+  h+='<div class="ln"><span>'+E(c.entry||'')+'<span class="cur'+(c.second?' s2':'')+'"></span></span></div>'}
+ else if(T==='yeq'){h+='<div class="mt"><span>Plot1</span><span>Plot2</span><span>Plot3</span></div><div class="ln"><span><span class="iv">■\\Y1=</span>'+E(c.y)+'<span class="cur"></span></span></div>';for(let i=2;i<=7;i++)h+='<div class="ln"><span>■\\Y'+i+'=</span></div>'}
+ else if(T==='menu')h=menu(c);
+ else if(T==='graph')h=graph(c);
+ else if(T==='tblset'){const cur='<span class="cur"></span>';h+='<div class="ln"><span>TABLE SETUP</span></div><div class="ln"><span>TblStart=0'+(c.row===0?cur:'')+'</span></div><div class="ln"><span>ΔTbl=1'+(c.row===1?cur:'')+'</span></div>';
+  const a=c.ask,on=c.onask;h+='<div class="ln"><span>Indpnt: <span class="'+(a?'':'iv')+'" style="'+(c.row===2&&!on&&!a?'outline:2px solid #e2842c':'')+'">Auto</span> <span class="'+(a?'iv':'')+'" style="'+(on?'outline:3px solid #e2842c;outline-offset:1px':'')+'">Ask</span></span></div>';
+  h+='<div class="ln"><span>Depend: <span class="iv">Auto</span> Ask</span></div>'}
+ else if(T==='table'){h+='<div style="padding:0 6px"><table class="lt"><tr><th>X</th><th>Y1</th><th></th></tr>';for(let i=0;i<7;i++){const r=c.rows[i];h+='<tr><td>'+(r?E(r[0]):'')+'</td><td>'+(r?E(r[1]):'')+'</td><td></td></tr>'}h+='</table></div><div class="entry">X='+E(c.entry)+'<span class="cur"></span></div>'}
+ if(c.second)h+='<div class="ind">2nd</div>';
+ $('scr').innerHTML=h}
+
+const KI={};KEYS.forEach(k=>KI[k[0]]=k);
+const ORD=['1st','2nd','3rd','4th','5th'];
+const ROWN=['Top row','Row 2','Row 3','Row 4','Row 5','Row 6','Row 7','Row 8','Row 9','Bottom row'];
+const KN={'neg':'(−)','xt':'X,T,θ,n','sq':'x²','add':'+','sub':'−','mul':'×','div':'÷','pow':'^','inv':'x⁻¹','enter':'ENTER','2nd':'2nd','y=':'Y=','up':'▲','down':'▼','left':'◀','right':'▶'};
+function kname(id){if(KN[id])return KN[id];const k=KI[id];return k?k[1].toUpperCase():id}
+function where(id){
+ if(['up','down','left','right'].includes(id))return kname(id)+' is one of the 4 round arrow keys, near the top right.';
+ const k=KI[id];if(!k)return'';const [,lab,c,r,cls]=k;
+ let s=kname(id)+': '+ROWN[r]+', '+ORD[c]+' key from the left';
+ if(id==='2nd')s='2nd: the blue key, row 2, far left';
+ else if(id==='alpha')s='ALPHA: the green key, row 3, far left';
+ else if(id==='enter')s='ENTER: bottom right corner';
+ else if(id==='neg')s='(−): bottom row, next to ENTER. Not the minus key.';
+ else if(cls==='w'&&/^[0-9.]$/.test(id))s=kname(id)+' is with the white number keys, near the bottom';
+ return /[.]$/.test(s)?s:s+'.'}
+function keysOf(k){return k==null?[]:(Array.isArray(k)?k:[k])}
+function placePtr(id){const p=$('ptrw');if(!id){p.style.display='none';return}
+ const e=$('k_'+keyId(id)),kp=$('kp');if(!e){p.style.display='none';return}
+ const fb=e.querySelector('b')||e;const kl=kp.offsetLeft+e.offsetLeft,kt=kp.offsetTop+e.offsetTop+(fb===e?0:fb.offsetTop),kw=e.offsetWidth,kh=fb.offsetHeight;
+ const k=KI[id],left=k?k[2]===0:false;p.style.display='block';
+ if(left){p.className='fl';p.style.left=(kl+kw+2)+'px'}else{p.className='';p.style.left=(kl-56)+'px'}
+ p.style.top=(kt+kh/2-28)+'px'}
+function marks(){document.querySelectorAll('.prs,.bad,.good').forEach(e=>e.classList.remove('prs','bad','good'));document.querySelectorAll('.k .bd').forEach(e=>e.remove())}
+function step(){return D.sk[si]&&D.sk[si].steps[st]}
+function showKeys(){const s=step();marks();if(!s){placePtr(null);return}
+ const ks=keysOf(s.key);const vis=mode==='show'||hintOn;
+ if(!ks.length||!vis){placePtr(null);return}
+ if(mode==='show'){const nums={};ks.forEach((k,i)=>{(nums[k]=nums[k]||[]).push(i+1)});
+  Object.keys(nums).forEach(k=>{const e=$('k_'+keyId(k));if(!e)return;e.classList.add('prs');if(ks.length>1){const b=document.createElement('span');b.className='bd';b.textContent=nums[k].join(',');(e.classList.contains('ap')?e:e).appendChild(b)}});placePtr(ks[0])}
+ else{const k=ks[kpos];const e=$('k_'+keyId(k));if(e)e.classList.add('prs');placePtr(k)}}
+function bigChips(s){const ks=keysOf(s.key);const lab=s.big||ks.map(kname);if(!s.big&&ks.length<2)return'';
+ return lab.map((t,i)=>'<span class="'+(/^[0-9.]$/.test(t)?'w':'')+(mode==='try'?(i<kpos?' done':i===kpos?' now':''):'')+'">'+E(mode==='try'&&!hintOn&&i>=kpos&&!/^[0-9.]$/.test(t)?'?':t)+(lab.length>1?'<em>'+(i+1)+'</em>':'')+'</span>').join('')}
+function render(){const cheat=si===D.sk.length;
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.classList.toggle('on',i===si));
+ document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ document.body.classList.toggle('try',mode==='try');
+ $('cheat').style.display=cheat?'block':'none';['fn','stepn','title','say','big','where','fb','ans'].forEach(i=>$(i).style.display=cheat?'none':'');
+ $('nav').style.display=cheat?'none':'flex';$('c2').style.display=cheat?'none':'';$('cw').style.display=cheat?'none':'';
+ if(cheat){$('hint').style.display='none';screen({t:'home',lines:[]});marks();placePtr(null);fit();save();return}
+ const sk=D.sk[si],s=sk.steps[st],ks=keysOf(s.key);
+ $('fn').textContent=sk.fn;$('stepn').textContent='Step '+(st+1)+' of '+sk.steps.length;$('title').textContent=s.title;
+ let say=s.say;if(mode==='try'&&ks.length&&!hintOn)say=say.replace(/<k( class="[^"]*")?>([^<]*)<\/k>/g,(m,c,t)=>/^[0-9.]+$/.test(t)?m:'<k class="q">?</k>');if(mode==='try'&&ks.length)say+=' <span style="color:#1f3fa8">Tap '+(ks.length>1?'the keys in order':'it')+' on the calculator.</span>';
+ $('say').innerHTML=say;$('big').innerHTML=bigChips(s);
+ const wk=ks.length?(mode==='try'?ks[kpos]:ks[0]):null;$('where').innerHTML=wk&&(mode==='show'||hintOn)?'📍 '+E(where(wk)):(wk?'📍 Can\'t find it? Tap Hint.':'');
+ $('hint').style.display=mode==='try'&&ks.length&&!hintOn?'inline-block':'none';
+ const last=st===sk.steps.length-1;
+ $('ans').textContent=s.ans||'';$('note').textContent=s.note||'';
+ const hl=sk.help||[];$('helpl').innerHTML=hl.map(h=>'<li>'+h+'</li>').join('');$('help').hidden=!hl.length;
+ const prev=(st>0)?sk.steps[st-1]:null;
+ screen(mode==='try'&&ks.length&&kpos===0&&prev?prev.scr:s.scr);
+ if(mode==='try'&&ks.length&&kpos>0&&s.partial)screen(s.partial[kpos-1]||s.scr);
+ $('dots').innerHTML=sk.steps.map((_,i)=>'<i class="'+(i===st?'on':i<st?'dn':'')+'" data-i="'+i+'"></i>').join('');
+ $('bk').disabled=st===0;
+ $('nx').textContent=mode==='try'&&ks.length&&kpos<ks.length?'Skip ▶':(last?(si<D.sk.length-1?'Next skill ▶':'All shortcuts ▶'):'Next ▶');
+ if(last){seen[si]=1}
+ const mk=mode==='try'?(ks.length?(hintOn?ks[kpos]:null):null):(ks.length?ks[0]:null);
+ $('mini').innerHTML='<div><span class="sn">Step '+(st+1)+' of '+sk.steps.length+'</span>'+(ks.length?(mode==='try'?(hintOn?'Tap <k>'+E(kname(mk))+'</k>':E(s.title)+': tap the key'):(ks.length>1?'Press keys 1 to '+ks.length+' in order':'Press <k>'+E(kname(mk))+'</k>')):E(s.title))+'</div>';
+ if(s.ans&&(mode==='show'||!ks.length)){$('mini').innerHTML='<div>✓ '+E(s.ans)+'</div>';$('mini').className='ok'}else $('mini').className='';
+ renderTabs();showKeys();fit();save();phoneScroll()}
+function phoneScroll(){if(innerWidth>=880)return;const s=step();if(!s)return;const ks=keysOf(s.key);
+ if((mode==='try'&&ks.length)||ks.length>1){requestAnimationFrame(()=>{const r=$('cbox').getBoundingClientRect(),nav=$('nav').getBoundingClientRect().top;scrollBy({top:r.bottom-(nav-6),behavior:'smooth'})});return}
+ const k=document.querySelector('.prs');
+ requestAnimationFrame(()=>{if(k){const r=k.getBoundingClientRect(),nav=$('nav').getBoundingClientRect().top;if(r.bottom>nav-12||r.top<60)scrollBy({top:r.bottom-(nav-70),behavior:'smooth'})}
+  else if(ks.length===0)scrollTo({top:0,behavior:'smooth'})})}
+function renderTabs(){$('tabs').innerHTML=D.sk.map((s,i)=>'<button data-i="'+i+'" class="'+(i===si?'on':'')+'">'+(i+1)+'. '+E(s.tab)+(seen[i]?'<span class="ck">✓</span>':'')+'</button>').join('')+'<button data-i="'+D.sk.length+'" class="'+(si===D.sk.length?'on':'')+'">All shortcuts</button>'}
+function go(a,b){si=a;st=b;kpos=0;wrong=0;hintOn=false;$('fb').textContent='';$('fb').className='';render()}
+function next(){const sk=D.sk[si];if(!sk)return;if(st<sk.steps.length-1)go(si,st+1);else{go(si+1,0);const b=document.querySelector('#tabs button.on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})}}
+function back(){if(st>0)go(si,st-1)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,0)};
+$('dots').onclick=e=>{if(e.target.dataset.i!==undefined)go(si,+e.target.dataset.i)};
+$('nx').onclick=next;$('bk').onclick=back;
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;go(si,st)};
+$('hint').onclick=()=>{hintOn=true;render()};
+$('mini').onclick=()=>{if(mode==='try'&&!hintOn&&keysOf((step()||{}).key).length){hintOn=true;render()}};
+function say2(cls,txt){$('fb').className=cls;$('fb').textContent=txt;$('mini').className=cls;$('mini').innerHTML='<div>'+E(txt)+'</div>'}
+function tapKey(id){if(mode!=='try')return;const s=step();if(!s)return;const ks=keysOf(s.key);if(!ks.length||kpos>=ks.length)return;
+ const want=keyId(ks[kpos]),e=$('k_'+id);
+ if(id===want){kpos++;wrong=0;
+  if(kpos>=ks.length){screen(s.scr);marks();e.classList.add('good');placePtr(null);$('big').innerHTML=bigChips(s);$('hint').style.display='none';
+   if(s.ans){say2('ok','✓ Yes! '+s.ans);$('ans').textContent=s.ans;$('nx').textContent='Next ▶'}
+   else{say2('ok','✓ Yes! That is right.');setTimeout(()=>{if(step()===s&&kpos>=ks.length){next();say2('ok','✓ Yes! Next step.')}},800)}}
+  else{hintOn=false;render();say2('ok','✓ Good. Now key '+(kpos+1)+' of '+ks.length+'.');const g=$('k_'+id);g.classList.add('good');setTimeout(()=>g.classList.remove('good'),500)}}
+ else{wrong++;marks();showKeys();e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),900);
+  if(wrong>=2){hintOn=true;render();say2('no','Not '+kname(id)+'. Tap the glowing key.')}
+  else say2('no','Not '+kname(id)+'. Try again.')}}
+$('kp').addEventListener('click',e=>{if(mode!=='try')return;let best=null,bd=1e9;document.querySelectorAll('#kp .k,#kp .ap').forEach(k=>{const r=k.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot((e.clientX-cx)/r.width,(e.clientY-cy)/r.height);if(d<bd){bd=d;best=k}});if(best&&bd<0.9)tapKey(best.id.slice(2))});
+$('nomatch').onclick=()=>{const h=$('help');h.open=true;h.scrollIntoView({behavior:'smooth',block:'center'})};
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;if(e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft'){e.preventDefault();back()}});
+const ct='<table>'+D.cheat.map(r=>'<tr><td>'+E(r[0])+'</td><td>'+E(r[1])+'</td></tr>').join('')+'</table>';
+$('cheat').innerHTML='<div style="font-size:24px;font-weight:900;margin-bottom:8px">All the shortcuts</div>'+ct+'<button class="pb" onclick="print()">Print this list</button>';
+$('pc').innerHTML='<h2>TI-84 shortcuts</h2>'+ct;
+function fit(){const c=$('calc'),wide=innerWidth>=880;
+ const hd=$('hd').offsetHeight+(wide?0:$('tabs').offsetHeight),nav=($('nav').style.display==='none'?0:$('nav').offsetHeight);
+ let z;if(wide){const availH=innerHeight-hd-nav-48,availW=Math.min(innerWidth*0.42,480);z=Math.min(availH/646,availW/400)}
+ else{const availW=Math.min(document.documentElement.clientWidth-28,440);z=availW/400}
+ z=Math.max(0.45,Math.min(z,1.1));c.style.transform='scale('+z+')';$('cbox').style.width=400*z+'px';$('cbox').style.height=646*z+'px'}
+addEventListener('resize',()=>{fit();showKeys()});
+render();
+</script></body></html>

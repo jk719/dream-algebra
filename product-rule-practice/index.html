@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Product rule practice</title>
+<meta name="claude:search" content="A game-style practice set for calculus: recall the six trig derivatives, then use the product rule, rewrite quotients as products, and combine the product and chain rules. Two tries per question with a hint after a miss, points and streaks, level splashes and a results screen to send to the tutor. Like a quiz app or flashcard game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a teen's study game
+   IDEA a 4-level practice run: trig derivatives, product rule, rewrite as a product, product + chain
+   PICTURE the problem card with big typeset math, under a level track and live score
+   COLOUR deep navy band, white card, level colours blue/green/amber/coral, green right, red miss
+   TYPE Lexend display + Inter text
+   LAYOUT laptop: track band + score on top, one centred card 760px; phone: same stacked, sticky bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1626);--card:light-dark(#ffffff,#16233a);--ink:light-dark(#14243a,#e8eef8);--mute:light-dark(#5b6b82,#9fb0c8);--line:light-dark(#d8dfea,#2a3a55);--navy:#1f3a5f;--L1:#3fa7d6;--L2:#59cd90;--L3:#fac05e;--L4:#ee6352;--pick:light-dark(#e8f3ff,#1d3556);--ok:#1f9d55;--okbg:light-dark(#e3f7ea,#143522);--no:#d64545;--nobg:light-dark(#fde8e8,#3a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 20px) max(5vw,16px,env(safe-area-inset-right,0px)) 20px max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:700 clamp(25px,5vw,36px)/1.08 Lexend,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:#c9d6e8;margin:2px 0 0;font-size:15px}
+.score{display:flex;gap:8px;align-items:center}
+.pill{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;text-align:center;min-width:76px}
+.pill b{display:block;font:800 22px/1.1 Lexend,sans-serif;font-variant-numeric:tabular-nums}
+.pill span{font-size:12px;color:#c9d6e8}
+.pill.hot{background:#ff8a3d;color:#14243a}.pill.hot span{color:#14243a}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lv{border-radius:10px;padding:8px 10px;color:#14243a;font:600 13px/1.25 Lexend,sans-serif;opacity:.45;position:relative;overflow:hidden}
+.lv.on{opacity:1;outline:3px solid #fff;outline-offset:2px}.lv.done{opacity:.92}
+.lv .bar{position:absolute;left:0;bottom:0;height:4px;background:#14243a;opacity:.4;transition:width .4s}
+.lv b{display:block;font-size:11px;font-weight:500}
+main{padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) 120px max(5vw,16px,env(safe-area-inset-left,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);position:relative}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font:600 13px Lexend,sans-serif;color:#14243a;margin-bottom:10px}
+.qn{font:700 22px Lexend,sans-serif;margin:0 0 4px}
+.prompt{color:var(--mute);margin:0 0 14px}
+.prob{font-size:clamp(20px,4.6vw,27px);text-align:center;padding:18px 8px;border-radius:12px;background:light-dark(#f4f7fc,#0f1b2e);overflow-x:auto;margin-bottom:18px}
+h3{font:600 15px Lexend,sans-serif;margin:18px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer;overflow-x:auto}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--pick);box-shadow:inset 0 0 0 1px var(--navy)}
+:root[data-theme=dark] .opt[aria-pressed=true]{border-color:#7fb2ff;box-shadow:inset 0 0 0 1px #7fb2ff}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--nobg);box-shadow:inset 0 0 0 1px var(--no)}
+.let{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px Lexend,sans-serif;background:var(--line)}
+.opt[aria-pressed=true] .let{background:var(--navy);color:#fff}.opt.right .let{background:var(--ok);color:#fff}.opt.wrong .let{background:var(--no);color:#fff}
+.stuck{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:9px 15px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:disabled{cursor:default;opacity:.75}.chip[aria-pressed=true]:disabled{opacity:1}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.result{margin-top:18px;border-radius:12px;padding:14px 16px;font:600 17px Lexend,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.result.ok{background:var(--okbg);color:var(--ok)}.result.no{background:var(--nobg);color:var(--no)}.result.st{background:var(--pick);color:var(--ink)}
+.result small{font:400 14px Inter,sans-serif;color:var(--ink);flex-basis:100%}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));z-index:5}
+.nav .wrap{display:flex;gap:10px;align-items:center}
+.prog{flex:1;font-size:14px;color:var(--mute)}
+.btn{font:600 16px Lexend,sans-serif;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-grid;place-items:center}
+:root[data-theme=dark] .btn{background:#3d6fb3}
+.btn.go{background:var(--ok)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.how{padding-left:20px}.how li{margin-bottom:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin:14px 0}
+.rule{border-radius:12px;padding:10px 12px;background:light-dark(#f4f7fc,#0f1b2e);font-size:14px}
+.rule b{display:block;font:800 20px Lexend,sans-serif}
+.splash{text-align:center;padding-block:36px}
+.splash .big{font:800 clamp(32px,7vw,52px)/1.05 Lexend,sans-serif;letter-spacing:-.02em;margin:8px 0}
+.splash .pts{font:800 clamp(44px,10vw,76px)/1 Lexend,sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.small{font-size:14px;color:var(--mute)}
+.note{min-height:1.4em;font-size:14px;color:var(--mute)}
+.float{position:fixed;font:800 28px Lexend,sans-serif;color:var(--ok);pointer-events:none;z-index:20;text-shadow:0 2px 0 var(--card)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+.prob.sm{font-size:clamp(13.5px,3.5vw,19px)}
+.hint{margin-top:14px;border-radius:12px;padding:12px 16px;background:light-dark(#fff6e0,#3a2f12);color:var(--ink);font-size:15px}
+.hint b{font-family:Lexend,sans-serif}
+.why{margin-top:12px;font-size:15px;line-height:1.5}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin:12px 0}
+.tg div{border-radius:12px;padding:10px 10px;font-size:13.5px;overflow-x:auto;border:1.5px solid var(--line)}
+.tg .y{border-color:var(--ok);background:var(--okbg)}.tg .n{border-color:var(--no);background:var(--nobg)}
+.tg small{display:block;font-size:13px;color:var(--mute)}
+.lvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:6px 0}
+.lvbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;grid-column:1/-1}
+.lvbar i{display:block;height:100%}
+ul.rev{padding-left:20px}ul.rev li{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){
+.card{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.opt.right{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.03)}}
+.opt.wrong{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.float{animation:up 1.1s ease-out forwards}@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.pill.bump{animation:pop .4s}
+.splash .big{animation:zoom .5s cubic-bezier(.2,1.6,.4,1)}@keyframes zoom{from{transform:scale(.6);opacity:0}}
+}
+@media(max-width:600px){.lv{font-size:11px;padding:7px 6px}.lv b{font-size:10px}.btn{padding:12px 16px}.pill{min-width:64px;padding:5px 9px}.pill b{font-size:19px}.opt{font-size:14.5px;padding:10px;gap:9px}}
+</style>
+<header class="top"><div class="wrap">
+<div class="head"><div><h1>Product rule practice</h1><p class="sub">Unit 3: Derivative Rules · about 25 minutes · no calculator</p></div>
+<div class="score"><div class="pill" id="ptsPill"><b id="pts">0</b><span>points</span></div><div class="pill" id="stkPill"><b id="stk">0</b><span>streak</span></div></div></div>
+<div class="track" id="track"></div>
+</div></header>
+<main><div class="wrap" id="app"><div class="card"><p>Loading the practice…</p></div></div></main>
+<nav class="nav"><div class="wrap"><span class="prog" id="prog"></span><button class="btn ghost" id="back" hidden>Back</button><button class="btn" id="next">Start</button></div></nav>
+<canvas id="fx"></canvas>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+{
+const D = {"levels": [{"id": "L1", "t": "Trig you need", "h": "No notes. sin, sec and csc: first plain, then with something inside."}, {"id": "L2", "t": "Fractions into products", "h": "You will not work these all the way out. For each problem: pick the rewrite, pick the derivative of each piece, then pick the setup. No simplifying."}, {"id": "L3", "t": "Trig products", "h": "Same three steps, now with sec, csc and sin, and the chain rule inside them."}, {"id": "L4", "t": "Spot the mistake", "h": "Each one is a worked solution with exactly one wrong line. Find the first line that is wrong."}], "qs": [{"id": 1, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\sin x\\right]", "c": ["\\cos x", "-\\cos x", "-\\sin x", "\\sec^2 x"], "k": 0, "watch": "sin does not pick up a minus sign. Only the \"co\" functions do.", "why": "sin goes to cos. No sign change.", "tag": "trig", "nm": "sin x", "short": "\\sin x", "sm": false}, {"id": 2, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\sec x\\right]", "c": ["\\sec^2 x", "\\sec x\\tan x", "-\\sec x\\tan x", "\\tan^2 x"], "k": 1, "watch": "sec² x is the derivative of tan x. sec keeps itself and brings a tan along.", "why": "sec goes to sec x tan x. No minus sign, because sec is not a \"co\" function.", "tag": "trig", "nm": "sec x", "short": "\\sec x", "sm": false}, {"id": 3, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\csc x\\right]", "c": ["-\\csc x\\cot x", "-\\sec x\\tan x", "-\\csc^2 x", "\\csc x\\cot x"], "k": 0, "watch": "csc follows the same pattern as sec, switched to the \"co\" versions (csc and cot), with a minus sign.", "why": "csc goes to negative csc x cot x.", "tag": "trig", "nm": "csc x", "short": "\\csc x", "sm": false}, {"id": 4, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[2\\sin(x^2+4)\\right]", "c": ["2\\cos(2x)", "-4x\\cos(x^2+4)", "4x\\cos(x^2+4)", "2\\cos(x^2+4)"], "k": 2, "watch": "There is something inside the sin. Keep the inside as it is, then multiply by the derivative of the inside.", "why": "Outside: 2 sin( ) goes to 2 cos( ), with x²+4 still inside. Inside: x²+4 goes to 2x. Multiply: 4x cos(x²+4).", "tag": "trig", "nm": "2sin(x^2+4)", "short": "2\\sin(x^2+4)", "sm": false}, {"id": 5, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\sec(5x)\\right]", "c": ["\\sec(5x)\\tan(5x)", "5\\sec x\\tan x", "5\\sec(5x)\\tan(5x)", "5\\sec^2(5x)"], "k": 2, "watch": "Two things to check: sec goes to sec·tan (not sec²), and the inside 5x has a derivative too.", "why": "sec( ) goes to sec( )tan( ) with 5x kept inside both, then times the inside derivative 5.", "tag": "trig", "nm": "sec(5x)", "short": "\\sec(5x)", "sm": false}, {"id": 6, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\csc(2x)\\right]", "c": ["-2\\csc^2(2x)", "-\\csc(2x)\\cot(2x)", "2\\csc(2x)\\cot(2x)", "-2\\csc(2x)\\cot(2x)"], "k": 3, "watch": "csc brings a minus sign, and the inside 2x brings a 2.", "why": "csc( ) goes to −csc( )cot( ) with 2x kept inside, then times 2.", "tag": "trig", "nm": "csc(2x)", "short": "\\csc(2x)", "sm": false}, {"id": 7, "lv": "L1", "p": "Find the derivative.", "tex": "\\frac{d}{dx}\\left[\\sec^2 x\\right]", "c": ["2\\sec x", "2\\sec^2 x\\tan x", "2\\sec x\\tan x", "\\sec^2 x\\tan^2 x"], "k": 1, "watch": "sec² x means (sec x)². Power rule on the outside first, then multiply by the derivative of sec x.", "why": "(sec x)² goes to 2(sec x) times (sec x)′ = 2 sec x · sec x tan x = 2 sec² x tan x.", "tag": "trig", "nm": "sec^2 x", "short": "\\sec^2 x", "sm": false}, {"id": 8, "lv": "L2", "p": "Step 1 of 3. Do not take a derivative yet. Which product is equal to y?", "tex": "y = \\dfrac{2x+3}{x^2+5}", "c": ["(2x+3)(x^2+5)", "(2x+3)\\left(x^{-2}+5^{-1}\\right)", "(2x+3)^{-1}(x^2+5)", "(2x+3)(x^2+5)^{-1}"], "k": 3, "watch": "The whole bottom moves up as one group with a −1 exponent. The exponent does not go onto each term inside the parentheses.", "why": "Dividing by (x²+5) is the same as multiplying by (x²+5)⁻¹, so y = (2x+3)(x²+5)⁻¹.", "tag": "plan", "nm": "(2x+3)/(x^2+5)", "short": "y = \\dfrac{2x+3}{x^2+5}", "sm": false}, {"id": 9, "lv": "L2", "p": "Step 2 of 3. Pick the derivative of each piece.", "tex": "y = \\underbrace{(2x+3)}_{f}\\;\\underbrace{(x^2+5)^{-1}}_{g}", "c": ["\\begin{array}{l} f' = 2\\\\[3pt] g' = -(x^2+5)^{-2}\\end{array}", "\\begin{array}{l} f' = 2\\\\[3pt] g' = 2x(x^2+5)^{-2}\\end{array}", "\\begin{array}{l} f' = 2\\\\[3pt] g' = (2x)^{-1}\\end{array}", "\\begin{array}{l} f' = 2\\\\[3pt] g' = -2x(x^2+5)^{-2}\\end{array}"], "k": 3, "watch": "g has an inside, x²+5. Power rule on the outside (the −1 comes down and the exponent drops to −2), then multiply by the derivative of the inside.", "why": "g′ = −1·(x²+5)⁻²·(2x) = −2x(x²+5)⁻². And f′ = 2.", "tag": "pieces", "nm": "(2x+3)/(x^2+5)", "short": "y = \\dfrac{2x+3}{x^2+5}", "sm": false}, {"id": 10, "lv": "L2", "p": "Step 3 of 3. Which one is y′, before any simplifying?", "tex": "\\begin{array}{ll} f = 2x+3 & f' = 2\\\\[4pt] g = (x^2+5)^{-1} & g' = -2x(x^2+5)^{-2}\\end{array}", "c": ["\\begin{array}{l}(2x+3)(x^2+5)^{-1}\\\\ \\quad +\\,2\\cdot(-2x)(x^2+5)^{-2}\\end{array}", "\\begin{array}{l}2(x^2+5)^{-1}\\\\ \\quad +\\,(2x+3)(-2x)(x^2+5)^{-2}\\end{array}", "\\begin{array}{l}2(x^2+5)^{-1}\\\\ \\quad -\\,(2x+3)(-2x)(x^2+5)^{-2}\\end{array}", "2\\cdot(-2x)(x^2+5)^{-2}"], "k": 1, "watch": "Product rule: f′·g + f·g′. Two terms, added, and each term has exactly one derivative in it.", "why": "y′ = f′·g + f·g′ = 2(x²+5)⁻¹ + (2x+3)(−2x)(x²+5)⁻². That is the whole calculus part. Simplifying comes after.", "tag": "setup", "nm": "(2x+3)/(x^2+5)", "short": "y = \\dfrac{2x+3}{x^2+5}", "sm": true}, {"id": 11, "lv": "L2", "p": "Step 1 of 3. Do not take a derivative yet. Which product is equal to y?", "tex": "y = \\dfrac{x^2}{\\sqrt[3]{2x+5}}", "c": ["x^2(2x+5)^{-1/3}", "x^2(2x+5)^{-3}", "x^2(2x+5)^{1/3}", "x^{-2}(2x+5)^{1/3}"], "k": 0, "watch": "A cube root is the 1/3 power. Being on the bottom makes that exponent negative.", "why": "The cube root of (2x+5) is (2x+5)^(1/3). On the bottom it becomes (2x+5)^(−1/3).", "tag": "plan", "nm": "x^2 / cuberoot(2x+5)", "short": "y = \\dfrac{x^2}{\\sqrt[3]{2x+5}}", "sm": false}, {"id": 12, "lv": "L2", "p": "Step 2 of 3. Pick the derivative of each piece.", "tex": "y = \\underbrace{x^2}_{f}\\;\\underbrace{(2x+5)^{-1/3}}_{g}", "c": ["\\begin{array}{l} f' = 2x\\\\[3pt] g' = -\\tfrac{2}{3}(2x+5)^{-2/3}\\end{array}", "\\begin{array}{l} f' = 2x\\\\[3pt] g' = -\\tfrac{2}{3}(2x+5)^{-4/3}\\end{array}", "\\begin{array}{l} f' = 2x\\\\[3pt] g' = -\\tfrac{2}{3}(2x+5)^{2/3}\\end{array}", "\\begin{array}{l} f' = 2x\\\\[3pt] g' = -\\tfrac{1}{3}(2x+5)^{-4/3}\\end{array}"], "k": 1, "watch": "New exponent: −1/3 − 1 = −4/3. And the inside, 2x+5, has derivative 2.", "why": "g′ = −⅓(2x+5)^(−4/3) · 2 = −⅔(2x+5)^(−4/3). And f′ = 2x.", "tag": "pieces", "nm": "x^2 / cuberoot(2x+5)", "short": "y = \\dfrac{x^2}{\\sqrt[3]{2x+5}}", "sm": false}, {"id": 13, "lv": "L2", "p": "Step 3 of 3. Which one is y′, before any simplifying?", "tex": "\\begin{array}{ll} f = x^2 & f' = 2x\\\\[4pt] g = (2x+5)^{-1/3} & g' = -\\tfrac{2}{3}(2x+5)^{-4/3}\\end{array}", "c": ["\\begin{array}{l}x^2(2x+5)^{-1/3}\\\\ \\quad +\\,2x\\left(-\\tfrac{2}{3}\\right)(2x+5)^{-4/3}\\end{array}", "\\begin{array}{l}2x(2x+5)^{-1/3}\\\\ \\quad +\\,x^2\\left(-\\tfrac{2}{3}\\right)(2x+5)^{-4/3}\\end{array}", "\\begin{array}{l}2x(2x+5)^{-1/3}\\\\ \\quad +\\,x^2(2x+5)^{-1/3}\\end{array}", "2x\\left(-\\tfrac{2}{3}\\right)(2x+5)^{-4/3}"], "k": 1, "watch": "f′·g + f·g′. In each term, one piece is differentiated and the other is left alone.", "why": "y′ = f′·g + f·g′ = 2x(2x+5)^(−1/3) + x²(−⅔)(2x+5)^(−4/3).", "tag": "setup", "nm": "x^2 / cuberoot(2x+5)", "short": "y = \\dfrac{x^2}{\\sqrt[3]{2x+5}}", "sm": true}, {"id": 14, "lv": "L3", "p": "Step 1 of 3. Do not take a derivative yet. Which product is equal to y?", "tex": "y = \\dfrac{\\sec(3x)}{\\csc(x-1)}", "c": ["\\cos(3x)\\,\\sin(x-1)", "\\sec(3x)\\,\\csc(x-1)", "\\sec(3x)\\,\\cos(x-1)", "\\sec(3x)\\,\\sin(x-1)"], "k": 3, "watch": "Only the bottom changes. csc is 1/sin, so flipping csc gives one of the basic trig functions.", "why": "1/csc(x−1) = sin(x−1), so y = sec(3x)·sin(x−1). Now it is a product with no negative exponents at all.", "tag": "plan", "nm": "sec(3x)/csc(x-1)", "short": "y = \\dfrac{\\sec(3x)}{\\csc(x-1)}", "sm": false}, {"id": 15, "lv": "L3", "p": "Step 2 of 3. Pick the derivative of each piece.", "tex": "y = \\underbrace{\\sec(3x)}_{f}\\;\\underbrace{\\sin(x-1)}_{g}", "c": ["\\begin{array}{l} f' = \\sec(3x)\\tan(3x)\\\\[3pt] g' = \\cos(x-1)\\end{array}", "\\begin{array}{l} f' = 3\\sec(3x)\\tan(3x)\\\\[3pt] g' = \\cos(x-1)\\end{array}", "\\begin{array}{l} f' = 3\\sec^2(3x)\\\\[3pt] g' = \\cos(x-1)\\end{array}", "\\begin{array}{l} f' = 3\\sec(3x)\\tan(3x)\\\\[3pt] g' = -\\cos(x-1)\\end{array}"], "k": 1, "watch": "sec goes to sec·tan, and the inside 3x brings a 3. sin goes to cos with no sign change.", "why": "f′ = sec(3x)tan(3x) · 3. g′ = cos(x−1) · 1.", "tag": "pieces", "nm": "sec(3x)/csc(x-1)", "short": "y = \\dfrac{\\sec(3x)}{\\csc(x-1)}", "sm": false}, {"id": 16, "lv": "L3", "p": "Step 3 of 3. Which one is y′, before any simplifying?", "tex": "\\begin{array}{ll} f = \\sec(3x) & f' = 3\\sec(3x)\\tan(3x)\\\\[4pt] g = \\sin(x-1) & g' = \\cos(x-1)\\end{array}", "c": ["\\begin{array}{l}3\\sec(3x)\\tan(3x)\\cos(x-1)\\\\ \\quad +\\,\\sec(3x)\\sin(x-1)\\end{array}", "\\begin{array}{l}3\\sec(3x)\\tan(3x)\\sin(x-1)\\\\ \\quad +\\,\\sec(3x)\\cos(x-1)\\end{array}", "3\\sec(3x)\\tan(3x)\\cos(x-1)", "\\begin{array}{l}3\\sec(3x)\\tan(3x)\\sin(x-1)\\\\ \\quad -\\,\\sec(3x)\\cos(x-1)\\end{array}"], "k": 1, "watch": "Each term pairs one derivative with one original piece: f′ with g, and f with g′.", "why": "y′ = f′·g + f·g′ = 3 sec(3x) tan(3x) sin(x−1) + sec(3x) cos(x−1).", "tag": "setup", "nm": "sec(3x)/csc(x-1)", "short": "y = \\dfrac{\\sec(3x)}{\\csc(x-1)}", "sm": true}, {"id": 17, "lv": "L3", "p": "Step 1 of 3. This is already a product: f = 3x and g = sec²(sin x). The piece g has three layers. From the outside in, they are:", "tex": "y = 3x\\,\\sec^2(\\sin x)", "c": ["\\sec \\;\\to\\; \\text{square} \\;\\to\\; \\sin", "\\text{square} \\;\\to\\; \\sin \\;\\to\\; \\sec", "\\text{square} \\;\\to\\; \\sec \\;\\to\\; \\sin", "\\sin \\;\\to\\; \\sec \\;\\to\\; \\text{square}"], "k": 2, "watch": "sec²(sin x) means [sec(sin x)]². If you plugged in a number, what is the very last thing you would do?", "why": "sec²(sin x) = [sec(sin x)]². The last operation is squaring, so the square is the outside layer. Then sec, then sin x in the middle. Three layers means three factors in the chain rule.", "tag": "plan", "nm": "3x sec^2(sin x)", "short": "y = 3x\\,\\sec^2(\\sin x)", "sm": false}, {"id": 18, "lv": "L3", "p": "Step 2 of 3. f′ = 3. Which one is g′?", "tex": "y = \\underbrace{3x}_{f}\\;\\underbrace{[\\sec(\\sin x)]^2}_{g}", "c": ["\\begin{array}{l}2\\sec(\\sin x)\\\\ \\quad \\cdot\\,\\sec(\\sin x)\\tan(\\sin x)\\end{array}", "\\begin{array}{l}2\\sec(\\sin x)\\\\ \\quad \\cdot\\,\\cos x\\end{array}", "\\begin{array}{l}2\\sec(\\sin x)\\\\ \\quad \\cdot\\,\\sec^2(\\sin x)\\\\ \\quad \\cdot\\,\\cos x\\end{array}", "\\begin{array}{l}2\\sec(\\sin x)\\\\ \\quad \\cdot\\,\\sec(\\sin x)\\tan(\\sin x)\\\\ \\quad \\cdot\\,\\cos x\\end{array}"], "k": 3, "watch": "One factor for each layer: the square, then sec, then sin. And check what sec turns into.", "why": "Square: 2·sec(sin x). Then sec: sec(sin x)tan(sin x). Then sin: cos x. Multiply all three: g′ = 2 sec²(sin x) tan(sin x) cos x.", "tag": "pieces", "nm": "3x sec^2(sin x)", "short": "y = 3x\\,\\sec^2(\\sin x)", "sm": false}, {"id": 19, "lv": "L3", "p": "Step 3 of 3. Which one is y′? Here g′ stands for your answer from Step 2.", "tex": "\\begin{array}{ll} f = 3x & f' = 3\\\\[4pt] g = \\sec^2(\\sin x) & g' = \\text{(from Step 2)}\\end{array}", "c": ["3x\\,\\sec^2(\\sin x) + 3\\cdot g'", "3\\sec^2(\\sin x) + 3x\\cdot g'", "3\\cdot g'", "3\\sec^2(\\sin x) - 3x\\cdot g'"], "k": 1, "watch": "f′·g + f·g′, with f = 3x and f′ = 3.", "why": "y′ = f′·g + f·g′ = 3 sec²(sin x) + 3x · 2 sec²(sin x) tan(sin x) cos x.", "tag": "setup", "nm": "3x sec^2(sin x)", "short": "y = 3x\\,\\sec^2(\\sin x)", "sm": true}, {"id": 20, "lv": "L4", "p": "This worked solution has exactly one wrong line. Which is the first line with a mistake?", "tex": "\\begin{array}{rl} \\text{Problem:} & y = \\dfrac{(x^2+3x)^4}{2x-1}\\\\[10pt] \\text{Line 1:} & y = \\underbrace{(2x-1)^{-1}}_{f}\\,\\underbrace{(x^2+3x)^4}_{g}\\\\[6pt] \\text{Line 2:} & f' = -2(2x-1)^{-2}\\\\[6pt] \\text{Line 3:} & g' = 4(x^2+3x)^3\\\\[6pt] \\text{Line 4:} & y' = f'\\cdot g + f\\cdot g'\\end{array}", "c": ["\\text{Line 1: the rewrite}", "\\text{Line 2: } f'", "\\text{Line 3: } g'", "\\text{Line 4: the product rule}"], "k": 2, "watch": "Both pieces have an inside. Check that each one was multiplied by the derivative of its inside.", "why": "Line 3 is missing the derivative of the inside: g′ = 4(x²+3x)³(2x+3). Line 2 did it correctly, the 2 from the inside of (2x−1) is there.", "tag": "mistake", "nm": "(x^2+3x)^4/(2x-1)", "short": "y = \\dfrac{(x^2+3x)^4}{2x-1}", "sm": true}, {"id": 21, "lv": "L4", "p": "This worked solution has exactly one wrong line. Which is the first line with a mistake?", "tex": "\\begin{array}{rl} \\text{Problem:} & y = \\sqrt{2x+1}\\,\\sin(x^2+4)\\\\[10pt] \\text{Line 1:} & y = \\underbrace{(2x+1)^{1/2}}_{f}\\,\\underbrace{\\sin(x^2+4)}_{g}\\\\[6pt] \\text{Line 2:} & f' = (2x+1)^{-1/2}\\\\[6pt] \\text{Line 3:} & g' = 2x\\cos(x^2+4)\\\\[6pt] \\text{Line 4:} & y' = f'\\cdot g'\\end{array}", "c": ["\\text{Line 1: the rewrite}", "\\text{Line 2: } f'", "\\text{Line 3: } g'", "\\text{Line 4: the product rule}"], "k": 3, "watch": "The derivatives of the two pieces are fine. Look at how they were put together.", "why": "Line 4 just multiplied the two derivatives. The product rule is y′ = f′·g + f·g′. Line 2 is right: ½(2x+1)^(−1/2) times the inside derivative 2 gives (2x+1)^(−1/2).", "tag": "mistake", "nm": "sqrt(2x+1) sin(x^2+4)", "short": "y = \\sqrt{2x+1}\\,\\sin(x^2+4)", "sm": true}, {"id": 22, "lv": "L4", "p": "This worked solution has exactly one wrong line. Which is the first line with a mistake?", "tex": "\\begin{array}{rl} \\text{Problem:} & y = \\dfrac{\\csc(2x)}{x^3}\\\\[10pt] \\text{Line 1:} & y = \\underbrace{\\csc(2x)}_{f}\\,\\underbrace{x^{-3}}_{g}\\\\[6pt] \\text{Line 2:} & f' = 2\\csc(2x)\\cot(2x)\\\\[6pt] \\text{Line 3:} & g' = -3x^{-4}\\\\[6pt] \\text{Line 4:} & y' = f'\\cdot g + f\\cdot g'\\end{array}", "c": ["\\text{Line 1: the rewrite}", "\\text{Line 2: } f'", "\\text{Line 3: } g'", "\\text{Line 4: the product rule}"], "k": 1, "watch": "Check the trig derivative carefully, including its sign.", "why": "Line 2 dropped the minus sign. The derivative of csc is −csc·cot, so f′ = −2 csc(2x) cot(2x). Line 3 is right: −3 comes down and the exponent drops to −4.", "tag": "mistake", "nm": "csc(2x)/x^3", "short": "y = \\dfrac{\\csc(2x)}{x^3}", "sm": true}, {"id": 23, "lv": "L4", "p": "This worked solution has exactly one wrong line. Which is the first line with a mistake?", "tex": "\\begin{array}{rl} \\text{Problem:} & y = \\dfrac{\\sec(2x)}{\\csc(x+3)}\\\\[10pt] \\text{Line 1:} & y = \\underbrace{\\sec(2x)}_{f}\\,\\underbrace{\\cos(x+3)}_{g}\\\\[6pt] \\text{Line 2:} & f' = 2\\sec(2x)\\tan(2x)\\\\[6pt] \\text{Line 3:} & g' = -\\sin(x+3)\\\\[6pt] \\text{Line 4:} & y' = f'\\cdot g + f\\cdot g'\\end{array}", "c": ["\\text{Line 1: the rewrite}", "\\text{Line 2: } f'", "\\text{Line 3: } g'", "\\text{Line 4: the product rule}"], "k": 0, "watch": "Start at the top. Is the rewrite really equal to the original?", "why": "Line 1 is wrong: 1/csc(x+3) is sin(x+3), not cos(x+3). Every line after it follows the rules correctly, but it is solving a different problem.", "tag": "mistake", "nm": "sec(2x)/csc(x+3)", "short": "y = \\dfrac{\\sec(2x)}{\\csc(x+3)}", "sm": true}]};
+const TO = 'mathwithjamil@gmail.com';
+const COL = {L1:'var(--L1)',L2:'var(--L2)',L3:'var(--L3)',L4:'var(--L4)'};
+const HEX = ['#3fa7d6','#59cd90','#fac05e','#ee6352','#ff8a3d','#ffffff'];
+const KEY = 'productRulePractice2';
+const N = D.qs.length;
+const fresh = () => ({screen:'intro', i:0, name:'', start:null, end:null, ans:{}, pts:0, streak:0, best:0});
+let S = fresh();
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.ans) S = Object.assign(fresh(), s); } catch (e) {}
+const hot = window.claude?.hot; if (hot?.data?.ans) S = Object.assign(fresh(), hot.data); hot?.snapshot?.(() => S);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const app = $('app'), next = $('next'), back = $('back'), prog = $('prog');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lvOf = q => D.levels.find(l => l.id === q.lv);
+const math = () => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([app]).catch(() => {}); };
+const done = id => !!(S.ans[id] && S.ans[id].done);
+const first = id => S.ans[id]?.tries?.[0] === D.qs.find(q => q.id === id).k;
+
+/* ---------- effects ---------- */
+const fx = $('fx'), cx = fx.getContext('2d'); let parts = [], raf = 0;
+function confetti(n, x, y) {
+  if (reduce) return;
+  fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio;
+  for (let k = 0; k < n; k++) parts.push({x: x ?? innerWidth / 2, y: y ?? innerHeight / 3, vx: (Math.random() - .5) * 12, vy: Math.random() * -11 - 3, r: 4 + Math.random() * 5, c: HEX[k % HEX.length], a: Math.random() * 6, life: 90 + Math.random() * 50});
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  const d = devicePixelRatio; cx.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(p => p.life-- > 0);
+  parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .99; p.a += .2; cx.save(); cx.translate(p.x * d, p.y * d); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r * d, -p.r * d / 2, 2 * p.r * d, p.r * d); cx.restore(); });
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+  if (!raf) cx.clearRect(0, 0, fx.width, fx.height);
+}
+function floatText(txt, el) {
+  const r = el.getBoundingClientRect(), f = document.createElement('div');
+  f.className = 'float'; f.textContent = txt; f.style.left = Math.min(innerWidth - 140, r.right - 120) + 'px'; f.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+function bump(id) { const p = $(id); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+function countUp(el, to) {
+  if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 1200;
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+
+function header() {
+  $('pts').textContent = S.pts; $('stk').textContent = S.streak;
+  $('stkPill').classList.toggle('hot', S.streak >= 3);
+  $('stkPill').querySelector('span').textContent = S.streak >= 3 ? '2x points' : 'streak';
+  const cur = S.screen === 'q' ? D.qs[S.i].lv : (S.screen === 'level' ? S.lvDone : '');
+  $('track').innerHTML = D.levels.map((l, k) => {
+    const qs = D.qs.filter(q => q.lv === l.id), d = qs.filter(q => done(q.id)).length;
+    return `<div class="lv ${l.id === cur ? 'on' : (d === qs.length ? 'done' : '')}" style="background:${COL[l.id]}"><b>Level ${k + 1}</b>${esc(l.t)}<span class="bar" style="width:${100 * d / qs.length}%"></span></div>`;
+  }).join('');
+}
+function render() {
+  document.querySelector('.nav').hidden = S.screen === 'end';
+  header(); save(); next.hidden = false;
+  if (S.screen === 'intro') return intro();
+  if (S.screen === 'level') return levelSplash();
+  if (S.screen === 'end') return finish();
+  question();
+}
+function intro() {
+  app.innerHTML = `<div class="card"><p class="qn">Before you start</p>
+<p>This is practice, not a test. You will <b>not</b> work every problem all the way out. For most of them you pick the rewrite, then the derivative of each piece, then the setup. No simplifying.</p>
+<p>You get <b>two tries</b> on every question, and a hint if the first one misses.</p>
+<div class="rules"><div class="rule"><b>+100</b>right on the first try</div><div class="rule"><b>+50</b>right on the second try</div><div class="rule"><b>2x</b>3 first tries in a row doubles your points</div></div>
+<ol class="how"><li>Read each choice carefully. The wrong ones are the mistakes people really make.</li><li>Tap how sure you are, then tap <b>Check</b>.</li><li>Read the explanation after each one, even when you get it right.</li><li>At the end, tap <b>Email my results</b> so we can go over them.</li></ol>
+<h3>Your name</h3><input type="text" id="nm" autocomplete="name" placeholder="First and last name" value="${esc(S.name)}"></div>`;
+  $('nm').oninput = e => { S.name = e.target.value; upIntro(); save(); };
+  back.hidden = true; upIntro();
+}
+function upIntro() { next.textContent = 'Start'; next.className = 'btn go'; next.disabled = !S.name.trim(); prog.textContent = S.name.trim() ? `${N} questions, 4 levels` : 'Type your name to start'; }
+function question() {
+  const q = D.qs[S.i], l = lvOf(q), a = S.ans[q.id] || (S.ans[q.id] = {tries: []}), k = D.levels.indexOf(l) + 1;
+  if (!a.t0) a.t0 = Date.now();
+  const firstOfLevel = D.qs.findIndex(x => x.lv === q.lv) === S.i;
+  app.innerHTML = `<div class="card">
+<span class="tag" style="background:${COL[q.lv]}">Level ${k} · ${esc(l.t)}</span>
+${firstOfLevel ? `<p class="small" style="margin:0 0 12px">${esc(l.h)}</p>` : ''}
+<p class="qn">Question ${q.id}</p><p class="prompt">${esc(q.p)}</p>
+<div class="prob${q.sm ? ' sm' : ''}">\\(\\displaystyle ${q.tex}\\)</div>
+<h3>Your answer</h3><div class="opts">${q.c.map((c, j) => {
+    const tried = a.tries.includes(j), cls = (a.done && j === q.k) ? 'right' : (tried && j !== q.k ? 'wrong' : '');
+    return `<button class="opt ${cls}" data-c="${j}" aria-pressed="${a.pick === j && !a.done && !tried}" ${a.done || tried ? 'disabled' : ''}><span class="let">${'ABCD'[j]}</span><span>\\(\\displaystyle ${c}\\)</span></button>`;
+  }).join('')}</div>
+${a.done ? '' : `<h3>How sure are you?</h3><div class="chips">${['Sure', 'Not sure', 'Guessing'].map(s => `<button class="chip" data-s="${s}" aria-pressed="${a.cur === s}">${s}</button>`).join('')}</div>`}
+<div id="res">${resHTML(q, a)}</div></div>`;
+  if (!a.done) {
+    app.querySelectorAll('[data-c]:not(:disabled)').forEach(b => b.onclick = () => { a.pick = +b.dataset.c; app.querySelectorAll('[data-c]:not(:disabled)').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); });
+    app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { a.cur = b.dataset.s; app.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); });
+  }
+  back.hidden = S.i === 0; upd(); math(); window.scrollTo(0, 0);
+}
+function resHTML(q, a) {
+  if (!a.tries.length) return '';
+  if (!a.done) return `<div class="hint"><b>Not quite. Try again.</b><br>${esc(q.watch)}</div>`;
+  const ok = a.tries[a.tries.length - 1] === q.k;
+  const head = ok ? `<div class="result ok">${a.tries.length === 1 ? 'Correct!' : 'Got it on the second try!'} +${a.got}${a.dbl ? ' (2x streak)' : ''}</div>` : `<div class="result no">Not this time<small>The right answer is in green. Read why, then keep going.</small></div>`;
+  return head + `<div class="why"><b>Why:</b> ${esc(q.why)}</div>`;
+}
+function upd() {
+  const q = D.qs[S.i], a = S.ans[q.id];
+  if (a.done) {
+    const last = D.qs.filter(x => x.lv === q.lv).pop().id === q.id;
+    next.textContent = S.i === N - 1 ? 'See my results' : (last ? 'Finish level' : 'Next'); next.className = 'btn'; next.disabled = false;
+    prog.textContent = `Question ${S.i + 1} of ${N}`; return;
+  }
+  next.textContent = 'Check'; next.className = 'btn go';
+  const okPick = a.pick != null && !a.tries.includes(a.pick);
+  next.disabled = !(okPick && a.cur);
+  prog.textContent = !okPick ? 'Pick an answer' : (!a.cur ? 'Tap how sure you are' : `Question ${S.i + 1} of ${N}`);
+  save();
+}
+function check() {
+  const q = D.qs[S.i], a = S.ans[q.id];
+  a.tries.push(a.pick); (a.sure || (a.sure = [])).push(a.cur);
+  const ok = a.pick === q.k;
+  if (ok || a.tries.length >= 2) {
+    a.done = true; a.secs = Math.round((Date.now() - a.t0) / 1000);
+    if (ok && a.tries.length === 1) { S.streak++; a.dbl = S.streak >= 3; a.got = a.dbl ? 200 : 100; }
+    else { S.streak = 0; a.dbl = false; a.got = ok ? 50 : 0; }
+    S.best = Math.max(S.best, S.streak); S.pts += a.got;
+  } else { S.streak = 0; a.pick = null; a.cur = null; }
+  question(); header(); bump('ptsPill');
+  const el = app.querySelector(ok ? '.opt.right' : '.opt.wrong:last-of-type') || app.querySelector('.opt.wrong');
+  if (ok) { bump('stkPill'); floatText(`+${a.got}`, el); const r = el.getBoundingClientRect(); confetti(a.dbl ? 60 : 28, r.left + r.width / 2, r.top); }
+  $('res').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  save();
+}
+function levelStats(lv) { const qs = D.qs.filter(q => q.lv === lv); return {r: qs.filter(q => first(q.id)).length, n: qs.length, p: qs.reduce((s, q) => s + (S.ans[q.id]?.got || 0), 0)}; }
+function levelSplash() {
+  const l = D.levels.find(x => x.id === S.lvDone), k = D.levels.indexOf(l) + 1, st = levelStats(l.id), nl = D.levels[k];
+  app.innerHTML = `<div class="card splash" style="border-top:8px solid ${COL[l.id]}"><p class="small">Level ${k} · ${esc(l.t)}</p>
+<p class="big">Level ${k} complete!</p><p class="pts" id="lp">0</p><p class="small">points this level · ${st.r} of ${st.n} right on the first try</p>
+${nl ? `<p style="margin-top:22px">Next up: <b>Level ${k + 1} · ${esc(nl.t)}</b></p><p class="small">${esc(nl.h)}</p>` : ''}</div>`;
+  countUp($('lp'), st.p); confetti(90);
+  next.textContent = 'Next level'; next.className = 'btn'; next.disabled = false; back.hidden = true; prog.textContent = `${D.qs.filter(q => done(q.id)).length} of ${N} done`;
+}
+const SK = [['trig', 'Trig derivatives', 'var(--L1)'], ['plan', 'Rewriting as a product', 'var(--L2)'], ['pieces', 'Derivatives of the pieces', 'var(--L3)'], ['setup', 'Product rule setup', 'var(--L4)'], ['mistake', 'Spotting the mistake', '#9b7fe0']];
+const STEP = {trig: 'trig', plan: 'rewrite', pieces: 'pieces', setup: 'setup', mistake: 'spot the mistake'};
+const skStats = t => { const qs = D.qs.filter(q => q.tag === t); return {r: qs.filter(q => first(q.id)).length, n: qs.length}; };
+function report() {
+  const right = D.qs.filter(q => first(q.id)).length, mins = S.start && S.end ? Math.max(1, Math.round((S.end - S.start) / 60000)) : '';
+  const sk = SK.map(([t, n]) => { const s = skStats(t); return `${n}: ${s.r}/${s.n} first try`; }).join('\n');
+  const trig = D.qs.filter(q => q.tag === 'trig').map(q => `${q.nm}: ${first(q.id) ? 'knew it' : (S.ans[q.id]?.tries?.length ? 'MISSED first try' : 'not done')}`).join('\n');
+  const lines = D.qs.map(q => { const a = S.ans[q.id] || {}; const head = `Q${q.id} [${STEP[q.tag]}] ${q.nm}`; if (!a.tries?.length) return `${head}: not done`;
+    const t = a.tries.map((c, j) => `${'ABCD'[c]}${c === q.k ? ' right' : ' wrong'} (${a.sure[j]})`).join(', then ');
+    return `${head}: ${t}${a.secs != null ? `, ${a.secs}s` : ''}`; }).join('\n');
+  return {right, mins, txt: `Product rule practice\nName: ${S.name.trim()}\nFirst try: ${right}/${N}   Points: ${S.pts}   Minutes: ${mins}\n\n${sk}\n\nTrig derivatives from memory:\n${trig}\n\n${lines}`};
+}
+function finish() {
+  const {right, mins, txt} = report();
+  const trigCells = D.qs.filter(q => q.tag === 'trig').map(q => `<div class="${first(q.id) ? 'y' : 'n'}">\\(${q.tex}\\)<small>${first(q.id) ? 'Knew it' : 'Review this one'}</small></div>`).join('');
+  const miss = D.qs.filter(q => q.tag !== 'trig' && !first(q.id));
+  app.innerHTML = `<div class="card splash" style="padding-bottom:10px"><p class="big">All done, ${esc(S.name.trim().split(' ')[0])}!</p><p class="pts" id="tp">0</p><p class="small">points · ${right} of ${N} right on the first try${mins ? ` · ${mins} min` : ''} · best streak ${S.best}</p></div>
+<div class="card" style="margin-top:14px"><p class="qn">Trig derivatives from memory</p><div class="tg">${trigCells}</div>
+<p class="qn" style="margin-top:18px">By skill</p>${SK.map(([t, n, c]) => { const s = skStats(t); return `<div class="lvrow"><span>${esc(n)}</span><b>${s.r}/${s.n}</b><span class="lvbar"><i style="width:${100 * s.r / s.n}%;background:${c}"></i></span></div>`; }).join('')}
+${miss.length ? `<p class="qn" style="margin-top:18px">Worth another look</p><ul class="rev">${miss.map(q => `<li>Question ${q.id} (${esc(STEP[q.tag])}): \\(${q.short}\\)<br><span class="small">${esc(q.why)}</span></li>`).join('')}</ul>` : `<p style="margin-top:18px">Every multi-step question right on the first try. Nice work.</p>`}
+<h3>Send your results</h3><p class="small">Tap Email my results. If your email app does not open, tap Copy my results and paste them in a message to ${TO}.</p>
+<div class="row" style="justify-content:flex-start"><a class="btn go" id="mail">Email my results</a><button class="btn ghost" id="copy">Copy my results</button><button class="btn ghost" id="again">Start over</button></div><p class="note" id="cnote"></p></div>`;
+  $('mail').href = `mailto:${TO}?subject=${encodeURIComponent('Product rule practice results: ' + S.name.trim())}&body=${encodeURIComponent(txt)}`;
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(txt); $('cnote').textContent = 'Copied. Paste it into a message.'; } catch (e) { $('cnote').textContent = 'Copy did not work here. Take a screenshot of this page instead.'; } };
+  $('again').onclick = () => { const n = S.name; S = fresh(); S.name = n; render(); };
+  countUp($('tp'), S.pts); confetti(140);
+  math(); window.scrollTo(0, 0);
+}
+next.onclick = () => {
+  if (S.screen === 'intro') { S.screen = 'q'; S.i = 0; if (!S.start) S.start = Date.now(); return render(); }
+  if (S.screen === 'level') { S.screen = 'q'; S.i++; return render(); }
+  const q = D.qs[S.i], a = S.ans[q.id];
+  if (!a.done) return check();
+  const last = D.qs.filter(x => x.lv === q.lv).pop().id === q.id;
+  if (S.i === N - 1) { S.end = Date.now(); S.screen = 'end'; return render(); }
+  if (last) { S.screen = 'level'; S.lvDone = q.lv; return render(); }
+  S.i++; render();
+};
+back.onclick = () => { if (S.screen === 'q' && S.i > 0) { S.i--; render(); } };
+render();
+if (!window.MathJax || !MathJax.typesetPromise) { let t = 0; const iv = setInterval(() => { if ((window.MathJax && MathJax.typesetPromise) || ++t > 40) { clearInterval(iv); math(); } }, 250); }
+}
+</script>
+</body></html>

@@ -406,6 +406,25 @@ button,input,a,summary{touch-action:manipulation}
  #whb .hocap{background:#fff;color:#17304f!important;border-radius:999px;padding:8px 18px;font-size:15px}
 }
 
+/* ===== v2: TI-84 side panel ===== */
+#tip84{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px 6px;border-left:1px solid #dbe4ef;background:#eef3f9;position:relative;z-index:6;min-height:0}
+#tip84[hidden]{display:none}
+#tip84 .tihd{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+#tip84 .tihd b{font-size:16px;color:#17304f}
+#tix84{font-size:15px;padding:5px 14px}
+#tip84 .tibox{position:relative;overflow:hidden;flex:none;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);background:#fff}
+#tif84{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#tip84 .tipw{font:13px/1.3 system-ui,sans-serif;color:#5b7088;text-align:center}
+#tip84 .tipw a{color:#4f7df7;font-weight:700;text-decoration:none}
+#tib84.on{background:#e2842b;border-color:#e2842b;color:#fff}
+body.tio #calc{right:calc(var(--tiw,0px) + 18px)}
+@media(max-width:700px),(max-height:480px){
+ #tip84{position:fixed;inset:0;z-index:70;background:#17304f;border:0;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+ #tip84 .tihd b{color:#fff;font-size:18px}
+ #tix84{min-height:48px;min-width:96px;font-size:17px}
+ #tip84 .tipw{color:#cfe0f5}#tip84 .tipw a{color:#9fc0ff}
+}
+
 /* ===== v2: teacher page on a phone ===== */
 #help{overflow:auto;align-items:flex-start;padding:12px}#help div{margin:auto}
 #fparts{display:none}
@@ -422,8 +441,8 @@ button,input,a,summary{touch-action:manipulation}
 }
 </style></head><body>
 <header><div id="wh" aria-live="polite"></div><button id="cd" hidden aria-live="off" title="Click to stop the timer"></button><span id="timer">0:00</span><button id="cb2" title="Turn the calculator on or off. Shortcut: K">Calculator on</button></header>
-<div id="wrap"><main id="main"><div class="left" id="left"></div><div class="right" id="right"></div></main><canvas id="ink"></canvas></div>
-<footer><button id="bk">Back</button><button id="un">Undo</button><span class="pg" id="pg"></span><span class="sp"></span><div id="ftools"><button id="pn">Pen</button><button class="dot sel" data-c="#d21f3c" style="background:#d21f3c" aria-label="Red pen"></button><button class="dot" data-c="#1456c8" style="background:#1456c8" aria-label="Blue pen"></button><button class="dot" data-c="#111111" style="background:#111" aria-label="Black pen"></button><button id="er">Eraser</button><button id="ui">Undo ink</button><button id="clr">Clear ink</button><button id="rl" hidden>Class list</button><button id="cb">Calculator</button><button id="tm">Timer</button><button id="gdb" aria-pressed="false" title="Guide: animations, pulsing, blur, the arrow and the writing hand. Shortcut: G">Guide: ON</button><button id="hp">Help</button></div><button id="mb" aria-expanded="false" aria-controls="ftools">Menu</button><button class="pri" id="nx">Next</button></footer><div id="mbk"></div>
+<div id="wrap"><main id="main"><div class="left" id="left"></div><div class="right" id="right"></div></main><aside id="tip84" hidden aria-label="TI-84 calculator"><div class="tihd"><b>TI-84</b><button id="tix84">Close</button></div><div class="tibox"><iframe id="tif84" title="TI-84 Plus CE online calculator" width="450" height="900"></iframe></div><div class="tipw">Powered by <a href="https://t84calculator.com" target="_blank" rel="noopener">Free TI-84 Plus CE Online Calculator</a></div></aside><canvas id="ink"></canvas></div>
+<footer><button id="bk">Back</button><button id="un">Undo</button><span class="pg" id="pg"></span><span class="sp"></span><div id="ftools"><button id="pn">Pen</button><button class="dot sel" data-c="#d21f3c" style="background:#d21f3c" aria-label="Red pen"></button><button class="dot" data-c="#1456c8" style="background:#1456c8" aria-label="Blue pen"></button><button class="dot" data-c="#111111" style="background:#111" aria-label="Black pen"></button><button id="er">Eraser</button><button id="ui">Undo ink</button><button id="clr">Clear ink</button><button id="rl" hidden>Class list</button><button id="cb">Calculator</button><button id="tib84" aria-pressed="false" title="Open the TI-84 on the side">TI-84</button><button id="tm">Timer</button><button id="gdb" aria-pressed="false" title="Guide: animations, pulsing, blur, the arrow and the writing hand. Shortcut: G">Guide: ON</button><button id="hp">Help</button></div><button id="mb" aria-expanded="false" aria-controls="ftools">Menu</button><button class="pri" id="nx">Next</button></footer><div id="mbk"></div>
 <div id="whb" hidden onclick="this.hidden=true" role="dialog" aria-label="Your handout"></div>
 <div id="arw" hidden aria-hidden="true"><span>➜</span></div>
 <div id="help"><div><b>Keys</b><br>Right arrow or Space: next step<br>Left arrow: back<br>1 to 9: jump to parts 1 to 9<br>N or Down arrow: finish this question at once<br>R: restart this part<br>P: pen on or off &nbsp; E: eraser &nbsp; C: clear ink<br>U or Ctrl+Z: undo the last thing &nbsp; I: undo ink only<br>G: Guide on or off &nbsp; T: timer &nbsp; K: calculator &nbsp; F: full screen &nbsp; H: help<br><b>Calculator</b>: click the keys, or type numbers on the keyboard while it is open. Drag it by the top bar. ÷ shows as / and × shows as *. For a percent, multiply by 100. MATH, ENTER, ENTER turns the last answer into a fraction. The link at the bottom opens an online TI-84 site in a new tab. While it is open, number keys type into the calculator and do not jump parts.<br><b>Each question</b> shows first with a purple Think first card. Take student answers, then press Next to start the answer steps.<br><b>Countdown</b>: orange Start buttons run a countdown at the top. Click the countdown to stop it.<br><br>The dark box is a picture of the TI-84. One click shows one key. The orange key is the key to press, and the big copy next to it shows what it says. The screen changes after the key is pressed. <b style="color:#c2571a">Orange</b>: look here. <b style="color:#1c4fd8">Blue curve</b>: the graph of the quadratic. The orange dot is the turning point.<br><b>Guide button</b>: ON adds the animations, the pulsing and blur, the orange arrow and the writing hand. OFF shows the same steps as plain text and still pictures. It starts ON everywhere and goes back to ON on each new question. Press G to turn it off for one question.<br><b>The dark bar at the top</b> always shows where we are on the handout. Tap the small page picture to see it big.</div></div>
@@ -898,6 +917,18 @@ addEventListener('resize',()=>{if(!PH())mset(false)});
 {const _cs=csize;csize=function(){if(!PH())return _cs();const el=$('calc');el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.fontSize=Math.max(12,Math.min(21,(innerWidth-20)/17.6,(innerHeight-40)/34.5)).toFixed(1)+'px'};
  const _cp=cplace;cplace=function(x,y){if(PH())return;_cp(x,y)}}
 $('wh').addEventListener('click',e=>{if(PH()&&!e.target.closest('.wt')&&$('wh').querySelector('.wt'))whBig()});
+/* TI-84 side panel */
+function tiFit(){const a=$('tip84');if(a.hidden)return;const ph=PH(),hd=a.querySelector('.tihd').offsetHeight,pw=a.querySelector('.tipw').offsetHeight;
+ const H=(ph?innerHeight:$('wrap').clientHeight)-hd-pw-28,W=ph?innerWidth-20:Math.min(470,innerWidth*0.36);
+ const sc=Math.max(0.3,Math.min(W/450,H/900,1.15)),b=a.querySelector('.tibox');
+ $('tif84').style.transform='scale('+sc.toFixed(3)+')';b.style.width=Math.round(450*sc)+'px';b.style.height=Math.round(900*sc)+'px';
+ document.body.style.setProperty('--tiw',ph?'0px':a.offsetWidth+'px')}
+function tiToggle(o){const a=$('tip84');o=o==null?a.hidden:!!o;mset(false);
+ if(o){const f=$('tif84');if(!f.getAttribute('src'))f.setAttribute('src','https://t84calculator.com/embed.html')}
+ a.hidden=!o;document.body.classList.toggle('tio',o);$('tib84').classList.toggle('on',o);$('tib84').setAttribute('aria-pressed',o?'true':'false');
+ tiFit();if(!PH()){fit();render()}if(typeof TIO!=='undefined'&&o)TIO()}
+$('tib84').onclick=e=>{tiToggle();e.currentTarget.blur()};$('tix84').onclick=()=>tiToggle(false);
+addEventListener('resize',()=>{if(!$('tip84').hidden)tiFit()});
 function pbar(){const s=S[si],n=(s.steps||[]).length;document.querySelector('footer').style.setProperty('--p',Math.min(100,100*(si+(n?st/n:1))/S.length).toFixed(1)+'%')}
 
 {const fp=document.createElement('div');fp.id='fparts';fp.innerHTML=S.map((_,i)=>'<button data-part="'+i+'" aria-label="Go to part '+(i+1)+'">'+(i+1)+'</button>').join('');$('ftools').appendChild(fp);

@@ -377,10 +377,53 @@ body.gd .wr.go{animation:wrin .7s cubic-bezier(.2,1.5,.4,1) forwards}
  .hov{height:auto;width:min(84vw,340px)}
 }
 .rmb{margin-top:10px;font-size:15px;padding:6px 16px;border-color:#e2842b;color:#b05a10;background:#fff7ee}
-.ticx{animation:ticx 1s steps(2,jump-none) infinite}@keyframes ticx{50%{opacity:.15}}.eqc .done{white-space:normal;overflow-wrap:anywhere}.tiw .xyc{min-width:0;flex:0 1 auto}.tiw .tic{flex:none}.tiw .xyc .eqc{max-width:100%;min-width:0;box-sizing:border-box}.tiw .xyc .eqc>div{width:auto;max-width:100%;white-space:normal}.tiw.kpw .xyc .eqc{padding-left:14px;padding-right:14px}</style></head><body>
+.ticx{animation:ticx 1s steps(2,jump-none) infinite}@keyframes ticx{50%{opacity:.15}}.eqc .done{white-space:normal;overflow-wrap:anywhere}.tiw .xyc{min-width:0;flex:0 1 auto}.tiw .tic{flex:none}.tiw .xyc .eqc{max-width:100%;min-width:0;box-sizing:border-box}.tiw .xyc .eqc>div{width:auto;max-width:100%;white-space:normal}.tiw.kpw .xyc .eqc{padding-left:14px;padding-right:14px}
+/* ===== v2: phone footer and menu (shared) ===== */
+#ftools{display:contents}#mb,#mbk{display:none}
+button,input,a,summary{touch-action:manipulation}
+@media(max-width:700px),(max-height:480px){
+ @supports(height:100dvh){html,body{height:100dvh}}
+ header{padding:6px 10px 4px}#cb2{display:none!important}
+ footer{flex-wrap:nowrap;gap:8px;padding:10px 10px max(10px,env(safe-area-inset-bottom));position:relative;z-index:22;justify-content:flex-start}
+ footer::before{content:'';position:absolute;left:0;top:-2px;height:4px;width:var(--p,0%);background:#e2842b;border-radius:0 3px 3px 0;transition:width .3s}
+ footer>button{min-height:50px;font-size:16px;padding:0 13px;white-space:nowrap;flex:none}
+ footer .pg,footer .sp{display:none}
+ #mb{display:inline-block}
+ #nx{flex:1.5 1 0;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis}
+ #wh{flex:1 1 100%;flex-wrap:nowrap!important;overflow:hidden;gap:8px;cursor:pointer}#wh .wp{flex:none}#wh .ws,#wh .wn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ #cd{white-space:nowrap;font-size:18px;min-height:44px;padding:2px 14px}
+ .wr .wl{flex-wrap:wrap}
+ main{overflow-x:hidden}
+ #ftools{display:none;position:absolute;left:0;right:0;bottom:100%;background:#fff;border-top:1px solid #dbe4ef;border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(15,30,50,.28);padding:14px 12px 12px;grid-template-columns:1fr 1fr;gap:8px}
+ #ftools::before{content:'Menu';grid-column:1/-1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5b7088;padding:0 4px 2px}
+ body.mo #ftools{display:grid}
+ #ftools button{min-height:50px;font-size:16px;padding:0 10px;white-space:nowrap}
+ #ftools button.dot{min-height:44px;width:44px;height:44px;padding:0;justify-self:center}
+ body.mo #mbk{display:block;position:fixed;inset:0;z-index:20;background:rgba(15,30,50,.38)}
+ #mb[aria-expanded=true]{background:#17304f;border-color:#17304f;color:#fff}
+ #calc{left:50%!important;top:auto!important;right:auto!important;bottom:6px!important;transform:translateX(-50%);z-index:40;max-height:calc(100% - 12px);overflow-y:auto}
+ #cbar span{display:none}#cx{min-width:42px;min-height:42px}
+ #whb .hocap{background:#fff;color:#17304f!important;border-radius:999px;padding:8px 18px;font-size:15px}
+}
+
+/* ===== v2: teacher page on a phone ===== */
+#help{overflow:auto;align-items:flex-start;padding:12px}#help div{margin:auto}
+#fparts{display:none}
+@media(max-width:700px),(max-height:480px){
+ #help{z-index:90}
+ #help div{font-size:15px;line-height:1.55;padding:16px 18px}
+ #help div::after{content:'Tap anywhere to close';display:block;margin-top:12px;text-align:center;font-weight:800;color:#245f9f}
+ .tmr,button.tmr{min-height:44px}
+ #un,#pn,#er,#ui,#clr,footer .dot{display:none!important}
+ #nx{font-size:16px}
+ #fparts{display:grid;grid-column:1/-1;grid-template-columns:repeat(5,1fr);gap:8px;border-top:1px solid #dbe4ef;padding-top:10px;margin-top:2px}
+ #fparts::before{content:'Go to part';grid-column:1/-1;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5b7088;padding:0 4px}
+ #fparts button{min-height:48px;padding:0}#fparts button.cur{background:#17304f;border-color:#17304f;color:#fff}
+}
+</style></head><body>
 <header><div id="wh" aria-live="polite"></div><button id="cd" hidden aria-live="off" title="Click to stop the timer"></button><span id="timer">0:00</span><button id="cb2" title="Turn the calculator on or off. Shortcut: K">Calculator on</button></header>
 <div id="wrap"><main id="main"><div class="left" id="left"></div><div class="right" id="right"></div></main><canvas id="ink"></canvas></div>
-<footer><button id="bk">Back</button><button id="un">Undo</button><span class="pg" id="pg"></span><span class="sp"></span><button id="pn">Pen</button><button class="dot sel" data-c="#d21f3c" style="background:#d21f3c" aria-label="Red pen"></button><button class="dot" data-c="#1456c8" style="background:#1456c8" aria-label="Blue pen"></button><button class="dot" data-c="#111111" style="background:#111" aria-label="Black pen"></button><button id="er">Eraser</button><button id="ui">Undo ink</button><button id="clr">Clear ink</button><button id="rl" hidden>Class list</button><button id="cb">Calculator</button><button id="tm">Timer</button><button id="gdb" aria-pressed="false" title="Guide: animations, pulsing, blur, the arrow and the writing hand. Shortcut: G">Guide: ON</button><button id="hp">Help</button><button class="pri" id="nx">Next</button></footer>
+<footer><button id="bk">Back</button><button id="un">Undo</button><span class="pg" id="pg"></span><span class="sp"></span><div id="ftools"><button id="pn">Pen</button><button class="dot sel" data-c="#d21f3c" style="background:#d21f3c" aria-label="Red pen"></button><button class="dot" data-c="#1456c8" style="background:#1456c8" aria-label="Blue pen"></button><button class="dot" data-c="#111111" style="background:#111" aria-label="Black pen"></button><button id="er">Eraser</button><button id="ui">Undo ink</button><button id="clr">Clear ink</button><button id="rl" hidden>Class list</button><button id="cb">Calculator</button><button id="tm">Timer</button><button id="gdb" aria-pressed="false" title="Guide: animations, pulsing, blur, the arrow and the writing hand. Shortcut: G">Guide: ON</button><button id="hp">Help</button></div><button id="mb" aria-expanded="false" aria-controls="ftools">Menu</button><button class="pri" id="nx">Next</button></footer><div id="mbk"></div>
 <div id="whb" hidden onclick="this.hidden=true" role="dialog" aria-label="Your handout"></div>
 <div id="arw" hidden aria-hidden="true"><span>➜</span></div>
 <div id="help"><div><b>Keys</b><br>Right arrow or Space: next step<br>Left arrow: back<br>1 to 9: jump to parts 1 to 9<br>N or Down arrow: finish this question at once<br>R: restart this part<br>P: pen on or off &nbsp; E: eraser &nbsp; C: clear ink<br>U or Ctrl+Z: undo the last thing &nbsp; I: undo ink only<br>G: Guide on or off &nbsp; T: timer &nbsp; K: calculator &nbsp; F: full screen &nbsp; H: help<br><b>Calculator</b>: click the keys, or type numbers on the keyboard while it is open. Drag it by the top bar. ÷ shows as / and × shows as *. For a percent, multiply by 100. MATH, ENTER, ENTER turns the last answer into a fraction. The link at the bottom opens an online TI-84 site in a new tab. While it is open, number keys type into the calculator and do not jump parts.<br><b>Each question</b> shows first with a purple Think first card. Take student answers, then press Next to start the answer steps.<br><b>Countdown</b>: orange Start buttons run a countdown at the top. Click the countdown to stop it.<br><br>The dark box is a picture of the TI-84. One click shows one key. The orange key is the key to press, and the big copy next to it shows what it says. The screen changes after the key is pressed. <b style="color:#c2571a">Orange</b>: look here. <b style="color:#1c4fd8">Blue curve</b>: the graph of the quadratic. The orange dot is the turning point.<br><b>Guide button</b>: ON adds the animations, the pulsing and blur, the orange arrow and the writing hand. OFF shows the same steps as plain text and still pictures. It starts ON everywhere and goes back to ON on each new question. Press G to turn it off for one question.<br><b>The dark bar at the top</b> always shows where we are on the handout. Tap the small page picture to see it big.</div></div>
@@ -612,13 +655,14 @@ function draw(from,g0){const s=S[si];if(s.cdpage){$('left').innerHTML=cdPage();c
  if(st>0&&s.steps[st-1].secs&&!s.steps[st-1].crowd)h+='<div class="tmrow">'+tbtn(s.steps[st-1].secs,'')+'</div>';
  h+=crowdBox(s,g0);
  $('left').innerHTML=h}
+function OVF(m){return !matchMedia("(max-width:700px),(max-height:480px)").matches&&m.scrollHeight>m.clientHeight+2}
 function render(){const s=S[si],n=(s.steps||[]).length,m=$('main');{const qq=(st>0&&s.steps[st-1].q)||'';QNEW=qq!==LASTQ;LASTQ=qq;FWDR=FWD;FWD=false;document.body.classList.remove('dimm');clearTimeout(DIMT);$('right').classList.toggle('fresh',FWDR)}
  $('right').innerHTML=(hoKey(s)?hoView(hoKey(s)):s.hook?hookSvg():s.duo?duo(s):s.xy?xyp(s):s.plot&&s.tbl?'<div class="duo"><div>'+plot(s)+'</div><div>'+tbl(s)+'</div></div>':(s.plot?plot(s):'')+(s.dt?dtab(s):'')+(s.tbl?tbl(s):''))+(s.xy?'':card(s));m.className=(s.tbl||s.plot||s.duo||s.xy||s.hook)?((s.plot&&s.tbl)||s.duo?'wide':''):'notbl';tiAfter();
  const L=$('left');L.className='left';L.style.removeProperty('--cz');const g0=grp();let from=g0;draw(from,g0);
- while(from<st-1&&m.scrollHeight>m.clientHeight+2){from++;draw(from,g0)}
- if(m.scrollHeight>m.clientHeight+2)L.classList.add('tight');
- if((L.querySelector('.crowd')||L.querySelector('.wr'))&&m.scrollHeight>m.clientHeight+2)L.classList.add('tight2');
- let z=1;while(z>0.8&&L.querySelector('.chip')&&m.scrollHeight>m.clientHeight+2){z-=0.05;L.style.setProperty('--cz',z.toFixed(2))}
+ while(from<st-1&&OVF(m)){from++;draw(from,g0)}
+ if(OVF(m))L.classList.add('tight');
+ if((L.querySelector('.crowd')||L.querySelector('.wr'))&&OVF(m))L.classList.add('tight2');
+ let z=1;while(z>0.8&&L.querySelector('.chip')&&OVF(m)){z-=0.05;L.style.setProperty('--cz',z.toFixed(2))}
  typeq();focusFx();introType();$('pg').textContent='Part '+(si+1)+' of '+S.length+(n?' · step '+st+' of '+n:'');
  NXT=(st<n)?'Show next':(si<S.length-1?'Next part':'End');$('nx').textContent=L.querySelector('.wr.wait')?'Show answer':NXT}
 function skipq(){const s=S[si],n=(s.steps||[]).length;if(st>=n){next();return}
@@ -842,6 +886,23 @@ function cdnTick(){const x=document.getElementById('cd_n');if(!x)return;const se
  const n=cdnCount();set('cd_n',String(n));set('cd_l',n==1?'SCHOOL DAY':'SCHOOL DAYS');
  let r=CDN_AT-Date.now();r=r>0?r%86400000:0;CDN_HMS.forEach(p=>{const v=Math.floor(r/p[1]);r-=v*p[1];set('cd_'+p[0],String(v).padStart(2,'0'))})}
 setInterval(cdnTick,250);
+
+
+/* ===== v2: phone menu (shared) ===== */
+const PHQ=matchMedia('(max-width:700px),(max-height:480px)'),PH=()=>PHQ.matches;
+function mset(o){document.body.classList.toggle('mo',!!o);$('mb').setAttribute('aria-expanded',o?'true':'false')}
+$('mb').onclick=e=>{mset(!document.body.classList.contains('mo'));e.currentTarget.blur()};
+$('mbk').onclick=()=>mset(false);
+$('ftools').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('dot'))mset(false)});
+addEventListener('resize',()=>{if(!PH())mset(false)});
+{const _cs=csize;csize=function(){if(!PH())return _cs();const el=$('calc');el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.fontSize=Math.max(12,Math.min(21,(innerWidth-20)/17.6,(innerHeight-40)/34.5)).toFixed(1)+'px'};
+ const _cp=cplace;cplace=function(x,y){if(PH())return;_cp(x,y)}}
+$('wh').addEventListener('click',e=>{if(PH()&&!e.target.closest('.wt')&&$('wh').querySelector('.wt'))whBig()});
+function pbar(){const s=S[si],n=(s.steps||[]).length;document.querySelector('footer').style.setProperty('--p',Math.min(100,100*(si+(n?st/n:1))/S.length).toFixed(1)+'%')}
+
+{const fp=document.createElement('div');fp.id='fparts';fp.innerHTML=S.map((_,i)=>'<button data-part="'+i+'" aria-label="Go to part '+(i+1)+'">'+(i+1)+'</button>').join('');$('ftools').appendChild(fp);
+ fp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.part;if(i<S.length){mark();si=i;st=0;render()}});}
+{const _r9=render;render=function(){_r9();pbar();document.querySelectorAll('#fparts button').forEach((b,i)=>b.classList.toggle('cur',i==si))}}
 
 fit();render();
 </script></body></html>
